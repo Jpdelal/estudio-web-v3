@@ -678,12 +678,42 @@ Reglas estrictas: respeta los tokens, evita plantillas genéricas, redacta copy 
     });
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(document.getElementById('output').textContent);
-        document.getElementById('status').textContent = 'Copiado al portapapeles.';
-      } catch {
-        document.getElementById('status').textContent = 'Selecciona el texto y copia manualmente.';
+      const outputEl = document.getElementById('output');
+      const text = outputEl.textContent;
+      const statusEl = document.getElementById('status');
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          statusEl.textContent = 'Copiado al portapapeles.';
+          return;
+        } catch {}
       }
+
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.focus();
+        helper.select();
+        helper.setSelectionRange(0, helper.value.length);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(helper);
+        if (copied) {
+          statusEl.textContent = 'Copiado al portapapeles.';
+          return;
+        }
+      } catch {}
+
+      const range = document.createRange();
+      range.selectNodeContents(outputEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      statusEl.textContent = 'Texto seleccionado automáticamente: presiona Ctrl+C (o Cmd+C) para copiar.';
     });
   </script>
 </body>

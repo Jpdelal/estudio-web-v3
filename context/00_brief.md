@@ -1,15 +1,12 @@
 # Brief del proyecto
 
-- Marca / Proyecto: Mentinno
+- Marca / Proyecto: Management Gourmet
 - Vía de entrada: wizard
-- KPI principal: Generar solicitudes de diagnóstico ejecutivo
-- Audiencia y fricción: Directores y gerentes que necesitan resultados medibles en transformación digital, innovación y analítica.
-- Oferta y prueba social: Consultoría estratégica, metodología propia, casos reales y trayectoria desde 2005.
+- KPI principal: Generar solicitudes de prospectos para consultoría y demostrar autoridad, expeirencia y conocimiento con respaldo de Mentinno
+- Audiencia y fricción: Directores de hoteles, cadenas de restaurantes, comida rápida y conglomerados de alimentos, franquicias, y negocios HORECA
+- Oferta y prueba social: Analítica, inteligencia e innovación desde el acompañamiento a proyectos y transformación de restaurantes, hoteles y más en la industra de alimentos y bebidas (Mejorar esta oferta).
 - Stack obligatorio: Astro + Tailwind CSS + GSAP
 - Prohibiciones y cumplimiento: Sin fotos de stock genéricas, sin gradientes morados, sin guiones largos (M dashes), cumplir LOPDP Ecuador y Consent Mode v2.
 
 ## Referencias
-https://innovacion.ec/
-
-## Notas
-Reemplaza este archivo con el `00_brief.md` descargado desde `index.html` cada vez que inicies un nuevo proyecto.
+Web Actual: https://www.managementgourmet.com/
