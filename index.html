@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Digital Agéntico v3.0 | Mentinno</title>
+  <title>Estudio Digital Agéntico v4.0 | Panel Mentinno</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <style>
+    /* Identidad visual exclusiva del panel de administración (Mentinno) */
     :root {
       --azul: #1E4A72;
       --cyan: #00B8E6;
@@ -101,6 +102,17 @@
       padding: 2rem 1.5rem 4rem;
     }
 
+    .notice {
+      background: #f0f6fa;
+      border: 1px solid var(--cyan);
+      border-left: 4px solid var(--azul);
+      border-radius: 4px;
+      padding: 0.85rem 1rem;
+      font-size: 0.85rem;
+      color: var(--azul);
+      margin-bottom: 1.25rem;
+    }
+
     .panel {
       display: none;
       background: var(--blanco);
@@ -158,14 +170,8 @@
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
-    .mode-card:hover {
-      border-color: var(--cyan);
-    }
-
-    .mode-card.selected {
-      border: 2px solid var(--azul);
-      background: #f0f6fa;
-    }
+    .mode-card:hover { border-color: var(--cyan); }
+    .mode-card.selected { border: 2px solid var(--azul); background: #f0f6fa; }
 
     .mode-card strong {
       display: block;
@@ -183,9 +189,7 @@
       line-height: 1.45;
     }
 
-    .field {
-      margin-bottom: 1.15rem;
-    }
+    .field { margin-bottom: 1.15rem; }
 
     label {
       display: block;
@@ -211,10 +215,7 @@
       color: var(--negro);
     }
 
-    textarea {
-      min-height: 96px;
-      resize: vertical;
-    }
+    textarea { min-height: 92px; resize: vertical; }
 
     .row-2 {
       display: grid;
@@ -222,9 +223,7 @@
       gap: 1rem;
     }
 
-    @media (max-width: 680px) {
-      .row-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
 
     .upload-zone {
       border: 2px dashed var(--borde);
@@ -235,13 +234,8 @@
       margin-bottom: 1rem;
     }
 
-    .upload-zone[hidden] {
-      display: none;
-    }
-
-    .upload-zone input {
-      margin-top: 0.5rem;
-    }
+    .upload-zone[hidden] { display: none; }
+    .upload-zone input { margin-top: 0.5rem; }
 
     .nav-bar {
       display: flex;
@@ -272,12 +266,7 @@
     .btn-outline { background: transparent; border: 1px solid var(--borde); color: var(--azul); }
     .btn-outline:hover { border-color: var(--azul); }
 
-    .tabs {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
 
     .tab {
       font-size: 0.82rem;
@@ -288,11 +277,7 @@
       border: 1px solid var(--borde);
     }
 
-    .tab.active {
-      background: var(--azul);
-      color: var(--blanco);
-      border-color: var(--azul);
-    }
+    .tab.active { background: var(--azul); color: var(--blanco); border-color: var(--azul); }
 
     pre {
       background: #0f172a;
@@ -317,36 +302,37 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">MENTINNO <span>Estudio Digital Agéntico v3.0</span></div>
+      <div class="brand">MENTINNO <span>Estudio Digital Agéntico v4.0</span></div>
       <nav class="stepper" aria-label="Progreso del asistente">
         <button type="button" class="step-pill active" data-go="1" aria-current="step">1. Inicio</button>
-        <button type="button" class="step-pill" data-go="2">2. Contexto y referencias</button>
-        <button type="button" class="step-pill" data-go="3">3. Dirección y stack</button>
+        <button type="button" class="step-pill" data-go="2">2. Negocio y referencias</button>
+        <button type="button" class="step-pill" data-go="3">3. Arte, interacción y Gates</button>
         <button type="button" class="step-pill" data-go="4">4. Paquete para Antigravity</button>
       </nav>
     </div>
   </header>
 
   <main>
+    <div class="notice">
+      <strong>Regla v4.0:</strong> la estética Mentinno es solo para este panel de control. Tu sitio resultante tendrá dirección de arte propia, fotografía/visuales reales, scrollytelling interactivo y pruebas visuales en <strong>Gate 1</strong> y <strong>Gate 2</strong> antes de programar.
+    </div>
+
     <!-- PASO 1 -->
     <section class="panel active" id="step-1" aria-labelledby="step-1-heading">
       <h1 id="step-1-heading" tabindex="-1">¿Cómo quieres iniciar tu proyecto web?</h1>
-      <p class="subtitle">Elige una vía de entrada. Al final obtendrás <code>00_brief.md</code>, <code>design_tokens.json</code> y el prompt listo para entregar a Antigravity.</p>
+      <p class="subtitle">Elige una vía de entrada. Al final obtendrás <code>00_brief.md</code>, <code>design_tokens.json</code> base y el prompt maestro v4.0 con validación por etapas.</p>
 
       <div class="mode-grid" role="group" aria-label="Vía de entrada del proyecto">
         <button type="button" class="mode-card selected" data-mode="wizard" aria-pressed="true">
           <strong>Preguntas guiadas</strong>
-          <p>Responde preguntas puntuales paso a paso para estructurar el brief sin redactar desde cero.</p>
+          <p>Estructura el brief, referencias interactivas, arte y artefactos de negocio paso a paso.</p>
         </button>
         <button type="button" class="mode-card" data-mode="upload" aria-pressed="false">
           <strong>Subir brief existente</strong>
@@ -354,7 +340,7 @@
         </button>
         <button type="button" class="mode-card" data-mode="reference" aria-pressed="false">
           <strong>Partir de referencias</strong>
-          <p>Indica URLs de inspiración y define qué quieres superar o diferenciar visualmente.</p>
+          <p>Indica URLs de inspiración (como <code>innovacion.ec</code>) para auditar su hilo narrativo, scroll e interacción.</p>
         </button>
       </div>
 
@@ -365,40 +351,40 @@
       </div>
 
       <div class="nav-bar">
-        <span style="font-size:0.85rem;color:var(--gris);">Sin complicaciones: todo queda conectado al mismo flujo.</span>
+        <span style="font-size:0.85rem;color:var(--gris);">Flujo v4.0: Benchmark real + Pruebas de arte (Gate 1) + Prototipo interactivo (Gate 2) + Código + QA real en navegador.</span>
         <button type="button" class="btn-primary" data-next="2">Continuar</button>
       </div>
     </section>
 
     <!-- PASO 2 -->
     <section class="panel" id="step-2" aria-labelledby="step-2-heading" hidden>
-      <h2 id="step-2-heading" tabindex="-1">2. Contexto del negocio y referencias</h2>
-      <p class="subtitle">Completa solo lo que no esté ya en tu archivo subido.</p>
+      <h2 id="step-2-heading" tabindex="-1">2. Contexto del negocio y referencias de interacción</h2>
+      <p class="subtitle">Completa los datos clave del proyecto y las URLs que el Agente 01 debe navegar en vivo.</p>
 
       <div class="row-2">
         <div class="field">
           <label for="marca">Marca o proyecto</label>
-          <input type="text" id="marca" name="marca" value="Mentinno" placeholder="Ej. Mentinno o nombre del cliente" enterkeyhint="next" />
+          <input type="text" id="marca" name="marca" value="" placeholder="Ej. Management Gourmet" enterkeyhint="next" />
         </div>
         <div class="field">
           <label for="kpi">Objetivo principal (KPI #1)</label>
-          <input type="text" id="kpi" name="kpi" value="Generar solicitudes de diagnóstico ejecutivo" enterkeyhint="next" />
+          <input type="text" id="kpi" name="kpi" value="" placeholder="Ej. Generar solicitudes cualificadas de consultoría y demostrar autoridad" enterkeyhint="next" />
         </div>
       </div>
 
       <div class="field">
         <label for="audiencia">Audiencia objetivo y fricción principal</label>
-        <textarea id="audiencia" name="audiencia" placeholder="Ej. Directores y gerentes que necesitan resultados medibles en transformación digital y analítica."></textarea>
+        <textarea id="audiencia" name="audiencia" placeholder="Ej. Directores de hoteles, cadenas de restaurantes, franquicias y negocios HORECA que venden bien pero necesitan proteger margen y escalar con datos e IA."></textarea>
       </div>
 
       <div class="field">
         <label for="oferta">Oferta concreta y prueba social</label>
-        <textarea id="oferta" name="oferta" placeholder="Ej. Consultoría, metodología propia, casos reales y trayectoria desde 2005."></textarea>
+        <textarea id="oferta" name="oferta" placeholder="Ej. Consultoría, analítica, IA y transformación operativa respaldada por Mentinno y trayectoria desde 2005."></textarea>
       </div>
 
       <div class="field">
-        <label for="referencias">URLs o referencias visuales (una por línea)</label>
-        <textarea id="referencias" name="referencias" spellcheck="false" autocapitalize="none" placeholder="https://innovacion.ec/&#10;Otras referencias de interacción, ritmo o estética..."></textarea>
+        <label for="referencias">URLs de referencia de interacción, scroll y sitio actual (una por línea)</label>
+        <textarea id="referencias" name="referencias" spellcheck="false" autocapitalize="none" placeholder="Referencia de interacción y scroll: https://innovacion.ec/&#10;Sitio actual del cliente: https://..."></textarea>
       </div>
 
       <div class="field">
@@ -414,54 +400,66 @@
 
     <!-- PASO 3 -->
     <section class="panel" id="step-3" aria-labelledby="step-3-heading" hidden>
-      <h2 id="step-3-heading" tabindex="-1">3. Dirección visual, stack y modo de ejecución</h2>
-      <p class="subtitle">Define las reglas de diseño y qué tan autónomo quieres que avance Antigravity.</p>
+      <h2 id="step-3-heading" tabindex="-1">3. Dirección visual bespoke, interacción y Gates de validación</h2>
+      <p class="subtitle">Define el universo estético del sitio cliente (independiente del panel Mentinno) y el nivel de pruebas por etapa.</p>
 
       <div class="row-2">
         <div class="field">
-          <label for="brandStyle">Sistema visual base</label>
+          <label for="brandStyle">Dirección visual del sitio resultante</label>
           <select id="brandStyle" name="brandStyle">
-            <option value="mentinno">Mentinno corporativo (#1E4A72, #00B8E6, Montserrat/Open Sans)</option>
-            <option value="editorial_dark">Editorial de alto contraste (Oscuro #0A0A0C + acento cyan)</option>
-            <option value="custom">Personalizado según referencias adjuntas</option>
+            <option value="editorial_disruptivo">Editorial inmersivo y disruptivo (contraste alternado oscuro/acento/claro, fotografía real y scrollytelling)</option>
+            <option value="cinema_dark">Cinematográfico oscuro de alto impacto (profundidad de plano, tipografía monumental y textura táctil)</option>
+            <option value="bespoke_referencias">Sistema visual 100% a medida según referencias y mundo material del sector</option>
+            <option value="mentinno_institucional">Mentinno institucional (usar solo si el sitio es para la propia marca Mentinno)</option>
           </select>
         </div>
         <div class="field">
           <label for="stack">Stack técnico</label>
           <select id="stack" name="stack">
-            <option value="Astro + Tailwind CSS + GSAP">Astro + Tailwind CSS + GSAP</option>
-            <option value="Next.js + Tailwind CSS + Framer Motion">Next.js + Tailwind CSS + Framer Motion</option>
-            <option value="HTML + CSS + JS vanilla">HTML + CSS + JS vanilla</option>
+            <option value="Astro + Tailwind CSS + GSAP + Lenis">Astro + Tailwind CSS + GSAP + Lenis</option>
+            <option value="Next.js + Tailwind CSS + Framer Motion + Lenis">Next.js + Tailwind CSS + Framer Motion + Lenis</option>
+            <option value="HTML + CSS Scroll-Driven Animations + JS">HTML + CSS Scroll-Driven Animations + JS</option>
           </select>
         </div>
       </div>
 
       <div class="field">
-        <label for="autonomia">Modo de ejecución en Antigravity</label>
+        <label for="mundoMaterial">Mundo material, fotografía y motivo visual unificador ("Signature")</label>
+        <input type="text" id="mundoMaterial" name="mundoMaterial" placeholder="Ej. Alta gastronomía y fuego controlado, acero y piedra oscura, fotografía editorial real con acento ámbar/cobre." />
+      </div>
+
+      <div class="field">
+        <label for="artefactos">Artefactos interactivos deseados (mínimo 2)</label>
+        <input type="text" id="artefactos" name="artefactos" value="Hero con narrativa de scroll + Calculadora interactiva de ROI/margen con sliders + Control deslizante interactivo de alcance/gobernanza." />
+      </div>
+
+      <div class="field">
+        <label for="autonomia">Control por etapas y pruebas previas al desarrollo</label>
         <select id="autonomia" name="autonomia">
-          <option value="gate1">Detenerse en Gate 1 (revisar concepto, copy y tokens antes de programar)</option>
-          <option value="full">Avance completo en secuencia (Etapas 1 a 4 hasta qa_report.md)</option>
+          <option value="staged_gates">Validación paso a paso con pruebas visuales (Gate 1: Benchmark + Arte + Copy -> Gate 2: Prototipo interactivo -> Desarrollo -> QA real)</option>
+          <option value="gate1_only">Detenerse en Gate 1 (Benchmark real, concepto 5 líneas, copy y pruebas fotográficas)</option>
+          <option value="full_qa">Avance completo Etapas 1 a 4 incluyendo prototipo, imágenes reales y QA en navegador (1440px y 390px)</option>
         </select>
       </div>
 
       <div class="field">
         <label for="prohibiciones">Prohibiciones y cumplimiento obligatorio</label>
-        <input type="text" id="prohibiciones" name="prohibiciones" value="Sin fotos de stock genéricas, sin gradientes morados, sin guiones largos (M dashes), cumplir LOPDP Ecuador y Consent Mode v2." />
+        <input type="text" id="prohibiciones" name="prohibiciones" value="Nada que parezca plantilla IA, sin tarjetas blancas repetitivas, sin fotos de stock genéricas, sin gradientes morados, sin guiones largos (M dashes), cumplir LOPDP Ecuador y Consent Mode v2." />
       </div>
 
       <div class="nav-bar">
         <button type="button" class="btn-outline" data-next="2">Atrás</button>
-        <button type="button" class="btn-accent" id="buildBtn">Generar paquete listo</button>
+        <button type="button" class="btn-accent" id="buildBtn">Generar paquete v4.0</button>
       </div>
     </section>
 
     <!-- PASO 4 -->
     <section class="panel" id="step-4" aria-labelledby="step-4-heading" hidden>
       <h2 id="step-4-heading" tabindex="-1">4. Todo listo para entregar a Antigravity</h2>
-      <p class="subtitle">Descarga los archivos en tu carpeta del proyecto y pega el prompt maestro en el chat de Antigravity.</p>
+      <p class="subtitle">Adjunta <code>00_brief.md</code> y <code>design_tokens.json</code> en el chat de Antigravity junto con el prompt maestro.</p>
 
       <div class="tabs" role="tablist" aria-label="Artefactos generados">
-        <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="output" data-out="prompt">Prompt maestro</button>
+        <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="output" data-out="prompt">Prompt maestro v4.0</button>
         <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="output" data-out="brief">context/00_brief.md</button>
         <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="output" data-out="tokens">deliverables/design_tokens.json</button>
       </div>
@@ -497,11 +495,8 @@
         const isActive = idx + 1 === n;
         pill.classList.toggle('active', isActive);
         pill.classList.toggle('done', idx + 1 < n);
-        if (isActive) {
-          pill.setAttribute('aria-current', 'step');
-        } else {
-          pill.removeAttribute('aria-current');
-        }
+        if (isActive) pill.setAttribute('aria-current', 'step');
+        else pill.removeAttribute('aria-current');
       });
       if (n === 4) buildArtifacts();
       if (moveFocus) {
@@ -513,11 +508,9 @@
     document.querySelectorAll('.step-pill').forEach(pill => {
       pill.addEventListener('click', () => goStep(Number(pill.dataset.go)));
     });
-
     document.querySelectorAll('[data-next]').forEach(btn => {
       btn.addEventListener('click', () => goStep(Number(btn.dataset.next)));
     });
-
     document.getElementById('buildBtn').addEventListener('click', () => {
       buildArtifacts();
       goStep(4);
@@ -548,48 +541,83 @@
     });
 
     function buildTokens(styleKey) {
-      const isDark = styleKey === 'editorial_dark';
+      if (styleKey === 'mentinno_institucional') {
+        return JSON.stringify({
+          meta: { system_name: 'Mentinno Institucional v4.0', strict_mode: true, anti_slop_verified: true },
+          palette: {
+            bg_primary: '#0E1C2B',
+            bg_surface: '#152A40',
+            bg_light_break: '#F5F9FA',
+            text_primary: '#FFFFFF',
+            text_on_light: '#0D1721',
+            accent_primary: '#00B8E6',
+            accent_secondary: '#1E4A72',
+            border_subtle: 'rgba(255,255,255,0.12)'
+          },
+          typography: {
+            font_display: "'Montserrat', sans-serif",
+            font_body: "'Open Sans', sans-serif",
+            font_mono: "'JetBrains Mono', monospace",
+            scale: {
+              hero: 'clamp(2.25rem, 6vw, 5.25rem)',
+              h2: 'clamp(1.85rem, 3.8vw, 3.5rem)',
+              h3: 'clamp(1.25rem, 2vw, 1.75rem)',
+              body: 'clamp(1rem, 1.05vw, 1.125rem)'
+            }
+          },
+          motion: {
+            smooth_scroll: 'lenis',
+            scroll_driven_css: true,
+            easing_snappy: 'cubic-bezier(0.2, 0.75, 0.25, 1)',
+            duration_micro: '220ms',
+            duration_reveal: '650ms',
+            reduced_motion_fallback: 'opt-in-no-preference'
+          }
+        }, null, 2);
+      }
+
       return JSON.stringify({
         meta: {
-          system_name: styleKey === 'mentinno'
-            ? 'Mentinno Corporativo v3.0'
-            : styleKey === 'editorial_dark'
-              ? 'Editorial High-Impact v3.0'
-              : 'Personalizado por Referencias v3.0',
-          strict_mode: true
+          system_name: styleKey === 'cinema_dark'
+            ? 'Cinematográfico Bespoke v4.0 (a personalizar en Etapa 2)'
+            : 'Editorial Disruptivo v4.0 (a personalizar en Etapa 2)',
+          strict_mode: true,
+          anti_slop_verified: true,
+          inherit_admin_panel_theme: false
         },
-        palette: isDark ? {
-          bg_primary: '#0A0A0C',
-          bg_surface: '#121216',
-          text_primary: '#F4F4F5',
-          text_secondary: '#A1A1AA',
-          accent_primary: '#00B8E6',
-          accent_secondary: '#1E4A72',
-          border_subtle: 'rgba(255,255,255,0.12)'
-        } : {
-          bg_primary: '#FFFFFF',
-          bg_surface: '#F9FAFB',
-          text_primary: '#000000',
-          text_secondary: '#6B7280',
-          accent_primary: '#1E4A72',
-          accent_secondary: '#00B8E6',
-          border_subtle: '#ABB5BF'
+        palette: {
+          bg_ground_dark: '#10141B',
+          bg_depth_secondary: '#241E2E',
+          bg_light_break: '#F6F4EF',
+          text_on_dark: '#F4F1EA',
+          text_on_light: '#16181A',
+          accent_primary: '#D96B27',
+          accent_highlight: '#F09B3E',
+          border_hairline_dark: 'rgba(255,255,255,0.10)',
+          border_hairline_light: 'rgba(22,24,26,0.12)',
+          scrim_photo: 'rgba(16,20,27,0.72)'
         },
         typography: {
-          font_display: "'Montserrat', sans-serif",
-          font_body: "'Open Sans', sans-serif",
+          font_display: "'Syne', 'Unbounded', sans-serif",
+          font_body: "'Plus Jakarta Sans', 'Roboto', sans-serif",
+          font_mono: "'JetBrains Mono', monospace",
+          tabular_nums: true,
           scale: {
-            hero: 'clamp(2.5rem, 5.5vw, 4.75rem)',
-            h2: 'clamp(1.85rem, 3.5vw, 3rem)',
-            h3: 'clamp(1.3rem, 2vw, 1.65rem)',
-            body: 'clamp(1rem, 1.05vw, 1.125rem)'
+            hero: 'clamp(2.25rem, 6.2vw, 5.5rem)',
+            h2: 'clamp(1.85rem, 4vw, 3.6rem)',
+            h3: 'clamp(1.25rem, 2vw, 1.75rem)',
+            body: 'clamp(1rem, 1.1vw, 1.125rem)',
+            monumental: 'clamp(2.5rem, 11vw, 11rem)'
           }
         },
         motion: {
-          easing_snappy: 'cubic-bezier(0.22, 1, 0.36, 1)',
-          duration_micro: '180ms',
-          duration_reveal: '600ms',
-          reduced_motion_fallback: 'instant-opacity-only'
+          smooth_scroll: 'lenis',
+          scroll_driven_css: true,
+          hero_scrollytelling: true,
+          easing_snappy: 'cubic-bezier(0.2, 0.75, 0.25, 1)',
+          duration_micro: '220ms',
+          duration_reveal: '650ms',
+          reduced_motion_fallback: 'opt-in-no-preference'
         }
       }, null, 2);
     }
@@ -597,43 +625,51 @@
     function buildArtifacts() {
       const marca = document.getElementById('marca').value.trim() || '[Marca]';
       const kpi = document.getElementById('kpi').value.trim() || '[KPI #1]';
-      const audiencia = document.getElementById('audiencia').value.trim() || '[Audiencia]';
+      const audiencia = document.getElementById('audiencia').value.trim() || '[Audiencia y fricción]';
       const oferta = document.getElementById('oferta').value.trim() || '[Oferta y prueba social]';
-      const referencias = document.getElementById('referencias').value.trim() || 'Ninguna indicada';
+      const referencias = document.getElementById('referencias').value.trim() || 'https://innovacion.ec/';
       const uploaded = document.getElementById('uploadedContent').value.trim();
       const brandStyle = document.getElementById('brandStyle').value;
       const stack = document.getElementById('stack').value;
+      const mundoMaterial = document.getElementById('mundoMaterial').value.trim() || 'Definir en Etapa 1 según el sector del cliente (sin copiar el panel Mentinno)';
+      const artefactos = document.getElementById('artefactos').value.trim();
       const autonomia = document.getElementById('autonomia').value;
       const prohibiciones = document.getElementById('prohibiciones').value.trim();
 
       artifacts.tokens = buildTokens(brandStyle);
 
-      artifacts.brief = `# Brief del proyecto
+      artifacts.brief = `# Brief del proyecto (v4.0)
 
 - Marca / Proyecto: ${marca}
 - Vía de entrada: ${selectedMode}
 - KPI principal: ${kpi}
 - Audiencia y fricción: ${audiencia}
 - Oferta y prueba social: ${oferta}
+- Dirección visual solicitada: ${brandStyle}
+- Mundo material, fotografía y firma visual: ${mundoMaterial}
+- Artefactos interactivos obligatorios: ${artefactos}
 - Stack obligatorio: ${stack}
 - Prohibiciones y cumplimiento: ${prohibiciones}
 
-## Referencias
+## Referencias de interacción, scroll y sitio actual
 ${referencias}
 ${uploaded ? `\n## Contexto adicional / Brief cargado\n${uploaded}\n` : ''}`;
 
-      const execInstruction = autonomia === 'full'
-        ? 'Ejecuta de forma secuencial las Etapas 1, 2, 3 y 4 definidas en `ORCHESTRATOR.md`, generando todos los entregables en `/deliverables/`, el código en `/src/`, corriendo `bash scripts/verify.sh` y dejando el cierre documentado en `/deliverables/qa_report.md`.'
-        : 'Ejecuta la Etapa 1 invocando `agents/01_creative_copy.md`, `agents/02_ux_architecture.md` y `agents/03_design_system.md`, genera `/deliverables/creative_direction.md`, `/deliverables/ux_sitemap.md` y actualiza `/deliverables/design_tokens.json`. Detente en el GATE 1 para mi aprobación.';
+      const execInstruction = autonomia === 'full_qa'
+        ? 'Ejecuta Etapas 1, 2, 3 y 4 definidas en `ORCHESTRATOR.md` v4.0: benchmark real en navegador, dirección de arte con imágenes reales generadas en `deliverables/proofs/`, prototipo visual, código completo en `/src/` con scrollytelling y artefactos interactivos, `bash scripts/verify.sh --audit-site` y QA visual real en navegador (`1440×900` y `390×844`) documentado en `deliverables/qa_report.md`.'
+        : autonomia === 'gate1_only'
+          ? 'Ejecuta únicamente la Etapa 1 invocando `agents/01_creative_copy.md` y `agents/02_ux_architecture.md`: audita las URLs de referencia en navegador real (`deliverables/benchmark_analysis.md`), define la dirección creativa de 5 líneas y el copy (`deliverables/creative_direction.md`) y genera 2 a 3 pruebas reales de dirección de arte en `deliverables/proofs/`. Detente en el GATE 1 para mi aprobación.'
+          : 'Sigue el flujo estricto por etapas con pruebas antes de programar (`ORCHESTRATOR.md` v4.0): arranca con la Etapa 1 (`agents/01_creative_copy.md` y `agents/02_ux_architecture.md`), entrega benchmark real navegado, manifiesto de 5 líneas, copy por capítulos y 2-3 pruebas visuales de dirección de arte en `deliverables/proofs/`, y detente en GATE 1. Solo tras mi aprobación avanzarás a GATE 2 (prototipo interactivo navegable antes de `/src/`), luego Etapa 3 (`/src/`) y finalmente GATE 4 (QA visual real en navegador en escritorio y móvil).';
 
-      artifacts.prompt = `Lee \`ORCHESTRATOR.md\`, \`context/00_brief.md\`, \`context/01_brand_dna.md\`, \`deliverables/design_tokens.json\` y los archivos en \`context/references/\`.
+      artifacts.prompt = `Lee \`ORCHESTRATOR.md\`, \`context/00_brief.md\`, \`context/01_brand_dna.md\`, \`context/references/innovacion_ec_benchmark.md\` y los archivos en \`context/references/\`.
 
 Proyecto activo: ${marca}
 Stack obligatorio: ${stack}
+Regla visual clave: NO heredes el estilo Mentinno del panel administrativo al sitio cliente. Diseña un sistema visual bespoke, editorial, fotográfico, con scrollytelling e interacción real.
 
 ${execInstruction}
 
-Reglas estrictas: respeta los tokens, evita plantillas genéricas, redacta copy real (no Lorem ipsum) y no uses guiones largos (M dashes).`;
+Reglas estrictas: nada que parezca plantilla IA, imágenes y dirección de arte reales obligatorias, mínimo 2 artefactos interactivos útiles, copy real (sin Lorem ipsum), cero guiones largos (M dashes), LOPDP Ecuador y Consent Mode v2.`;
 
       renderOutput();
     }

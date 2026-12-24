@@ -4,13 +4,19 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
+AUDIT_SITE=false
+if [[ "${1:-}" == "--audit-site" ]]; then
+  AUDIT_SITE=true
+fi
+
 ERRORS=0
+WARNINGS=0
 
 pass() { printf '[OK]   %s\n' "$1"; }
-warn() { printf '[WARN] %s\n' "$1"; }
+warn() { printf '[WARN] %s\n' "$1"; WARNINGS=$((WARNINGS + 1)); }
 fail() { printf '[FAIL] %s\n' "$1"; ERRORS=$((ERRORS + 1)); }
 
-echo "=== Verificación Estudio Digital Agéntico v3.0 ==="
+echo "=== Verificación Estudio Digital Agéntico v4.0 ==="
 
 # 1. Estructura base requerida
 REQUIRED_FILES=(
@@ -25,6 +31,7 @@ REQUIRED_FILES=(
   "agents/07_qa_audit.md"
   "context/00_brief.md"
   "context/01_brand_dna.md"
+  "context/references/innovacion_ec_benchmark.md"
   "deliverables/design_tokens.json"
   "scripts/verify.sh"
 )
@@ -48,7 +55,7 @@ done
 # 2. Validación estricta de deliverables/design_tokens.json
 if command -v python3 >/dev/null 2>&1; then
   if python3 -c "
-import json, sys
+import json
 with open('deliverables/design_tokens.json', encoding='utf-8') as fh:
     data = json.load(fh)
 for key in ('meta', 'palette', 'typography', 'motion'):
@@ -68,7 +75,7 @@ else
   warn "No se encontró python3 ni jq para validar design_tokens.json"
 fi
 
-# 3. Reglas editoriales: sin guiones largos (M dashes) ni Lorem ipsum en proyecto
+# 3. Reglas editoriales: sin guiones largos (M dashes) ni Lorem ipsum
 SCAN_TARGETS=("index.html" "ORCHESTRATOR.md" "agents" "context" "deliverables" "src")
 EM_DASH=$'\xe2\x80\x94'
 
@@ -94,23 +101,56 @@ else
   pass "Sin texto de relleno (Lorem ipsum) en entregables ni en src/"
 fi
 
-# 4. Build del código fuente en /src/ si existe package.json
+# 4. Auditoría de activos visuales reales, pruebas por etapas y build en /src/
 if [[ -f "src/package.json" ]]; then
-  echo "--- Detectado src/package.json: ejecutando build ---"
+  echo "--- Detectado src/package.json: auditando medios, scroll y build ---"
+
+  MEDIA_COUNT=$({ find src/public src/src/assets -type f \( -iname "*.webp" -o -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.avif" -o -iname "*.mp4" \) 2>/dev/null || true; } | wc -l | tr -d ' ')
+  if [[ "$MEDIA_COUNT" -gt 0 ]]; then
+    pass "Activos visuales reales detectados en src/: $MEDIA_COUNT archivo(s)"
+  else
+    if [[ "$AUDIT_SITE" == "true" ]]; then
+      fail "El sitio en src/ no contiene imágenes ni videos reales en src/public/ o src/src/assets/ (prohibido en v4.0)"
+    else
+      warn "El sitio en src/ aún no contiene imágenes/videos reales en src/public/ o src/src/assets/ (requerido para aprobar GATE 3/4 v4.0)"
+    fi
+  fi
+
+  if grep -rni --exclude-dir=node_modules --exclude-dir=dist --exclude-dir=.astro \
+    -E "animation-timeline|ScrollTrigger|lenis|view-timeline|scroll-timeline" src/ >/dev/null 2>&1; then
+    pass "Se detectaron primitivas de scroll interactivo / scrollytelling en src/"
+  else
+    if [[ "$AUDIT_SITE" == "true" ]]; then
+      fail "No se detectaron animaciones ligadas al scroll (Lenis, ScrollTrigger o animation-timeline) en src/"
+    else
+      warn "No se detectaron primitivas de scrollytelling en src/"
+    fi
+  fi
+
+  if [[ -d "deliverables/proofs" ]] && [[ -n "$(ls -A deliverables/proofs 2>/dev/null)" ]]; then
+    pass "Existen pruebas visuales por etapas en deliverables/proofs/"
+  else
+    if [[ "$AUDIT_SITE" == "true" ]]; then
+      fail "Faltan pruebas visuales de Gates en deliverables/proofs/"
+    else
+      warn "Aún no hay pruebas visuales en deliverables/proofs/ (requeridas en Gate 1, Gate 2 y Gate 4)"
+    fi
+  fi
+
   if (cd src && npm run build); then
     pass "Build en src/ completado sin errores"
   else
     fail "El build en src/ falló"
   fi
 else
-  warn "Aún no existe src/package.json (normal antes de ejecutar la Etapa 2)"
+  warn "Aún no existe src/package.json (normal antes de ejecutar la Etapa 3)"
 fi
 
 echo "=== Resumen ==="
 if [[ "$ERRORS" -gt 0 ]]; then
-  echo "Verificación finalizada con $ERRORS error(es)."
+  echo "Verificación finalizada con $ERRORS error(es) y $WARNINGS advertencia(s)."
   exit 1
 fi
 
-echo "Verificación completada con éxito (0 errores)."
+echo "Verificación completada con éxito (0 errores, $WARNINGS advertencia(s))."
 exit 0

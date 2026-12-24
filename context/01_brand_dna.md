@@ -1,35 +1,18 @@
-# ADN de marca: Mentinno (valor por defecto)
+# Reglas base del estudio y ADN corporativo del panel (Mentinno)
 
-Este archivo define el sistema de identidad verbal, visual y de cumplimiento corporativo de **Mentinno**, aplicado por defecto en el Estudio Digital Agéntico v3.0 cuando el brief no especifica otra marca.
+## 1. Alcance estricto de la identidad visual de Mentinno
+- **Panel de administración (`index.html`):** usa la paleta corporativa de Mentinno (`#1E4A72`, `#00B8E6`, `#FFFFFF`, `#F9FAFB`, `#000000`, `#6B7280`, `#ABB5BF`, tipografías `Montserrat` y `Open Sans`).
+- **Sitios web de clientes y proyectos externos:** **NO heredan** la paleta ni las tarjetas corporativas del panel de Mentinno. Cada proyecto construye su propio sistema visual bespoke (mundo material, fotografía editorial propia, contraste dramático alternado, tipografía display expresiva y motivo visual unificador) guiado por `context/references/innovacion_ec_benchmark.md` y tendencias actuales de diseño interactivo.
+- **Excepción:** solo se aplica la paleta visual de Mentinno cuando el sitio resultante es explícitamente un sitio institucional propio de la marca Mentinno.
 
-## 1. Esencia y posicionamiento
-- **Marca:** Mentinno (trayectoria desde 2005).
-- **Enfoque:** Innovación, transformación digital, estrategia basada en datos y resultados medibles para organizaciones en Latinoamérica.
-- **Propuesta de valor:** Consultoría ejecutable con metodología propia, rigor analítico y foco en impacto real de negocio.
+## 2. Reglas editoriales y de calidad válidas para TODOS los proyectos
+- **Tono de voz:** consultivo, claro, humano, basado en evidencia y libre de relleno comercial o jerga de plantilla IA.
+- **Formato de títulos:** mayúscula inicial tipo oración (evitar mayúsculas innecesarias en cada palabra).
+- **Puntuación estricta:** prohibido usar guiones largos (M dashes). Usar comas, dos puntos o paréntesis.
+- **Cero relleno:** prohibido usar "Lorem ipsum", emojis como iconos, fotos de stock genéricas o métricas inventadas sin marcar.
+- **Imágenes y movimiento reales:** todo sitio debe contar con dirección de arte fotográfica o visual coherente y scroll interactivo con utilidad de negocio.
 
-## 2. Identidad visual corporativa
-- **Paleta oficial:**
-  - Azul corporativo (primario): `#1E4A72`
-  - Cyan innovación (acento): `#00B8E6`
-  - Gris secundario (texto de apoyo): `#6B7280`
-  - Negro (texto principal): `#000000`
-  - Blanco (superficie principal): `#FFFFFF`
-  - Fondo suave: `#F9FAFB`
-  - Borde sutil: `#ABB5BF`
-- **Tipografía:**
-  - Titulares y navegación (`font_display`): `Montserrat` (pesos 400, 600, 700).
-  - Lectura y cuerpo (`font_body`): `Open Sans` (pesos 400, 600).
-- **Estética y composición:**
-  - Claridad ejecutiva, amplio espacio en blanco, contraste sólido (WCAG AA) y jerarquía limpia.
-  - Visuales propios (diagramas, datos, arquitectura o fotografía real del equipo/clientes), nunca fotos de stock genéricas ni gradientes morados repetitivos.
-
-## 3. Reglas editoriales y tono de voz
-- **Tono:** Consultivo, directo, claro, basado en evidencia y libre de relleno comercial.
-- **Formato de títulos:** Mayúscula inicial tipo oración (evitar mayúsculas innecesarias en cada palabra).
-- **Puntuación estricta:** Prohibido usar guiones largos (M dashes). Usar comas, dos puntos o paréntesis.
-- **Copy real:** Prohibido usar "Lorem ipsum" o placeholders sin marcar.
-
-## 4. Cumplimiento normativo (Ecuador y web moderna)
-- **LOPDP Ecuador:** Toda captura de datos personales debe declarar finalidad, responsable del tratamiento, política de privacidad y mecanismo de derechos ARCO+, con aceptación expresa no premarcada.
-- **Google Consent Mode v2:** Estado inicial `denied` para almacenamiento de analítica y publicidad hasta consentimiento explícito del visitante.
-- **Accesibilidad:** Estándar mínimo WCAG 2.1 AA, teclado completo y respeto a `prefers-reduced-motion`.
+## 3. Cumplimiento normativo obligatorio (Ecuador y web moderna)
+- **LOPDP Ecuador:** aviso claro de finalidad, responsable del tratamiento, página `/privacidad` con derechos ARCO+ y casilla de aceptación expresa no premarcada en formularios.
+- **Google Consent Mode v2:** estado inicial `denied` en `<head>` antes de cualquier etiqueta de analítica o publicidad, banner equilibrado y revocación desde el pie de página.
+- **Accesibilidad:** estándar mínimo WCAG 2.1 AA, teclado completo, contraste verificado sobre fotografía y respeto a `prefers-reduced-motion`.
