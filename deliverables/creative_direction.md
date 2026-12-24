@@ -1,143 +1,86 @@
-# Dirección creativa y copy de conversión: Management Gourmet
+# Dirección creativa v4.0 y copy editorial: Management Gourmet
 
-Proyecto activo: **Management Gourmet** (con respaldo de **Mentinno** y **New Media**)
-Stack objetivo: `Astro + Tailwind CSS + GSAP`
-KPI #1: Generar solicitudes cualificadas de consultoría ejecutiva y demostrar autoridad, experiencia y conocimiento en la industria HORECA y de alimentos y bebidas.
+Proyecto activo: **Management Gourmet** (respaldado por **Mentinno** y **New Media LATAM**)
+KPI #1: Generar solicitudes cualificadas de consultoría ejecutiva y proyectar autoridad directiva indiscutible ante directores de hoteles, cadenas de restaurantes, comida rápida (QSR), franquicias y conglomerados HORECA.
+Nota visual v4.0: **no hereda el tema azul/blanco del panel de administración Mentinno**. Construye su propio universo visual gastronómico y financiero de alto contraste.
 
-## 1. Posicionamiento y diferenciación frente a la referencia actual
+## 1. Manifiesto Anti-"Parece IA" (definición obligatoria en 5 líneas)
 
-### Tesis central
-El sitio actual de `managementgourmet.com` tiene una base discursiva sólida, pero su presentación visual y su estructura de servicios en lista plana diluyen el peso corporativo de trabajar con un equipo que une consultoría gastronómica, finanzas, analítica avanzada e inteligencia artificial aplicada.
+1. **Producto:** consultoría directiva, analítica financiera e inteligencia artificial aplicada que conecta cocina, sala y estado de resultados para cadenas, restaurantes, hoteles y negocios HORECA en Latinoamérica.
+2. **Carácter:** editorial, preciso, cálido y contundente.
+3. **Mundo material:** basalto volcánico oscuro (`#0E1013`), hierro fundido, piedra pizarra, lino hueso de mesa (`#F4EFE6`), vino espresso profundo (`#26171E`) y cobre bruñido de lámpara de pase (`#C86428` -> `#E68A3E`).
+4. **Momentos de impacto:** Hero escénico ligado al scroll sobre pase de cocina real con tipografía monumental; estimador interactivo de fuga de margen HORECA sobre lámina fotográfica de comedor boutique; y control deslizante "Mueve la línea de control" con máscara diagonal cobre que separa automatización IA de decisión directiva.
+5. **Firma visual ("Signature"):** el **hilo de luz cobre bruñido** (lámpara de pase, filo metálico, línea de precisión `1px` y máscara diagonal cobre) que atraviesa cocina, mesa y números financieros como metáfora de la línea exacta de rentabilidad.
 
-El nuevo sitio posiciona a **Management Gourmet** como la **firma de inteligencia, rentabilidad y transformación ejecutiva para negocios HORECA en Latinoamérica**, respaldada por **Mentinno** (analítica, datos e IA desde 2005) y **New Media** (performance y CRM).
+## 2. Pruebas fotográficas de dirección de arte (GATE 1)
 
-### Qué superamos frente al sitio actual
-1. **De listado de servicios a arquitectura orientada a resultados:** Reorganizamos la oferta en **3 pilares ejecutivos** conectados directamente al margen, el control multilocal y la expansión medible.
-2. **Estética de junta directiva (Mentinno Corporativo v3.0):** Alto contraste limpio (`#1E4A72` azul ejecutivo, `#00B8E6` cyan analítico, superficies `#FFFFFF` y `#F9FAFB`), diagramas de datos propios y tableros visuales esquemáticos en lugar de fotos de stock genéricas.
-3. **Conversión sin fricción y cualificada:** El diagnóstico ejecutivo filtra tipo de operación HORECA (cadena, franquicia, restaurante, hotel o catering), escala de locales y prioridad de negocio, acompañado de cumplimiento explícito LOPDP Ecuador.
+Generadas a medida con iluminación, grano de película 35mm y temperatura cromática unificada (guardadas en `deliverables/proofs/`):
+1. `deliverables/proofs/mg_hero_service.jpg` (16:9): pase de cocina en servicio nocturno sobre basalto oscuro con luz cobre a la derecha y espacio atmosférico limpio a la izquierda para el Hero cinematográfico.
+2. `deliverables/proofs/mg_card_kitchen_precision.jpg` (3:4): naturaleza muerta editorial de cacerola de cobre bruñido, hierro fundido, cerámica mate y pinzas de precisión sobre piedra pizarra oscura (para tarjetas asimétricas `4:5` y pilares).
+3. `deliverables/proofs/mg_scene_hotel_table.jpg` (16:9): comedor de hotel boutique momentos antes del servicio, mantel de lino hueso y horizonte de lámparas cobre a la derecha, dejando la mitad izquierda en sombra serena para la calculadora interactiva de fuga de margen.
 
-## 2. Oferta mejorada (propuesta de valor estructurada)
+*(Para Gate 2 / Etapa 3 se completará la serie con las láminas editoriales adicionales de sala multilocal, franquicia y escena de cierre en Quito, manteniendo exactamente esta luz y grano).*
 
-El brief pide fortalecer la oferta original. Esta es la propuesta estructurada en 3 pilares integrados y 7 capacidades especializadas:
+## 3. Hilo narrativo de 10 capítulos y ritmo de contrastes (inspirado en `innovacion.ec`)
 
-### Pilar 1: Operaciones, rentabilidad y control multilocal
-Convertimos el volumen de ventas en utilidad predecible. Diseñamos ingeniería de menú, costeo real por receta y punto de venta, estándares operativos replicables y tableros ejecutivos para saber exactamente qué locales, turnos y platos sostienen tu margen.
-- **Capacidades incluidas:** Operaciones y rentabilidad; Hoteles, A&B y catering; Mystery Shopping basado en evidencia.
+| # | Capítulo | Superficie y contraste | Mecánica visual e interactiva |
+|---|---|---|---|
+| 1 | **Hero cinema** (`#inicio`) | Basalto oscuro `#0E1013` + foto `mg_hero_service.jpg` | Escenario sticky ligado al scroll (`scrub`): del servicio nocturno al estado de resultados, con reloj de operación (`19:30` -> `22:45` -> `08:00`) y tarjeta de margen que aparece al bajar |
+| 2 | **Banda de marcas desde 2005** (`#clientes`) | Banda inclinada `clip-path` en cobre bruñido `#C86428` con textura fina | Las 16 marcas verificadas en tinta oscura que revelan contraste pleno y elevación al interactuar |
+| 3 | **Fricciones reales HORECA** (`#segmentos`) | Basalto oscuro -> puente `color-mix` vino espresso `#26171E` | Grilla editorial asimétrica escalonada de 4 láminas `4:5` con parallax CSS (`animation-timeline: view()`) + selector escénico de vertical (Cadenas, Restaurantes/QSR, Hoteles A&B, Catering) |
+| 4 | **Tesis diferenciadora** (`#enfoque`) | Lámina fotográfica full-bleed con scrim calibrado | Titular monumental: *"Un chef consultor mejora el plato. Una agencia llena la sala. Nosotros conectamos ambos con tu estado de resultados."* + bloques bipartitos cobre/vino |
+| 5 | **Artefacto interactivo #1: Fuga de margen HORECA** (`#calculadora`) | Lámina `mg_scene_hotel_table.jpg` con parallax y scrim direccional izquierdo | 3 sliders táctiles (`Locales`, `Venta mensual por local`, `Desviación Food Cost + merma %`) calculan en vivo el margen anual recuperable (`tabular-nums`) y precargan el botón hacia el diagnóstico |
+| 6 | **Artefacto interactivo #2: Mueve la línea de control** (`#control`) | Vino espresso `#26171E` con máscara diagonal cobre deslizante (`clip-path`) | Slider + 6 columnas clicables que muestran dónde actúan nuestros agentes de IA y tableros (Mentinno) y dónde decide tu equipo directivo, más proceso de retorno en 4 fases |
+| 7 | **Los 3 pilares de oferta mejorada** (`#pilares`) | **Quiebre a papel editorial hueso `#F4EFE6`** (alta respiración visual) | 3 bloques arquitectónicos en las 3 superficies del sistema (cobre, vino espresso, basalto) agrupando las 7 especialidades y conectando al diagnóstico |
+| 8 | **Autoridad directiva y ecosistema** (`#autoridad`) | Vino espresso `#26171E` | Composición asimétrica: Juan Pablo Del Alcázar Ponce (docente posgrados USFQ) + respaldo Mentinno, New Media LATAM y Google Partner + 3 briefings ejecutivos |
+| 9 | **Objeciones frecuentes (FAQ)** (`#faq`) | Degradado vino espresso a basalto `#0E1013` | Split `5fr/7fr` con `<details>/<summary>` nativos y microanimación `+`/`−` |
+| 10 | **Diagnóstico ejecutivo y cierre monumental** (`#diagnostico` + `footer`) | Escena fotográfica + tarjeta papel hueso `#F4EFE6` + wordmark gigante `MANAGEMENT GOURMET` | Formulario cualificado (arrastra automáticamente el resultado de la calculadora y el nivel de control elegido), LOPDP Ecuador, WhatsApp directo `098 754 5519` y Consent Mode v2 |
 
-### Pilar 2: Inteligencia de mercado, analítica e IA aplicada
-Aplicamos el músculo de datos e inteligencia artificial de **Mentinno** a problemas concretos de cocina, sala y administración: agentes de IA que detectan desviaciones de merma o costo antes del cierre de mes, pronósticos de demanda y analítica de retención de clientes.
-- **Capacidades incluidas:** IA, agentes y automatización; Inteligencia de clientes y mercado.
+## 4. Copy editorial principal (listo para Gate 2)
 
-### Pilar 3: Expansión, franquicias y demanda rentable
-Preparamos modelos listos para abrir nuevos puntos de venta sin diluir el estándar ni el margen. Activamos marketing, CRM y adquisición junto a **New Media** únicamente cuando tu operación tiene la capacidad de capturar y rentabilizar esa demanda.
-- **Capacidades incluidas:** Franquicias y expansión; Marketing, CRM y comunicación gastronómica.
-
-## 3. Copy completo por sección (listo para producción)
-
-### Sección 1: Hero ejecutivo
-- **Eyebrow:** Consultoría HORECA e inteligencia de negocios · Respaldo Mentinno desde 2005
-- **Titular (H1):** Inteligencia y rentabilidad para cadenas, restaurantes y hoteles
-- **Subtítulo:** Conectamos operación, finanzas, analítica e inteligencia artificial con tu estado de resultados. Acompañamos a directorios y gerencias de alimentos y bebidas a proteger margen, estandarizar locales y crecer con retorno medible.
+### Hero (Capítulo 1)
+- **Marca de tiempo interactiva al hacer scroll:** `19:30 Servicio al 100%` -> `22:45 Desvío de merma detectado antes de cierre` -> `08:00 Decisión lista en tu escritorio`.
+- **Titular (H1):** Tu cocina vende bien. Tu estado de resultados debe demostrarlo.
+- **Subtítulo:** Consultoría directiva, analítica financiera e inteligencia artificial aplicada para cadenas, restaurantes, hoteles y franquicias HORECA. Respaldo de Mentinno y New Media desde 2005.
 - **CTA primario:** Solicitar diagnóstico ejecutivo
-- **CTA secundario:** Explorar los 3 pilares
-- **Microprueba bajo el Hero:** 20+ años de trayectoria en Latinoamérica · Respaldo de Mentinno y New Media · Google Partner
-- **Visual del Hero (sin stock genérico):** Diagrama interactivo estilizado de "Estado de resultados conectado": 3 nodos (Cocina y costo real, Sala y experiencia, Datos e IA) convergiendo en indicadores de control (margen operativo, ticket promedio, consistencia multilocal y retorno de inversión).
+- **CTA secundario:** Calcular fuga de margen
 
-### Sección 2: Prueba social verificada
-- **Encabezado (H2):** Marcas y grupos que han confiado en nuestro criterio desde 2005
-- **Texto breve:** Experiencia directa en cadenas internacionales, restaurantes emblemáticos, hotelería y marcas de consumo masivo en Ecuador y la región.
+### Prueba social (Capítulo 2)
+- **Encabezado:** Dieciséis marcas y grupos que confiaron su operación desde 2005
 - **Marcas verificadas:** Krispy Kreme México, Crepes & Waffles, Applebee's, TGI Fridays, Segundo Muelle, Patio Andaluz, Vértigo Rooftop, Hotel Carvallo, Los Troncos, Cassave, Bhoga, Pícaro, PP Botella, Biscuits by Nané, CH Farina y Recetas Nestlé.
 
-### Sección 3: Selector interactivo por tipo de operación HORECA
-- **Encabezado (H2):** Qué resolvemos según tu modelo de negocio
-- **Subtítulo:** Selecciona tu operación para ver el reto habitual, nuestra intervención y el resultado esperado.
-- **Pestaña 1: Cadenas y franquicias**
-  - **Fricción:** Cada local vende, compra y gasta distinto, y la desviación de margen aparece recién al cierre de mes.
-  - **Intervención:** Estándares operativos, tablero comparativo por local, auditoría de experiencia y agentes de IA que alertan desvíos en tiempo real.
-  - **Resultado:** Escalas nuevas aperturas y franquicias con retorno calculado y sin diluir rentabilidad.
-- **Pestaña 2: Restaurantes y comida rápida (QSR)**
-  - **Fricción:** La sala o el canal de delivery se llenan, pero la utilidad no refleja el esfuerzo diario del equipo.
-  - **Intervención:** Ingeniería de carta, costeo exacto por plato, control de mermas y automatización de reportes operativos.
-  - **Resultado:** Claridad sobre qué platos sostienen el negocio y una operación que no depende de tu presencia constante.
-- **Pestaña 3: Hoteles y alimentos y bebidas (A&B)**
-  - **Fricción:** Desayunos, bar, restaurante y banquetes comparten gastos y el área de A&B se percibe como un centro de costo.
-  - **Intervención:** Estado de resultados separado por punto de venta, evaluación de servicio con mystery shopping y formación directiva del equipo.
-  - **Resultado:** Una operación gastronómica que aporta margen real y eleva el prestigio del hotel.
-- **Pestaña 4: Conglomerados de alimentos y catering**
-  - **Fricción:** Cada evento o línea de negocio se cotiza desde cero y los contratos de mayor volumen pueden ser los menos rentables.
-  - **Intervención:** Modelos de costeo real con personal, montaje y logística, analítica de portafolio y cotización ágil estandarizada.
-  - **Resultado:** Decides con datos qué contratos y líneas impulsar para convertir cuentas corporativas en relaciones recurrentes.
+### Artefacto interactivo #1: Estimador de fuga de margen HORECA (Capítulo 5)
+- **Titular (H2):** Cuánto margen silencioso se queda en cocina y compras cada año
+- **Sliders:**
+  - `Locales o puntos de venta`: `1` a `30` (por defecto `4`)
+  - `Venta mensual promedio por local (USD)`: `$15.000` a `$150.000` (por defecto `$45.000`)
+  - `Desviación estimada en Food Cost y mermas (%)`: `2,0%` a `10,0%` (por defecto `4,5%`)
+- **Lectura en vivo (`tabular-nums`):** muestra impacto mensual y anual estimado en USD con nota transparente (*"Estimación orientativa de línea base para conversar en tu diagnóstico"*).
+- **CTA dinámico:** `Auditar estos [N] locales en un diagnóstico` (envía los valores exactos al formulario `#diagnostico`).
 
-### Sección 4: Propuesta de valor diferenciadora
-- **Encabezado (H2):** Un chef consultor mejora el plato. Una agencia llena la sala. Nosotros conectamos ambos con tu estado de resultados.
-- **4 tarjetas de ventaja estructural:**
-  1. **Dirección de nivel gerencial:** Trabajamos con dueños, gerentes generales y directorios sobre decisiones financieras y operativas de alto impacto.
-  2. **Analítica e IA que tu equipo sí usa:** Herramientas prácticas de datos y automatización diseñadas para cocina, sala y administración, sin complejidad innecesaria.
-  3. **Ecosistema integrado en una sola dirección:** Consultoría sectorial de Management Gourmet, analítica e IA de Mentinno y performance de New Media bajo un mismo responsable.
-  4. **Capacidad instalada permanente:** Transferimos metodología, tableros y criterio para que tu equipo opere el modelo con autonomía.
+### Artefacto interactivo #2: Control deslizante "Mueve la línea de control" (Capítulo 6)
+- **Titular (H2):** La IA detecta el desvío antes del cierre. Tú decides qué cambiar.
+- **Instrucción:** Mueve el corte para ver hasta dónde operan nuestros agentes de IA y tableros (Mentinno) y dónde mantiene el mando tu equipo directivo.
+- **6 niveles clicables:**
+  1. `Alertas diarias de merma y compras`
+  2. `Costeo vivo por receta y plato`
+  3. `Tablero comparativo por local`
+  4. `Mystery shopping y auditoría de sala`
+  5. `Ingeniería de carta y precios`
+  6. `Caso de inversión para abrir o franquiciar`
+- **4 pasos de retorno debajo (formato Pones / Recibes):** `01 Línea base`, `02 Caso de inversión`, `03 Piloto controlado`, `04 Escala y seguimiento`.
 
-### Sección 5: Los 3 pilares de consultoría y especialidades
-- **Encabezado (H2):** Oferta de consultoría e inteligencia para la industria de alimentos y bebidas
-- **Subtítulo:** Cada frente funciona de manera independiente o como programa integral de transformación.
-- **Tarjetas:** Los 3 pilares redactados en la Sección 2 de este documento, cada uno con etiquetas de sus especialidades y enlace directo al diagnóstico preseleccionando el pilar correspondiente.
+### Oferta mejorada en 3 pilares sobre quiebre claro `#F4EFE6` (Capítulo 7)
+1. **Operaciones, rentabilidad y control multilocal** (superficie cobre bruñido): ingeniería de carta, costeo por receta, hoteles A&B, catering y mystery shopping basado en evidencia.
+2. **Analítica, inteligencia de clientes e IA aplicada** (superficie vino espresso): agentes de IA que alertan desvíos antes del cierre de mes, retención y frecuencia respaldadas por Mentinno.
+3. **Franquicias, expansión y demanda rentable** (superficie basalto oscuro): manuales, caso de inversión por apertura y performance/CRM con New Media activado solo cuando la operación está lista.
 
-### Sección 6: Metodología orientada a retorno
-- **Encabezado (H2):** Cada proyecto empieza por el indicador que debe cambiar
-- **Subtítulo:** Antes de invertir definimos la meta, la forma de medición y el calendario de revisión.
-- **4 pasos:**
-  1. **01. Línea base:** Medimos tu situación real en margen, costo de alimentos, ticket, rotación, merma y experiencia.
-  2. **02. Caso de inversión:** Proyectamos costo, beneficio esperado y riesgo bajo escenarios prudentes.
-  3. **03. Piloto controlado:** Validamos el modelo en un local, turno o proceso específico antes de comprometer escala.
-  4. **04. Escala y seguimiento:** Desplegamos lo que demostró retorno y auditamos que los indicadores se sostengan en el tiempo.
+### Autoridad directiva (Capítulo 8)
+- **Titular (H2):** Rigor de directorio, aula de posgrado y piso de cocina
+- **Copy:** Dirección estratégica de **Juan Pablo Del Alcázar Ponce**, director de Management Gourmet y docente de posgrados y maestrías en innovación, finanzas, inteligencia artificial y marketing gastronómico en la Universidad San Francisco de Quito (USFQ). Mentinno respalda datos, analítica e IA; New Media LATAM ejecuta CRM y performance como Google Partner.
 
-### Sección 7: Autoridad directiva y respaldo institucional
-- **Encabezado (H2):** Liderazgo académico, financiero y operativo
-- **Contenido:** Estrategia dirigida por **Juan Pablo Del Alcázar Ponce**, director de Management Gourmet y docente de posgrados y maestrías en innovación, finanzas, inteligencia artificial y marketing gastronómico en la Universidad San Francisco de Quito (USFQ).
-- **Respaldo de grupo:** Mentinno aporta arquitectura de datos, inteligencia de negocios e IA aplicada. New Media ejecuta estrategia digital, CRM y performance. Operación respaldada como Google Partner.
-- **Nota de fotografía:** Utilizar retrato real aprobado de Juan Pablo Del Alcázar Ponce (o ilustración editorial corporativa mientras se entrega el archivo final en `context/references/`). Nunca sustituir con fotos de stock.
-
-### Sección 8: Conocimiento y briefings ejecutivos (autoridad editorial)
-- **Encabezado (H2):** Criterio aplicado para directores HORECA
-- **Subtítulo:** Análisis prácticos sobre rentabilidad gastronómica, agentes de IA en cocina y expansión de franquicias.
-- **3 piezas editoriales destacadas (enlazables al blog de Management Gourmet o vistas de detalle):**
-  1. **IA y agentes en cadenas de restaurantes:** Dónde generan ahorro real en inventarios, mermas y control diario antes de cierre de mes.
-  2. **Ingeniería de menú y margen real:** Cómo identificar platos de alta rotación que erosionan tu utilidad neta.
-  3. **Preparar tu marca para franquiciar:** Los 5 estándares financieros y operativos obligatorios antes de abrir el siguiente local.
-
-### Sección 9: Preguntas frecuentes (FAQ ejecutivas)
-1. **¿Qué hace diferente a Management Gourmet frente a una consultora gastronómica tradicional?**
-   Unimos criterio operativo de cocina y sala con finanzas, analítica de datos e inteligencia artificial aplicada de Mentinno. No entregamos informes teóricos: acompañamos la implementación con indicadores medibles en tu estado de resultados.
-2. **¿Trabajan únicamente en Ecuador?**
-   Nuestra sede está en Quito (Cumbayá) y lideramos proyectos en distintos países de Latinoamérica combinando diagnóstico en sitio, trabajo con datos y seguimiento remoto estructurado.
-3. **¿Cómo arranca un proyecto de consultoría?**
-   Comenzamos con una sesión de diagnóstico ejecutivo para entender tu operación, tus puntos de venta y tus datos actuales. Con esa revisión presentamos prioridades, alcance, cronograma e inversión estimada.
-4. **¿Cuándo conviene activar marketing y pauta digital?**
-   Como complemento estratégico. A través de New Media activamos campañas y CRM cuando la operación está lista para atender con consistencia y margen la demanda adicional.
-
-### Sección 10: Cierre y formulario de diagnóstico ejecutivo (KPI #1)
-- **Encabezado (H2):** Solicita un diagnóstico ejecutivo para tu operación
-- **Subtítulo:** Cuéntanos tu tipo de negocio y tu reto prioritario. Respondemos con una primera lectura clara y la ruta sugerida para empezar.
-- **Campos del formulario:**
-  - Nombre completo (`required`, `autocomplete="name"`)
-  - Correo corporativo (`type="email"`, `required`, `autocomplete="email"`)
-  - Empresa o marca (`required`, `autocomplete="organization"`)
-  - Tipo de operación HORECA (`select`: Cadena o franquicia / Restaurante o QSR / Hotel o A&B / Catering o conglomerado de alimentos / Otro)
-  - Número de locales o puntos de venta (`select`: 1 local / 2 a 5 locales / 6 a 15 locales / Más de 15 locales)
-  - Reto prioritario (`textarea`, `required`: describe brevemente el objetivo en rentabilidad, IA, expansión o control operativo)
-  - Casilla LOPDP Ecuador (no premarcada, `required`): "Autorizo a Management Gourmet y Mentinno a tratar mis datos personales únicamente para responder esta solicitud de diagnóstico ejecutivo, conforme a la Política de Privacidad y la LOPDP Ecuador."
-- **Botón de envío:** Solicitar diagnóstico ejecutivo
-- **Canal alterno inmediato:** Escribir por WhatsApp (`098 754 5519`)
-- **Microcopy de éxito:** "Recibimos tu solicitud. Revisaremos el perfil de tu operación y nos pondremos en contacto en menos de 1 día hábil."
-- **Microcopy de validación:** "Por favor revisa los campos señalados para enviar tu solicitud de diagnóstico."
-
-## 4. Especificación visual base (Agente 03)
-
-- **Sistema visual:** Mentinno Corporativo v3.0 (`deliverables/design_tokens.json`, `strict_mode: true`).
-- **Paleta obligatoria:** Fondo principal `#FFFFFF`, superficies alternas `#F9FAFB`, azul ejecutivo `#1E4A72`, cyan analítico `#00B8E6`, texto principal `#000000`, texto secundario `#6B7280`, bordes `#ABB5BF`.
-- **Contraste verificado WCAG AA:**
-  - `#1E4A72` sobre `#FFFFFF`: relación ~8.9:1 (AAA).
-  - `#FFFFFF` sobre `#1E4A72`: relación ~8.9:1 (AAA).
-  - `#000000` sobre `#00B8E6`: relación ~9.5:1 (AAA). Nunca usar texto blanco sobre `#00B8E6` en botones o etiquetas pequeñas.
-  - `#6B7280` sobre `#FFFFFF`: relación ~4.8:1 (AA).
-- **Tipografía:** `Montserrat` (400, 600, 700) para encabezados, navegación y botones; `Open Sans` (400, 600) para párrafos y formularios.
-- **Recursos gráficos:** Diagramas vectoriales SVG limpios construidos con la paleta corporativa, tablas comparativas de rentabilidad y tarjetas de métricas. Prohibido usar fotos de stock genéricas o gradientes morados.
+### Cierre y formulario cualificado (Capítulo 10)
+- **Titular (H2):** Revisemos los números reales de tu operación
+- **Subtítulo:** Completa tu perfil operativo (o arrastra el resultado de tu estimación) y recibe una lectura clara para definir por dónde empezar con retorno medible.
+- **Datos reales:** La Rioja 8, Cumbayá, Quito, Ecuador · WhatsApp `098 754 5519` · `ecuador@managementgourmet.com`.
+- **Cumplimiento:** casilla LOPDP Ecuador no premarcada, `/privacidad` y Google Consent Mode v2 (`denied` por defecto).
