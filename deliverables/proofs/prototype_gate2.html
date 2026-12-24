@@ -3,34 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Management Gourmet | Prototipo interactivo GATE 2 (v4.0)</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1013'/%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='none' stroke='%23C86428' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%23E68A3E'%3EMG%3C/text%3E%3C/svg%3E" />
+  <title>Management Gourmet | Consultoría para restaurantes, hoteles y cadenas</title>
+  <link rel="icon" type="image/png" href="./isotipo_mg_dark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Paleta alineada 100% al logotipo oficial de Management Gourmet */
     :root {
-      --ground: #0E1013;
-      --ink: #16181D;
-      --wine: #26171E;
-      --dusk: color-mix(in srgb, #26171E 62%, #0E1013);
-      --paper: #F4EFE6;
+      --ground: #110D0E;
+      --ink: #1B1516;
+      --espresso: #2A1718;
+      --espresso-brand: #503030;
+      --dusk: color-mix(in srgb, #2A1718 65%, #110D0E);
+      --paper: #F7F3EC;
       --paper-card: #FFFFFF;
-      --copper: #C86428;
-      --copper-bright: #E68A3E;
-      --copper-grad: linear-gradient(90deg, #C86428, #E68A3E);
-      --copper-weave:
+      --vermilion: #E84820;
+      --vermilion-bright: #F46B38;
+      --vermilion-grad: linear-gradient(90deg, #E84820, #F46B38);
+      --vermilion-weave:
         repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px),
-        repeating-linear-gradient(-45deg, rgba(20,13,8,0.07) 0 2px, transparent 2px 6px);
-      --on-dark: #F6F2EA;
-      --on-dark-muted: rgba(246, 242, 234, 0.76);
-      --on-light: #16181D;
-      --on-light-muted: #5C5652;
-      --on-copper: #140D08;
-      --hairline-dark: rgba(246, 242, 234, 0.13);
-      --hairline-light: rgba(22, 24, 29, 0.14);
-      --success: #3FB978;
-      --error: #E05252;
+        repeating-linear-gradient(-45deg, rgba(20,11,9,0.08) 0 2px, transparent 2px 6px);
+      --steel: #B0B0B8;
+      --on-dark: #F7F3EC;
+      --on-dark-muted: rgba(247, 243, 236, 0.78);
+      --on-light: #1A1414;
+      --on-light-muted: #5E5454;
+      --on-vermilion: #140B09;
+      --hairline-dark: rgba(247, 243, 236, 0.14);
+      --hairline-light: rgba(26, 20, 20, 0.14);
       --font-display: 'Syne', system-ui, sans-serif;
       --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -49,13 +50,13 @@
 
     body {
       font-size: clamp(1rem, 1.06vw, 1.125rem);
-      line-height: 1.6;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
 
     :where(a, button, input, select, textarea, summary):focus-visible {
-      outline: 3px solid var(--copper-bright);
+      outline: 3px solid var(--vermilion-bright);
       outline-offset: 2px;
     }
 
@@ -71,10 +72,10 @@
 
     .eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--copper-bright);
+      color: var(--vermilion-bright);
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
@@ -83,8 +84,8 @@
     .eyebrow::before {
       content: "";
       width: 1.5rem;
-      height: 1px;
-      background: var(--copper-bright);
+      height: 1.5px;
+      background: var(--vermilion-bright);
     }
 
     h1, h2, h3 {
@@ -93,28 +94,16 @@
       line-height: 1.08;
     }
 
-    /* Banner informativo de Gate 2 */
-    .gate-ribbon {
-      background: var(--ink);
-      border-bottom: 1px solid var(--hairline-dark);
-      padding: 0.5rem 1rem;
-      text-align: center;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--on-dark-muted);
-    }
-    .gate-ribbon strong { color: var(--copper-bright); }
-
-    /* HEADER STICKY ADAPTATIVO */
+    /* HEADER STICKY CON LOGOTIPO REAL */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      height: 74px;
+      height: 78px;
       display: flex;
       align-items: center;
       transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
-      background: rgba(14, 16, 19, 0.25);
+      background: rgba(17, 13, 14, 0.28);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid transparent;
     }
@@ -135,39 +124,14 @@
     .brand-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
-      color: var(--on-dark);
       text-decoration: none;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
-      background: var(--copper-grad);
-      color: var(--on-copper);
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 0.9rem;
-      display: grid;
-      place-items: center;
       flex-shrink: 0;
     }
 
-    .brand-text strong {
+    .brand-logo-img {
+      height: 46px;
+      width: auto;
       display: block;
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-    }
-
-    .brand-text span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: var(--on-dark-muted);
-      white-space: nowrap;
     }
 
     .nav-desktop {
@@ -179,42 +143,43 @@
     .nav-desktop a {
       color: var(--on-dark-muted);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
 
     .nav-desktop a:hover { color: var(--on-dark); }
 
-    .btn-copper {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 0.7rem 1.35rem;
+      padding: 0.72rem 1.4rem;
       border-radius: 999px;
       border: 0;
-      background: var(--copper-grad);
-      color: var(--on-copper);
+      background: var(--vermilion-grad);
+      color: var(--on-vermilion);
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.88rem;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.2s var(--ease), filter 0.2s ease;
+      white-space: nowrap;
     }
 
-    .btn-copper:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
 
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      padding: 0.7rem 1.3rem;
+      padding: 0.72rem 1.35rem;
       border-radius: 999px;
-      border: 1px solid rgba(246, 242, 234, 0.32);
-      background: rgba(14, 16, 19, 0.45);
+      border: 1px solid rgba(247, 243, 236, 0.34);
+      background: rgba(17, 13, 14, 0.5);
       color: var(--on-dark);
       font-family: var(--font-display);
       font-weight: 600;
@@ -222,15 +187,16 @@
       text-decoration: none;
       cursor: pointer;
       transition: border-color 0.2s ease, background-color 0.2s ease;
+      white-space: nowrap;
     }
 
-    .btn-ghost:hover { border-color: var(--copper-bright); background: rgba(200, 100, 40, 0.14); }
+    .btn-ghost:hover { border-color: var(--vermilion-bright); background: rgba(232, 72, 32, 0.16); }
 
-    .mobile-actions { display: none; align-items: center; gap: 0.4rem; flex-shrink: 0; }
+    .mobile-actions { display: none; align-items: center; gap: 0.45rem; flex-shrink: 0; }
 
     .menu-btn {
       min-height: 38px;
-      padding: 0.4rem 0.75rem;
+      padding: 0.4rem 0.8rem;
       border-radius: 999px;
       border: 1px solid var(--hairline-dark);
       background: var(--ink);
@@ -269,21 +235,17 @@
       .nav-desktop { display: none; }
       .mobile-actions { display: flex; }
       .site-header { height: 64px; }
-      .brand-mark { width: 30px; height: 30px; font-size: 0.8rem; }
-      .brand-text strong { font-size: 0.84rem; }
-      .brand-text span { font-size: 0.62rem; }
+      .brand-logo-img { height: 36px; }
     }
 
-    @media (max-width: 440px) {
-      .brand-link { gap: 0.5rem; }
-      .brand-text span { display: none; }
-      .brand-text strong { font-size: 0.82rem; }
+    @media (max-width: 420px) {
+      .brand-logo-img { height: 30px; }
     }
 
-    /* CAPÍTULO 1: HERO CINEMA LIGADO AL SCROLL */
+    /* CAPÍTULO 1: HERO EN HISTORIA DE 3 ACTOS LIGADA AL SCROLL */
     .hero-cinema {
       position: relative;
-      height: 220svh;
+      height: 240svh;
       background: var(--ground);
     }
 
@@ -312,37 +274,37 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(14,16,19,0.95) 0%, rgba(14,16,19,0.82) 45%, rgba(14,16,19,0.22) 100%),
-        linear-gradient(180deg, rgba(14,16,19,0.45) 0%, transparent 25%, rgba(14,16,19,0.86) 100%);
+        linear-gradient(90deg, rgba(17,13,14,0.94) 0%, rgba(17,13,14,0.80) 46%, rgba(17,13,14,0.18) 100%),
+        linear-gradient(180deg, rgba(17,13,14,0.42) 0%, transparent 28%, rgba(17,13,14,0.86) 100%);
     }
 
     .hero-grid {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
       gap: 2.5rem;
       align-items: end;
-      padding-block: 4rem 3rem;
+      padding-block: 4rem 2.75rem;
     }
 
     .hero-copy h1 {
-      font-size: clamp(2.25rem, 5.1vw, 4.65rem);
+      font-size: clamp(2.15rem, 5vw, 4.45rem);
       color: var(--on-dark);
-      margin-top: 1rem;
-      margin-bottom: 1.25rem;
+      margin-top: 0.9rem;
+      margin-bottom: 1.15rem;
       max-width: 15ch;
     }
 
     .hero-copy h1 em {
       font-style: normal;
-      color: var(--copper-bright);
+      color: var(--vermilion-bright);
     }
 
     .hero-sub {
       color: var(--on-dark-muted);
-      max-width: 54ch;
-      margin-bottom: 1.75rem;
+      max-width: 52ch;
+      margin-bottom: 1.65rem;
       font-size: clamp(0.98rem, 1.15vw, 1.125rem);
     }
 
@@ -350,34 +312,44 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.85rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
-    /* Hilo horario de scroll (estilo cine-reloj) */
+    /* Tarjeta de 3 actos ligada al scroll */
     .story-card {
-      background: rgba(14, 16, 19, 0.82);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(230, 138, 62, 0.35);
-      border-top: 2px solid var(--copper-bright);
-      border-radius: 10px;
-      padding: 1.35rem;
+      background: rgba(17, 13, 14, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 72, 32, 0.38);
+      border-top: 3px solid var(--vermilion);
+      border-radius: 12px;
+      padding: 1.4rem 1.5rem;
     }
 
-    .story-clock-row {
+    .story-top {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
       margin-bottom: 0.85rem;
     }
 
+    .story-act-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--vermilion-bright);
+    }
+
     .story-clock {
       font-family: var(--font-mono);
-      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-size: clamp(2.1rem, 3.5vw, 2.95rem);
       font-weight: 700;
       letter-spacing: -0.05em;
-      color: var(--copper-bright);
+      color: var(--on-dark);
       line-height: 1;
+      margin-bottom: 0.6rem;
     }
 
     .story-steps {
@@ -386,7 +358,7 @@
     }
 
     .story-dot {
-      padding: 0.3rem 0.55rem;
+      padding: 0.3rem 0.6rem;
       border-radius: 4px;
       border: 1px solid var(--hairline-dark);
       background: transparent;
@@ -397,28 +369,29 @@
     }
 
     .story-dot.active {
-      background: var(--copper);
-      border-color: var(--copper);
-      color: var(--on-copper);
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--on-vermilion);
       font-weight: 700;
     }
 
     .story-title {
       font-family: var(--font-display);
-      font-size: 1.05rem;
+      font-size: 1.12rem;
       color: var(--on-dark);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.4rem;
     }
 
     .story-desc {
-      font-size: 0.86rem;
+      font-size: 0.9rem;
       color: var(--on-dark-muted);
-      margin-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.55;
     }
 
     .story-bar-track {
       height: 3px;
-      background: rgba(246, 242, 234, 0.14);
+      background: rgba(247, 243, 236, 0.16);
       border-radius: 99px;
       overflow: hidden;
     }
@@ -426,13 +399,13 @@
     .story-bar-fill {
       height: 100%;
       width: 33%;
-      background: var(--copper-grad);
-      transition: width 0.25s var(--ease);
+      background: var(--vermilion-grad);
+      transition: width 0.28s var(--ease);
     }
 
     .scroll-hint {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--on-dark-muted);
       display: inline-flex;
       align-items: center;
@@ -440,31 +413,30 @@
     }
 
     @media (max-width: 960px) {
-      .hero-cinema { height: 185svh; }
-      .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 580px; padding-block: 1.5rem 2rem; }
-      .hero-grid { grid-template-columns: 1fr; padding-block: 0.75rem; gap: 1.25rem; }
-      .hero-copy h1 { font-size: clamp(1.95rem, 6.2vw, 3.1rem); margin-top: 0.65rem; margin-bottom: 0.75rem; }
-      .hero-sub { font-size: 0.94rem; margin-bottom: 1.1rem; }
-      .hero-ctas { margin-bottom: 1rem; }
-      .hero-bg { object-position: 72% center; }
+      .hero-cinema { height: 190svh; }
+      .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 580px; padding-block: 1.25rem 1.75rem; }
+      .hero-grid { grid-template-columns: 1fr; padding-block: 0.5rem; gap: 1.15rem; }
+      .hero-copy h1 { font-size: clamp(1.9rem, 6.2vw, 3rem); margin-top: 0.55rem; margin-bottom: 0.65rem; }
+      .hero-sub { font-size: 0.92rem; margin-bottom: 1rem; }
+      .hero-ctas { margin-bottom: 0.85rem; }
       .hero-scrim {
         background:
-          linear-gradient(180deg, rgba(14,16,19,0.52) 0%, rgba(14,16,19,0.72) 48%, rgba(14,16,19,0.92) 100%);
+          linear-gradient(180deg, rgba(17,13,14,0.52) 0%, rgba(17,13,14,0.74) 48%, rgba(17,13,14,0.93) 100%);
       }
-      .story-card { padding: 1rem 1.1rem; }
-      .story-clock { font-size: 1.75rem; }
+      .story-card { padding: 1rem 1.15rem; }
+      .story-clock { font-size: 1.8rem; }
     }
 
-    /* CAPÍTULO 2: BANDA DIAGONAL COBRE CON TEXTURA */
+    /* CAPÍTULO 2: BANDA DIAGONAL NARANJA BRASA (#E84820) CON 16 MARCAS */
     .clients-band {
       position: relative;
       z-index: 4;
-      background-color: var(--copper);
-      background-image: var(--copper-weave);
-      color: var(--on-copper);
-      clip-path: polygon(0 3.2vw, 100% 0, 100% calc(100% - 3.2vw), 0 100%);
-      margin-block: -3.2vw;
-      padding-block: clamp(4.5rem, 8vw, 7rem);
+      background-color: var(--vermilion);
+      background-image: var(--vermilion-weave);
+      color: var(--on-vermilion);
+      clip-path: polygon(0 3vw, 100% 0, 100% calc(100% - 3vw), 0 100%);
+      margin-block: -3vw;
+      padding-block: clamp(4.25rem, 7.5vw, 6.5rem);
     }
 
     .clients-head {
@@ -473,22 +445,22 @@
       justify-content: space-between;
       align-items: flex-end;
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.85rem;
     }
 
     .clients-head h2 {
-      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
-      color: var(--on-copper);
+      font-size: clamp(1.4rem, 2.5vw, 2.05rem);
+      color: var(--on-vermilion);
       max-width: 28ch;
     }
 
     .clients-head span {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(20, 13, 8, 0.78);
+      color: rgba(20, 11, 9, 0.82);
     }
 
     .clients-grid {
@@ -499,15 +471,15 @@
     }
 
     .clients-grid li {
-      border: 1px solid rgba(20, 13, 8, 0.22);
-      background: rgba(20, 13, 8, 0.07);
+      border: 1px solid rgba(20, 11, 9, 0.24);
+      background: rgba(20, 11, 9, 0.08);
       border-radius: 6px;
       padding: 0.85rem 0.75rem;
       text-align: center;
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.86rem;
-      color: rgba(20, 13, 8, 0.82);
+      color: var(--on-vermilion);
       transition: transform 0.22s var(--ease), background-color 0.22s ease, color 0.22s ease;
     }
 
@@ -521,60 +493,24 @@
       .clients-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    /* CAPÍTULO 3: VERTICALES HORECA + LÁMINAS 3:4 ASIMÉTRICAS */
+    /* SECCIÓN CLAVE 1 POST-HERO: TU TIPO DE NEGOCIO CON FOTO PROTAGONISTA CAMBIANTE */
     .chapter-dark {
       background: linear-gradient(180deg, var(--ground) 0%, var(--dusk) 100%);
-      padding-block: clamp(6rem, 10vw, 8.5rem) clamp(4.5rem, 8vw, 7rem);
+      padding-block: clamp(5.5rem, 9vw, 8rem) clamp(4.5rem, 8vw, 6.5rem);
     }
 
-    .editorial-split {
+    .seg-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(2rem, 5vw, 4.5rem);
-      align-items: start;
-    }
-
-    .stagger-gallery {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      align-items: start;
-    }
-
-    .photo-plate {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      aspect-ratio: 3 / 4;
-      border: 1px solid var(--hairline-dark);
-      background: var(--ink);
-    }
-
-    .photo-plate.offset { margin-top: 3.25rem; }
-
-    .photo-plate img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-caption {
-      position: absolute;
-      inset-inline: 0;
-      bottom: 0;
-      padding: 2.5rem 1rem 1rem;
-      background: linear-gradient(180deg, transparent, rgba(14,16,19,0.92));
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--on-dark);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
     }
 
     .seg-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin: 1.75rem 0 1.25rem;
+      margin: 1.5rem 0 1.25rem;
     }
 
     @media (max-width: 640px) {
@@ -590,40 +526,40 @@
     .seg-tab {
       white-space: nowrap;
       min-height: 44px;
-      padding: 0.55rem 1rem;
+      padding: 0.55rem 1.05rem;
       border-radius: 999px;
       border: 1px solid var(--hairline-dark);
       background: rgba(255,255,255,0.03);
       color: var(--on-dark-muted);
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
       transition: all 0.2s var(--ease);
     }
 
     .seg-tab[aria-selected="true"] {
-      background: var(--copper);
-      border-color: var(--copper);
-      color: var(--on-copper);
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: var(--on-vermilion);
       font-weight: 700;
     }
 
     .bipartite-card {
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--hairline-dark);
     }
 
     .bipartite-top {
-      background-color: var(--copper);
-      background-image: var(--copper-weave);
-      color: var(--on-copper);
+      background-color: var(--vermilion);
+      background-image: var(--vermilion-weave);
+      color: var(--on-vermilion);
       padding: 1.4rem 1.5rem;
     }
 
     .bipartite-bottom {
-      background: var(--wine);
+      background: var(--espresso);
       color: var(--on-dark);
       padding: 1.4rem 1.5rem;
       border-top: 1px solid rgba(255,255,255,0.08);
@@ -634,22 +570,90 @@
       font-size: 0.7rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.45rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
       display: block;
     }
 
-    .bipartite-top h3, .bipartite-bottom h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.35rem;
+    .bipartite-top h3, .bipartite-bottom h3 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+
+    /* Escenario fotográfico dinámico por vertical */
+    .seg-visual-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--hairline-dark);
+      background: var(--ink);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.45);
+    }
+
+    .seg-visual-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.32s var(--ease), transform 0.55s var(--ease);
+    }
+
+    .seg-visual-overlay {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 3.5rem 1.4rem 1.25rem;
+      background: linear-gradient(180deg, transparent 0%, rgba(17,13,14,0.92) 82%);
+    }
+
+    .seg-stat-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      background: var(--vermilion);
+      color: var(--on-vermilion);
+      margin-bottom: 0.45rem;
+    }
+
+    .seg-thumb-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.85rem;
+    }
+
+    .mini-plate {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--hairline-dark);
+    }
+
+    .mini-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-plate span {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 1.25rem 0.75rem 0.55rem;
+      background: linear-gradient(180deg, transparent, rgba(17,13,14,0.92));
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--on-dark);
     }
 
     @media (max-width: 960px) {
-      .editorial-split { grid-template-columns: 1fr; }
-      .photo-plate.offset { margin-top: 1.25rem; }
+      .seg-layout { grid-template-columns: 1fr; }
     }
 
-    /* CAPÍTULO 4: CALCULADORA DE FUGA DE MARGEN SOBRE LÁMINA HOTEL */
+    /* SECCIÓN CLAVE 2 POST-HERO: CALCULADORA CON GRÁFICO DINÁMICO DE FUGAS */
     .calc-scene {
       position: relative;
       overflow: hidden;
@@ -671,14 +675,14 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(90deg, rgba(14,16,19,0.95) 0%, rgba(14,16,19,0.86) 54%, rgba(14,16,19,0.34) 100%);
+      background: linear-gradient(90deg, rgba(17,13,14,0.95) 0%, rgba(17,13,14,0.88) 56%, rgba(17,13,14,0.38) 100%);
     }
 
     .calc-inner {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 2.5rem;
       align-items: center;
     }
@@ -694,7 +698,7 @@
     }
 
     .slider-label-row label {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--on-dark);
     }
@@ -703,7 +707,7 @@
       font-family: var(--font-mono);
       font-size: 1rem;
       font-weight: 700;
-      color: var(--copper-bright);
+      color: var(--vermilion-bright);
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -711,54 +715,87 @@
     input[type="range"] {
       width: 100%;
       height: 6px;
-      accent-color: var(--copper-bright);
+      accent-color: var(--vermilion-bright);
       cursor: pointer;
     }
 
     .roi-readout {
-      background: rgba(14, 16, 19, 0.84);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(230, 138, 62, 0.4);
-      border-radius: 12px;
+      background: rgba(17, 13, 14, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(232, 72, 32, 0.42);
+      border-radius: 14px;
       padding: 1.75rem;
     }
 
     .roi-big {
       font-family: var(--font-mono);
-      font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
       font-weight: 700;
       letter-spacing: -0.05em;
-      color: var(--copper-bright);
+      color: var(--vermilion-bright);
       line-height: 1.05;
-      margin-block: 0.5rem;
+      margin-block: 0.45rem;
+    }
+
+    /* Gráfico visual dinámico de las 3 fugas */
+    .leak-chart {
+      margin-block: 1.2rem 1.35rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--hairline-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .leak-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .leak-row-head span:first-child { color: var(--on-dark-muted); }
+    .leak-row-head strong { font-family: var(--font-mono); color: var(--on-dark); white-space: nowrap; }
+
+    .leak-track {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(247, 243, 236, 0.10);
+      overflow: hidden;
+    }
+
+    .leak-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s var(--ease);
     }
 
     @media (max-width: 900px) {
       .calc-inner { grid-template-columns: 1fr; }
-      .scene-scrim-left { background: rgba(14, 16, 19, 0.87); }
+      .scene-scrim-left { background: rgba(17, 13, 14, 0.88); }
     }
 
-    /* CAPÍTULO 5: CONTROL DESLIZANTE "MUEVE LA LÍNEA DE CONTROL" (CLIP-PATH DIAGONAL) */
+    /* SECCIÓN CLAVE 3A: LÍNEA DE CONTROL + GRÁFICO VISUAL DE CAMBIO */
     .control-section {
-      background: var(--wine);
+      background: var(--espresso);
       padding-block: clamp(4.5rem, 8vw, 7rem);
     }
 
     .control-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: end;
       margin-bottom: 2rem;
     }
 
     .control-slider-box {
-      min-width: min(320px, 100%);
-      background: rgba(14, 16, 19, 0.45);
+      background: rgba(17, 13, 14, 0.48);
       border: 1px solid var(--hairline-dark);
       border-radius: 10px;
-      padding: 1rem 1.25rem;
+      padding: 1.1rem 1.25rem;
     }
 
     .cut-board {
@@ -770,11 +807,11 @@
       --cut-pct: 50%;
     }
 
-    .cut-copper-layer {
+    .cut-vermilion-layer {
       position: absolute;
       inset: 0;
-      background-color: var(--copper);
-      background-image: var(--copper-weave);
+      background-color: var(--vermilion);
+      background-image: var(--vermilion-weave);
       clip-path: polygon(0 0, calc(var(--cut-pct) + 2%) 0, calc(var(--cut-pct) - 2%) 100%, 0 100%);
       transition: clip-path 0.42s var(--ease);
       pointer-events: none;
@@ -788,7 +825,7 @@
     }
 
     .cut-col {
-      min-height: 190px;
+      min-height: 185px;
       padding: 1.25rem 0.9rem;
       border: 0;
       border-right: 1px solid rgba(255,255,255,0.12);
@@ -803,35 +840,52 @@
     }
 
     .cut-col:last-child { border-right: 0; }
-
-    .cut-col.is-ai { color: var(--on-copper); }
+    .cut-col.is-ai { color: var(--on-vermilion); }
 
     .cut-badge {
       font-family: var(--font-mono);
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.85;
+      letter-spacing: 0.06em;
+      opacity: 0.88;
     }
 
     .cut-col strong {
       font-family: var(--font-display);
       font-size: 0.92rem;
-      line-height: 1.2;
+      line-height: 1.22;
+    }
+
+    .control-visual-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      align-items: stretch;
     }
 
     .cut-readout {
-      margin-top: 1.25rem;
-      padding: 1.15rem 1.35rem;
-      border-radius: 8px;
-      background: rgba(14, 16, 19, 0.55);
-      border-left: 3px solid var(--copper-bright);
-      font-size: 0.95rem;
-      color: var(--on-dark);
+      padding: 1.35rem 1.5rem;
+      border-radius: 10px;
+      background: rgba(17, 13, 14, 0.56);
+      border-left: 3px solid var(--vermilion-bright);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    /* Gráfico SVG editorial limpio: evolución de claridad y margen en 4 fases */
+    .margin-curve-card {
+      padding: 1.25rem 1.4rem;
+      border-radius: 10px;
+      background: rgba(17, 13, 14, 0.68);
+      border: 1px solid var(--hairline-dark);
     }
 
     @media (max-width: 860px) {
+      .control-header, .control-visual-row { grid-template-columns: 1fr; }
       .cut-grid { grid-template-columns: 1fr; }
       .cut-col {
         min-height: 68px;
@@ -841,47 +895,85 @@
         border-right: 0;
         border-bottom: 1px solid rgba(255,255,255,0.12);
       }
-      .cut-copper-layer {
+      .cut-vermilion-layer {
         clip-path: polygon(0 0, 100% 0, 100% var(--cut-pct), 0 calc(var(--cut-pct) + 2%));
       }
     }
 
-    /* CAPÍTULO 6: QUIEBRE CLARO PAPEL HUESO (#F4EFE6) */
+    /* SECCIÓN CLAVE 3B: QUIEBRE CLARO PAPEL DE CARTA (#F7F3EC) CON 3 PILARES FOTOGRÁFICOS */
     .paper-break {
       background: var(--paper);
       color: var(--on-light);
       padding-block: clamp(4.5rem, 8vw, 7rem);
     }
 
-    .paper-break h2 { color: var(--on-light); font-size: clamp(1.9rem, 3.8vw, 3.25rem); }
+    .paper-break h2 { color: var(--on-light); font-size: clamp(1.9rem, 3.6vw, 3.15rem); }
 
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.25rem;
-      margin-top: 2.5rem;
+      gap: 1.35rem;
+      margin-top: 2.25rem;
     }
 
     .pillar-card {
-      border-radius: 12px;
-      padding: 1.85rem;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.5rem;
+      border: 1px solid var(--hairline-light);
+      box-shadow: 0 14px 36px rgba(26, 20, 20, 0.08);
     }
 
-    .pillar-copper {
-      background-color: var(--copper);
-      background-image: var(--copper-weave);
-      color: var(--on-copper);
+    .pillar-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--ink);
     }
 
-    .pillar-wine { background: var(--wine); color: var(--on-dark); }
-    .pillar-ink { background: var(--ink); color: var(--on-dark); }
+    .pillar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-    .pillar-card h3 { font-size: 1.3rem; margin: 0.5rem 0 0.75rem; }
-    .pillar-card p { font-size: 0.92rem; opacity: 0.9; }
+    .pillar-tag {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(17, 13, 14, 0.84);
+      color: var(--on-dark);
+    }
+
+    .pillar-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .pillar-vermilion .pillar-body {
+      background-color: var(--vermilion);
+      background-image: var(--vermilion-weave);
+      color: var(--on-vermilion);
+    }
+
+    .pillar-espresso .pillar-body { background: var(--espresso); color: var(--on-dark); }
+    .pillar-ink .pillar-body { background: var(--ink); color: var(--on-dark); }
+
+    .pillar-body h3 { font-size: 1.24rem; margin-bottom: 0.55rem; }
+    .pillar-body p { font-size: 0.92rem; opacity: 0.92; line-height: 1.55; }
 
     .pillar-action {
       min-height: 44px;
@@ -894,13 +986,16 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
+      transition: background-color 0.2s ease;
     }
 
-    @media (max-width: 900px) {
+    .pillar-action:hover { background: rgba(255,255,255,0.14); }
+
+    @media (max-width: 960px) {
       .pillars-grid { grid-template-columns: 1fr; }
     }
 
-    /* CAPÍTULO 7: QUITO AL ANOCHECER + FORMULARIO */
+    /* CIERRE: QUITO AL ANOCHECER + RESPALDO HUMANO + FORMULARIO */
     .contact-scene {
       position: relative;
       overflow: hidden;
@@ -911,7 +1006,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(90deg, rgba(14,16,19,0.52) 0%, rgba(14,16,19,0.88) 58%, rgba(14,16,19,0.95) 100%);
+      background: linear-gradient(90deg, rgba(17,13,14,0.56) 0%, rgba(17,13,14,0.88) 55%, rgba(17,13,14,0.96) 100%);
     }
 
     .contact-grid {
@@ -923,18 +1018,52 @@
       align-items: center;
     }
 
+    .diff-points {
+      list-style: none;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.92rem;
+      color: var(--on-dark-muted);
+    }
+
+    .diff-points li {
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .diff-points li::before {
+      content: "•";
+      color: var(--vermilion-bright);
+      font-weight: 700;
+    }
+
     .form-card {
       background: var(--paper);
       color: var(--on-light);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: clamp(1.5rem, 3.5vw, 2.25rem);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
+    .form-logo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--hairline-light);
+    }
+
+    .form-logo-head img { height: 34px; width: auto; }
+
     .form-card label {
       display: block;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--on-light);
@@ -965,26 +1094,26 @@
 
     @media (max-width: 860px) {
       .contact-grid, .form-row-2 { grid-template-columns: 1fr; }
-      .contact-scrim { background: rgba(14,16,19,0.84); }
+      .contact-scrim { background: rgba(17,13,14,0.86); }
     }
 
-    /* FOOTER MONUMENTAL */
+    /* FOOTER CON LOGOTIPO OFICIAL Y CIERRE */
     .site-footer {
-      background: linear-gradient(180deg, var(--ground) 0%, #171D20 100%);
+      background: linear-gradient(180deg, var(--ground) 0%, #1C1314 100%);
       border-top: 1px solid var(--hairline-dark);
-      padding-block: 3.5rem 2rem;
+      padding-block: 3.5rem 2.25rem;
     }
 
-    .footer-wordmark {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(2rem, 7.6vw, 7.2rem);
-      letter-spacing: -0.05em;
-      line-height: 0.95;
-      color: var(--copper);
-      margin-bottom: 1.75rem;
-      word-break: break-word;
+    .footer-brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
     }
+
+    .footer-brand-row img { height: 64px; width: auto; }
 
     .footer-meta {
       display: flex;
@@ -997,7 +1126,7 @@
       color: var(--on-dark-muted);
     }
 
-    /* ANIMACIONES NATIVAS CSS SCROLL-DRIVEN (OPT-IN MOTION) */
+    /* SCROLL-DRIVEN ANIMATIONS NATIVAS (OPT-IN MOTION) */
     @media (prefers-reduced-motion: no-preference) {
       @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
         @keyframes mg-parallax {
@@ -1005,8 +1134,8 @@
           to { transform: translateY(6%) scale(1.06); }
         }
 
-        @keyframes mg-plate-zoom {
-          from { transform: scale(1.13); }
+        @keyframes mg-photo-reveal {
+          from { transform: scale(1.1); }
           to { transform: scale(1); }
         }
 
@@ -1016,96 +1145,89 @@
           animation-range: cover 0% cover 100%;
         }
 
-        .photo-plate img {
-          animation: mg-plate-zoom linear both;
+        .pillar-photo img {
+          animation: mg-photo-reveal linear both;
           animation-timeline: view();
-          animation-range: entry 0% cover 55%;
+          animation-range: entry 0% cover 50%;
         }
       }
     }
   </style>
 </head>
 <body>
-  <div class="gate-ribbon">
-    <strong>PROTOTIPO NAVEGABLE GATE 2 (v4.0)</strong> · Valida fotografía, contraste alternado, scrollytelling e interacción antes de escribir <code>/src/</code>
-  </div>
-
   <header class="site-header" id="siteHeader">
     <div class="container header-row">
-      <a href="#inicio" class="brand-link">
-        <span class="brand-mark" aria-hidden="true">MG</span>
-        <span class="brand-text">
-          <strong>Management Gourmet</strong>
-          <span>Mentinno · Desde 2005</span>
-        </span>
+      <a href="#inicio" class="brand-link" aria-label="Management Gourmet, inicio">
+        <img src="./logo_mg_dark_bg.png" alt="Management Gourmet" class="brand-logo-img" />
       </a>
 
       <nav class="nav-desktop" aria-label="Principal">
-        <a href="#segmentos">Segmentos</a>
-        <a href="#calculadora">Fuga de margen</a>
-        <a href="#control">Línea de control</a>
-        <a href="#pilares">Pilares</a>
-        <a href="#diagnostico" class="btn-copper">Diagnóstico</a>
+        <a href="#segmentos">Tu negocio</a>
+        <a href="#calculadora">Dónde se va la plata</a>
+        <a href="#control">Cómo trabajamos</a>
+        <a href="#pilares">Qué hacemos</a>
+        <a href="#diagnostico" class="btn-primary">Conversemos</a>
       </nav>
 
       <div class="mobile-actions">
-        <a href="#diagnostico" class="btn-copper" style="min-height:40px;padding:0.45rem 0.9rem;font-size:0.78rem;">Diagnóstico</a>
+        <a href="#diagnostico" class="btn-primary" style="min-height:38px;padding:0.4rem 0.85rem;font-size:0.76rem;">Conversemos</a>
         <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer">Menú</button>
       </div>
     </div>
   </header>
 
   <nav id="mobileDrawer" class="mobile-drawer" aria-label="Menú móvil" hidden>
-    <a href="#segmentos" class="drawer-link">Segmentos HORECA</a>
-    <a href="#calculadora" class="drawer-link">Calculadora de margen</a>
-    <a href="#control" class="drawer-link">Línea de control IA</a>
-    <a href="#pilares" class="drawer-link">Los 3 pilares</a>
-    <a href="#diagnostico" class="drawer-link">Solicitar diagnóstico</a>
+    <a href="#segmentos" class="drawer-link">Tu tipo de negocio</a>
+    <a href="#calculadora" class="drawer-link">Dónde se va la plata</a>
+    <a href="#control" class="drawer-link">Cómo trabajamos</a>
+    <a href="#pilares" class="drawer-link">Qué hacemos</a>
+    <a href="#diagnostico" class="drawer-link">Conversemos sobre tu negocio</a>
   </nav>
 
   <main>
-    <!-- CAPÍTULO 1: HERO CINEMA -->
+    <!-- CAPÍTULO 1: HERO EN HISTORIA DE 3 ACTOS -->
     <section id="inicio" class="hero-cinema">
       <div class="hero-stage">
-        <img src="./mg_hero_service.jpg" alt="Chef emplatando con pinzas de precisión bajo lámpara de cobre en pase de cocina de piedra oscura" class="hero-bg" fetchpriority="high" />
+        <img src="./mg_hero_service.jpg" alt="Chef terminando un plato bajo lámpara cálida en pase de cocina" class="hero-bg" fetchpriority="high" />
         <div class="hero-scrim" aria-hidden="true"></div>
 
         <div class="container hero-grid">
           <div class="hero-copy">
-            <span class="eyebrow">Consultoría HORECA · Analítica e IA de Mentinno</span>
-            <h1>Tu cocina vende bien. Tu <em>estado de resultados</em> debe demostrarlo.</h1>
+            <span class="eyebrow">Restaurantes, hoteles y cadenas · Desde 2005 con respaldo de Mentinno</span>
+            <h1>Tu salón se llena cada noche. Tu <em>ganancia</em> debería notarlo.</h1>
             <p class="hero-sub">
-              Un chef consultor mejora el plato. Una agencia llena la sala. Nosotros conectamos ambos con tu margen real para cadenas, restaurantes, hoteles y franquicias desde 2005.
+              Un chef mejora el plato. Una agencia llena las mesas. Nosotros nos sentamos contigo para ordenar cocina, compras y números, frenar la fuga de dinero y hacer crecer tu negocio con tranquilidad.
             </p>
             <div class="hero-ctas">
-              <a href="#diagnostico" class="btn-copper">Solicitar diagnóstico ejecutivo</a>
-              <a href="#calculadora" class="btn-ghost">Calcular fuga de margen</a>
+              <a href="#diagnostico" class="btn-primary">Pedir una primera conversación</a>
+              <a href="#calculadora" class="btn-ghost">Ver cuánto dinero se escapa hoy</a>
             </div>
-            <span class="scroll-hint">↓ Desliza para recorrer el turno completo (19:30 -> 08:00)</span>
+            <span class="scroll-hint">↓ Desliza despacio y recorre una noche real en 3 actos</span>
           </div>
 
           <aside class="story-card" aria-live="polite">
-            <div class="story-clock-row">
-              <span class="story-clock" id="storyClock">19:30</span>
-              <div class="story-steps" role="group" aria-label="Momentos del servicio">
+            <div class="story-top">
+              <span class="story-act-tag" id="storyAct">Acto 1 · El esfuerzo</span>
+              <div class="story-steps" role="group" aria-label="Los 3 actos de una jornada">
                 <button type="button" class="story-dot active" data-stage="0">19:30</button>
-                <button type="button" class="story-dot" data-stage="1">22:45</button>
+                <button type="button" class="story-dot" data-stage="1">23:15</button>
                 <button type="button" class="story-dot" data-stage="2">08:00</button>
               </div>
             </div>
-            <h2 class="story-title" id="storyTitle">Servicio lleno en sala y delivery</h2>
-            <p class="story-desc" id="storyDesc">Cuatro locales operando al 100%, pero las mermas y compras de cocina aún no se cruzan con la caja.</p>
+            <div class="story-clock" id="storyClock">19:30</div>
+            <h2 class="story-title" id="storyTitle">Todo lleno, pero sin respiro</h2>
+            <p class="story-desc" id="storyDesc">Las mesas están copadas, los pedidos no paran y tu equipo corre sin pausa. Desde afuera el negocio es un éxito total.</p>
             <div class="story-bar-track"><div class="story-bar-fill" id="storyFill"></div></div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 2: BANDA DIAGONAL DE 16 MARCAS -->
+    <!-- CAPÍTULO 2: BANDA DIAGONAL NARANJA BRASA CON 16 MARCAS REALES -->
     <section id="clientes" class="clients-band">
       <div class="container">
         <div class="clients-head">
-          <h2>Dieciséis marcas y grupos que han confiado su operación desde 2005</h2>
+          <h2>Marcas reales que confían su negocio a nuestro equipo desde 2005</h2>
           <span>Ecuador · México · Latinoamérica</span>
         </div>
         <ul class="clients-grid">
@@ -1117,59 +1239,71 @@
       </div>
     </section>
 
-    <!-- CAPÍTULO 3: VERTICALES HORECA + LÁMINAS 3:4 -->
+    <!-- SECCIÓN CLAVE 1 POST-HERO: TU TIPO DE NEGOCIO + FOTOGRAFÍA DINÁMICA POR VERTICAL -->
     <section id="segmentos" class="chapter-dark">
-      <div class="container editorial-split">
+      <div class="container seg-layout">
         <div>
-          <span class="eyebrow">Qué cambia según tu operación</span>
-          <h2 style="font-size:clamp(1.9rem,3.8vw,3.2rem);margin-top:0.85rem;margin-bottom:0.85rem;">
-            Cada modelo HORECA pierde margen en un punto distinto
+          <span class="eyebrow">Según el negocio que diriges</span>
+          <h2 style="font-size:clamp(1.85rem,3.6vw,3.1rem);margin-top:0.8rem;margin-bottom:0.85rem;">
+            Cada cocina pierde plata por una razón distinta
           </h2>
           <p style="color:var(--on-dark-muted);max-width:48ch;">
-            Selecciona tu operación para contrastar lo que automatizamos y medimos frente a la decisión que conserva tu directorio.
+            Elige el tipo de operación que manejas para ver qué ordenamos contigo y qué tranquilidad recuperas en tu día a día.
           </p>
 
-          <div class="seg-tabs" role="tablist" aria-label="Verticales HORECA">
+          <div class="seg-tabs" role="tablist" aria-label="Tipo de negocio">
             <button type="button" role="tab" aria-selected="true" class="seg-tab" data-seg="cadenas">Cadenas y franquicias</button>
-            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-seg="restaurantes">Restaurantes y QSR</button>
-            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-seg="hoteles">Hoteles y A&amp;B</button>
-            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-seg="catering">Catering y conglomerados</button>
+            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-seg="restaurantes">Restaurantes y comida rápida</button>
+            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-seg="hoteles">Hoteles y sus restaurantes</button>
+            <button type="button" role="tab" aria-selected="false" class="seg-tab" data-seg="catering">Catering y eventos</button>
           </div>
 
           <div class="bipartite-card" id="segCard" role="tabpanel"></div>
         </div>
 
-        <div class="stagger-gallery">
-          <figure class="photo-plate">
-            <img src="./mg_card_kitchen_precision.jpg" alt="Cacerola de cobre bruñido, sartén de hierro fundido, plato mate y pinzas sobre piedra pizarra oscura" loading="lazy" />
-            <figcaption class="photo-caption">01 · Costeo vivo por receta e ingeniería de carta</figcaption>
+        <div>
+          <figure class="seg-visual-stage">
+            <img id="segPhoto" src="./mg_card_multiunit_bar.jpg" alt="Barra y salón de cadena gastronómica con lámparas cálidas" loading="lazy" />
+            <figcaption class="seg-visual-overlay">
+              <span class="seg-stat-pill" id="segBadge">Control de varios locales</span>
+              <p id="segCaption" style="font-size:0.9rem;color:var(--on-dark);font-weight:500;">
+                Una sola forma de trabajar en todos tus locales, con alertas antes de que termine el mes.
+              </p>
+            </figcaption>
           </figure>
-          <figure class="photo-plate offset">
-            <img src="./mg_card_multiunit_bar.jpg" alt="Barra contemporánea con lámparas colgantes de cobre sobre mostrador de piedra oscura" loading="lazy" />
-            <figcaption class="photo-caption">02 · Estándares multilocal y experiencia en sala</figcaption>
-          </figure>
+
+          <div class="seg-thumb-row">
+            <div class="mini-plate">
+              <img src="./mg_card_kitchen_precision.jpg" alt="Utensilios de cobre y piedra de precisión en cocina" loading="lazy" />
+              <span>Recetas y porciones exactas</span>
+            </div>
+            <div class="mini-plate">
+              <img src="./mg_pillar_expansion.jpg" alt="Comedor lleno en servicio nocturno" loading="lazy" />
+              <span>Mesas llenas que sí dejan utilidad</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 4: ARTEFACTO INTERACTIVO #1 (CALCULADORA DE FUGA DE MARGEN) -->
+    <!-- SECCIÓN CLAVE 2 POST-HERO: CALCULADORA HUMANA + GRÁFICO VISUAL DINÁMICO DE 3 FUGAS -->
     <section id="calculadora" class="calc-scene">
-      <img src="./mg_scene_hotel_table.jpg" alt="Comedor de hotel boutique con mantel de lino hueso y lámparas cálidas de cobre antes del servicio" class="scene-bg" loading="lazy" />
+      <img src="./mg_scene_hotel_table.jpg" alt="Comedor de hotel boutique preparado antes de abrir puertas" class="scene-bg" loading="lazy" />
       <div class="scene-scrim-left" aria-hidden="true"></div>
 
       <div class="container calc-inner">
         <div>
-          <span class="eyebrow">Artefacto interactivo #1 · Estimador HORECA</span>
-          <h2 style="font-size:clamp(1.85rem,3.8vw,3.15rem);margin-top:0.85rem;margin-bottom:0.85rem;">
-            Cuánto margen silencioso se queda en cocina y compras cada año
+          <span class="eyebrow">Haz la cuenta rápida de tu negocio</span>
+          <h2 style="font-size:clamp(1.85rem,3.6vw,3.05rem);margin-top:0.8rem;margin-bottom:0.85rem;">
+            Cuánto dinero se escapa en silencio cada año
           </h2>
-          <p style="color:var(--on-dark-muted);margin-bottom:1.75rem;max-width:50ch;">
-            Ajusta tu escala real. El diagnóstico arrastra automáticamente tus cifras para conversar sobre retorno desde el minuto uno.
+          <p style="color:var(--on-dark-muted);margin-bottom:1.65rem;max-width:48ch;">
+            Mueve las barras con los números aproximados de tu operación. Verás al instante cuánto podrías recuperar y en qué tres puntos suele irse ese dinero.
           </p>
 
           <div class="slider-group">
             <div class="slider-label-row">
-              <label for="slLocales">Locales o puntos de venta</label>
+              <label for="slLocales">¿Cuántos locales manejas?</label>
               <span class="slider-value" id="valLocales">4 locales</span>
             </div>
             <input type="range" id="slLocales" min="1" max="30" step="1" value="4" />
@@ -1177,7 +1311,7 @@
 
           <div class="slider-group">
             <div class="slider-label-row">
-              <label for="slVenta">Venta mensual promedio por local (USD)</label>
+              <label for="slVenta">Venta promedio al mes por cada local</label>
               <span class="slider-value" id="valVenta">$45.000</span>
             </div>
             <input type="range" id="slVenta" min="15000" max="150000" step="5000" value="45000" />
@@ -1185,7 +1319,7 @@
 
           <div class="slider-group">
             <div class="slider-label-row">
-              <label for="slDesvio">Desviación estimada en Food Cost y mermas (%)</label>
+              <label for="slDesvio">Pérdida estimada entre mermas, porciones y compras</label>
               <span class="slider-value" id="valDesvio">4,5%</span>
             </div>
             <input type="range" id="slDesvio" min="2" max="10" step="0.5" value="4.5" />
@@ -1193,147 +1327,226 @@
         </div>
 
         <div class="roi-readout" aria-live="polite">
-          <span class="mono" style="font-size:0.74rem;text-transform:uppercase;color:var(--on-dark-muted);">Margen anual potencialmente recuperable</span>
+          <span class="mono" style="font-size:0.72rem;text-transform:uppercase;color:var(--on-dark-muted);">Dinero que podrías recuperar al año</span>
           <div class="roi-big" id="roiAnnual">$97.200</div>
-          <p class="mono" style="font-size:0.9rem;color:var(--on-dark);margin-bottom:0.85rem;">
-            Equivale a <strong id="roiMonthly" style="color:var(--copper-bright);">$8.100 / mes</strong> en fuga operativa silenciosa.
+          <p class="mono" style="font-size:0.88rem;color:var(--on-dark);">
+            Son cerca de <strong id="roiMonthly" style="color:var(--vermilion-bright);">$8.100 cada mes</strong> que hoy no llegan a tu bolsillo.
           </p>
-          <p style="font-size:0.78rem;color:var(--on-dark-muted);margin-bottom:1.25rem;">
-            Estimación orientativa de línea base para validar con tus estados reales en el diagnóstico ejecutivo.
-          </p>
-          <button type="button" class="btn-copper" id="sendRoiBtn" style="width:100%;">
-            Auditar estos 4 locales en un diagnóstico
+
+          <!-- Gráfico visual vivo del desglose de fugas -->
+          <div class="leak-chart" aria-label="Desglose visual estimado de la fuga mensual">
+            <div>
+              <div class="leak-row-head">
+                <span>1. Compras y alzas de proveedores sin aviso</span>
+                <strong id="leakCompras">$3.402 / mes</strong>
+              </div>
+              <div class="leak-track">
+                <div class="leak-fill" id="barCompras" style="width:42%;background:var(--vermilion);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="leak-row-head">
+                <span>2. Mermas, sobrantes y porciones sin estandarizar</span>
+                <strong id="leakMermas">$2.835 / mes</strong>
+              </div>
+              <div class="leak-track">
+                <div class="leak-fill" id="barMermas" style="width:35%;background:var(--vermilion-bright);"></div>
+              </div>
+            </div>
+            <div>
+              <div class="leak-row-head">
+                <span>3. Platos muy vendidos con precio mal calculado</span>
+                <strong id="leakCarta">$1.863 / mes</strong>
+              </div>
+              <div class="leak-track">
+                <div class="leak-fill" id="barCarta" style="width:23%;background:var(--steel);"></div>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn-primary" id="sendRoiBtn" style="width:100%;">
+            Revisar estos 4 locales en una llamada
           </button>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 5: ARTEFACTO INTERACTIVO #2 (MUEVE LA LÍNEA DE CONTROL) -->
+    <!-- SECCIÓN CLAVE 3A: LÍNEA DE CONTROL HUMANA + GRÁFICO DE EVOLUCIÓN -->
     <section id="control" class="control-section">
       <div class="container">
         <div class="control-header">
           <div>
-            <span class="eyebrow">Artefacto interactivo #2 · Gobernanza IA + Dirección</span>
-            <h2 style="font-size:clamp(1.85rem,3.8vw,3.15rem);margin-top:0.85rem;max-width:20ch;">
-              La IA detecta el desvío. <em>Tú decides</em> hasta dónde actúa.
+            <span class="eyebrow">Tecnología que te avisa · Decisiones siempre tuyas</span>
+            <h2 style="font-size:clamp(1.85rem,3.6vw,3.1rem);margin-top:0.8rem;max-width:22ch;">
+              El sistema te avisa a tiempo. <em>Tú decides</em> qué cambiar.
             </h2>
           </div>
           <div class="control-slider-box">
             <div class="slider-label-row" style="margin-bottom:0.35rem;">
-              <label for="slCut" class="mono" style="font-size:0.75rem;text-transform:uppercase;">Mueve la línea de control</label>
-              <span class="slider-value" id="valCut">Nivel 3 / 6</span>
+              <label for="slCut" class="mono" style="font-size:0.74rem;text-transform:uppercase;">Mueve la línea de apoyo</label>
+              <span class="slider-value" id="valCut">Paso 3 de 6</span>
             </div>
             <input type="range" id="slCut" min="1" max="6" step="1" value="3" />
           </div>
         </div>
 
         <div class="cut-board" id="cutBoard" style="--cut-pct:50%;">
-          <div class="cut-copper-layer" aria-hidden="true"></div>
-          <div class="cut-grid" role="group" aria-label="Niveles de control operativo">
-            <button type="button" class="cut-col is-ai" data-cut="1"><span class="cut-badge">IA · 01</span><strong>Alertas diarias de merma y compras</strong></button>
-            <button type="button" class="cut-col is-ai" data-cut="2"><span class="cut-badge">IA · 02</span><strong>Costeo vivo por receta y plato</strong></button>
-            <button type="button" class="cut-col is-ai" data-cut="3"><span class="cut-badge">IA · 03</span><strong>Tablero comparativo por local</strong></button>
-            <button type="button" class="cut-col" data-cut="4"><span class="cut-badge">Equipo · 04</span><strong>Mystery shopping y auditoría de sala</strong></button>
-            <button type="button" class="cut-col" data-cut="5"><span class="cut-badge">Equipo · 05</span><strong>Ingeniería de carta y precios</strong></button>
-            <button type="button" class="cut-col" data-cut="6"><span class="cut-badge">Equipo · 06</span><strong>Caso de inversión para franquiciar</strong></button>
+          <div class="cut-vermilion-layer" aria-hidden="true"></div>
+          <div class="cut-grid" role="group" aria-label="Qué ordena la tecnología y qué decide tu equipo">
+            <button type="button" class="cut-col is-ai" data-cut="1"><span class="cut-badge">Te avisamos · 01</span><strong>Avisos diarios de mermas y compras</strong></button>
+            <button type="button" class="cut-col is-ai" data-cut="2"><span class="cut-badge">Te avisamos · 02</span><strong>Costo real de cada plato de tu carta</strong></button>
+            <button type="button" class="cut-col is-ai" data-cut="3"><span class="cut-badge">Te avisamos · 03</span><strong>Comparación clara entre tus locales</strong></button>
+            <button type="button" class="cut-col" data-cut="4"><span class="cut-badge">Tu equipo · 04</span><strong>Visitas incógnitas para cuidar el servicio</strong></button>
+            <button type="button" class="cut-col" data-cut="5"><span class="cut-badge">Tu equipo · 05</span><strong>Ajuste de carta y precios con criterio</strong></button>
+            <button type="button" class="cut-col" data-cut="6"><span class="cut-badge">Tu equipo · 06</span><strong>Decisión de abrir o franquiciar locales</strong></button>
           </div>
         </div>
 
-        <div class="cut-readout" id="cutReadout" aria-live="polite">
-          Hasta el <strong>nivel 3</strong>: los agentes y tableros de Mentinno vigilan mermas, recetas y márgenes diarios por local; tu directorio aprueba auditorías, cambios de carta y nuevas aperturas.
+        <div class="control-visual-row">
+          <div class="cut-readout" aria-live="polite">
+            <p id="cutReadout" style="font-size:0.98rem;color:var(--on-dark);">
+              Hasta el <strong>paso 3</strong>: los tableros y alertas de Mentinno revisan mermas, costos de platos y resultados de cada local cada día; tú y tu equipo deciden ajustes de servicio, carta y nuevas aperturas.
+            </p>
+            <p style="font-size:0.84rem;color:var(--on-dark-muted);">
+              Empezamos siempre midiendo cómo estás hoy, probamos en un local o turno primero y solo escalamos lo que ya demostró resultado.
+            </p>
+          </div>
+
+          <div class="margin-curve-card">
+            <span class="mono" style="font-size:0.7rem;text-transform:uppercase;color:var(--vermilion-bright);display:block;margin-bottom:0.5rem;">
+              Cómo avanza un proyecto en 4 etapas claras
+            </span>
+            <svg viewBox="0 0 360 112" width="100%" height="112" role="img" aria-label="Gráfico de progreso en cuatro pasos: Línea base, Plan con retorno, Piloto en un local y Escala sostenida">
+              <line x1="20" y1="86" x2="340" y2="86" stroke="rgba(247,243,236,0.16)" stroke-width="1" />
+              <path d="M26 78 C95 74, 130 58, 180 46 C235 34, 285 22, 334 16" fill="none" stroke="#E84820" stroke-width="3" stroke-linecap="round" />
+              <circle cx="26" cy="78" r="5" fill="#F7F3EC" />
+              <circle cx="128" cy="60" r="5" fill="#F7F3EC" />
+              <circle cx="232" cy="34" r="5" fill="#F46B38" />
+              <circle cx="334" cy="16" r="6" fill="#E84820" />
+              <text x="20" y="104" fill="#F7F3EC" font-size="9.5" font-family="JetBrains Mono, monospace">1. Foto hoy</text>
+              <text x="104" y="104" fill="#F7F3EC" font-size="9.5" font-family="JetBrains Mono, monospace">2. Retorno</text>
+              <text x="204" y="104" fill="#F7F3EC" font-size="9.5" font-family="JetBrains Mono, monospace">3. Piloto</text>
+              <text x="302" y="104" fill="#F46B38" font-size="9.5" font-family="JetBrains Mono, monospace">4. Escala</text>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 6: QUIEBRE CLARO PAPEL HUESO (#F4EFE6) -->
+    <!-- SECCIÓN CLAVE 3B: LOS 3 PILARES CON FOTOGRAFÍA EDITORIAL PROPIA EN CADA UNO -->
     <section id="pilares" class="paper-break">
       <div class="container">
-        <span class="eyebrow" style="color:var(--copper);">Oferta mejorada · 3 pilares integrados</span>
-        <h2 style="margin-top:0.75rem;max-width:24ch;">
-          Tres frentes que conectan cocina, datos y expansión
+        <span class="eyebrow" style="color:var(--vermilion);">Tres formas concretas de ayudarte</span>
+        <h2 style="margin-top:0.75rem;max-width:25ch;">
+          Ordenamos tu cocina, tus datos y tu crecimiento en un solo lugar
         </h2>
 
         <div class="pillars-grid">
-          <article class="pillar-card pillar-copper">
-            <div>
-              <span class="mono" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;">Pilar 01 · Operaciones</span>
-              <h3>Rentabilidad y control multilocal</h3>
-              <p>Ingeniería de menú, costeo real por receta, hoteles A&amp;B, catering y mystery shopping basado en evidencia.</p>
+          <article class="pillar-card pillar-vermilion">
+            <div class="pillar-photo">
+              <img src="./mg_pillar_operations.jpg" alt="Dueño y chef revisando carta e ingredientes en cocina real" loading="lazy" />
+              <span class="pillar-tag">01 · Cocina y ganancia</span>
             </div>
-            <button type="button" class="pillar-action" data-pillar="Pilar 01: Operaciones, rentabilidad y control multilocal">Evaluar este pilar</button>
+            <div class="pillar-body">
+              <div>
+                <h3>Que cada plato y cada local dejen utilidad</h3>
+                <p>Revisamos tu carta, el costo real de tus recetas, tus compras y la atención en mesa con visitas incógnitas para que el esfuerzo diario se refleje en tu caja.</p>
+              </div>
+              <button type="button" class="pillar-action" data-pillar="Ordenar cocina, carta, costos y operación diaria">Quiero ordenar mi operación</button>
+            </div>
           </article>
 
-          <article class="pillar-card pillar-wine">
-            <div>
-              <span class="mono" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--copper-bright);">Pilar 02 · Mentinno IA</span>
-              <h3>Analítica, clientes e IA aplicada</h3>
-              <p>Agentes de IA que alertan desvíos antes del cierre de mes, analítica de frecuencia y automatización operativa.</p>
+          <article class="pillar-card pillar-espresso">
+            <div class="pillar-photo">
+              <img src="./mg_pillar_data_ai.jpg" alt="Escritorio directivo con tablero en naranja brasa mirando el salón del restaurante" loading="lazy" />
+              <span class="pillar-tag">02 · Datos e IA de Mentinno</span>
             </div>
-            <button type="button" class="pillar-action" data-pillar="Pilar 02: Analítica, inteligencia de clientes e IA aplicada">Evaluar este pilar</button>
+            <div class="pillar-body">
+              <div>
+                <h3>Números claros sin vivir pegado a Excel</h3>
+                <p>Conectamos tus ventas, compras y clientes con herramientas sencillas y alertas automáticas para saber quién vuelve, qué se desperdicia y dónde actuar hoy.</p>
+              </div>
+              <button type="button" class="pillar-action" data-pillar="Tener tableros claros, alertas automáticas y datos de clientes">Quiero tener mis números claros</button>
+            </div>
           </article>
 
           <article class="pillar-card pillar-ink">
-            <div>
-              <span class="mono" style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--copper-bright);">Pilar 03 · Escala y New Media</span>
-              <h3>Franquicias y demanda rentable</h3>
-              <p>Estándares y caso de inversión por apertura, activando CRM y performance únicamente cuando la operación está lista.</p>
+            <div class="pillar-photo">
+              <img src="./mg_pillar_expansion.jpg" alt="Comedor lleno y próspero durante el servicio nocturno" loading="lazy" />
+              <span class="pillar-tag">03 · Expansión y New Media</span>
             </div>
-            <button type="button" class="pillar-action" data-pillar="Pilar 03: Franquicias, expansión y demanda rentable">Evaluar este pilar</button>
+            <div class="pillar-body">
+              <div>
+                <h3>Abrir más locales y llenar las horas flojas</h3>
+                <p>Preparamos tu modelo para crecer o franquiciar sin perder la sazón ni el estándar, y activamos campañas con New Media cuando tu equipo está listo para atender más mesas.</p>
+              </div>
+              <button type="button" class="pillar-action" data-pillar="Preparar expansión, franquicias o atraer más clientes en horas clave">Quiero crecer con orden</button>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CAPÍTULO 7: DIAGNÓSTICO SOBRE QUITO AL ANOCHECER -->
+    <!-- CIERRE: QUITO AL ANOCHECER + DIFERENCIACIÓN HUMANA + FORMULARIO -->
     <section id="diagnostico" class="contact-scene">
-      <img src="./mg_scene_quito_dusk.jpg" alt="Terraza contemporánea con lámpara de cobre y vista a las montañas de Quito al anochecer" class="scene-bg" loading="lazy" />
+      <img src="./mg_scene_quito_dusk.jpg" alt="Terraza con lámpara cálida mirando las montañas de Quito al anochecer" class="scene-bg" loading="lazy" />
       <div class="contact-scrim" aria-hidden="true"></div>
 
       <div class="container contact-grid">
         <div>
-          <span class="eyebrow">Dirección ejecutiva · Quito y Latinoamérica</span>
-          <h2 style="font-size:clamp(1.9rem,3.8vw,3.15rem);margin-top:0.85rem;margin-bottom:1rem;">
-            Revisemos los números reales de tu operación
+          <span class="eyebrow">Quito y Latinoamérica · Desde 2005</span>
+          <h2 style="font-size:clamp(1.9rem,3.6vw,3.1rem);margin-top:0.8rem;margin-bottom:0.9rem;">
+            Hablemos sin rodeos sobre los números de tu negocio
           </h2>
-          <p style="color:var(--on-dark-muted);max-width:46ch;margin-bottom:1.5rem;">
-            Estrategia dirigida por <strong style="color:var(--on-dark);">Juan Pablo Del Alcázar Ponce</strong> (docente de posgrados USFQ), con respaldo de Mentinno y New Media LATAM (Google Partner).
+          <p style="color:var(--on-dark-muted);max-width:46ch;">
+            Trabajo dirigido por <strong style="color:var(--on-dark);">Juan Pablo Del Alcázar Ponce</strong> (docente de posgrados en la USFQ), con el respaldo de <strong style="color:var(--on-dark);">Mentinno</strong> y <strong style="color:var(--on-dark);">New Media LATAM</strong> (Google Partner).
           </p>
-          <p class="mono" style="font-size:0.82rem;color:var(--copper-bright);">
+          <ul class="diff-points">
+            <li>No entregamos informes eternos que terminan guardados en un cajón.</li>
+            <li>No somos un curso genérico: nos sentamos con tu equipo sobre tus números reales.</li>
+            <li>Medimos todo desde el primer día para que cada paso se pague solo.</li>
+          </ul>
+          <p class="mono" style="font-size:0.82rem;color:var(--vermilion-bright);">
             La Rioja 8, Cumbayá, Quito · WhatsApp 098 754 5519 · ecuador@managementgourmet.com
           </p>
         </div>
 
         <div class="form-card">
+          <div class="form-logo-head">
+            <img src="./logo_mg_light_bg.png" alt="Management Gourmet" />
+            <span class="mono" style="font-size:0.7rem;color:var(--on-light-muted);">Respuesta en menos de 1 día hábil</span>
+          </div>
+
           <form id="protoForm" novalidate>
             <div class="form-row-2">
               <div>
-                <label for="pNombre">Nombre completo</label>
-                <input id="pNombre" type="text" required placeholder="Tu nombre y apellido" />
+                <label for="pNombre">Tu nombre</label>
+                <input id="pNombre" type="text" required placeholder="Nombre y apellido" />
               </div>
               <div>
-                <label for="pCorreo">Correo corporativo</label>
+                <label for="pCorreo">Tu correo</label>
                 <input id="pCorreo" type="email" required placeholder="nombre@empresa.com" />
               </div>
             </div>
             <div class="form-row-2">
               <div>
-                <label for="pEmpresa">Cadena, restaurante u hotel</label>
-                <input id="pEmpresa" type="text" required placeholder="Nombre de tu operación" />
+                <label for="pEmpresa">Tu restaurante, cadena u hotel</label>
+                <input id="pEmpresa" type="text" required placeholder="Nombre del negocio" />
               </div>
               <div>
-                <label for="pLocales">Locales / puntos de venta</label>
+                <label for="pLocales">Cuántos locales manejas</label>
                 <input id="pLocales" type="text" value="4 locales" />
               </div>
             </div>
             <div>
-              <label for="pReto">Contexto del diagnóstico (se precarga desde la calculadora o pilares)</label>
-              <textarea id="pReto" rows="3" required placeholder="Cuéntanos qué indicador deseas mejorar primero..."></textarea>
+              <label for="pReto">¿Qué te gustaría resolver primero?</label>
+              <textarea id="pReto" rows="3" required placeholder="Cuéntanos en tus palabras qué quieres ordenar o mejorar..."></textarea>
             </div>
             <label style="display:flex;gap:0.6rem;align-items:flex-start;text-transform:none;font-family:var(--font-body);font-size:0.78rem;font-weight:400;color:var(--on-light-muted);margin-bottom:1rem;cursor:pointer;">
-              <input type="checkbox" id="pLopdp" required style="width:18px;height:18px;margin-top:2px;accent-color:var(--copper);" />
-              <span>Autorizo el tratamiento de mis datos únicamente para responder este diagnóstico conforme a la <strong>LOPDP Ecuador</strong>.</span>
+              <input type="checkbox" id="pLopdp" required style="width:18px;height:18px;margin-top:2px;accent-color:var(--vermilion);" />
+              <span>Autorizo a Management Gourmet y Mentinno a usar estos datos solo para responder mi consulta, conforme a la <strong>LOPDP Ecuador</strong>.</span>
             </label>
-            <button type="submit" class="btn-copper" style="width:100%;">Solicitar diagnóstico ejecutivo</button>
+            <button type="submit" class="btn-primary" style="width:100%;">Coordinar primera conversación</button>
             <p id="protoStatus" role="status" aria-live="polite" style="font-size:0.82rem;font-weight:600;margin-top:0.65rem;min-height:1.1rem;"></p>
           </form>
         </div>
@@ -1343,10 +1556,15 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-wordmark" aria-hidden="true">MANAGEMENT GOURMET</div>
+      <div class="footer-brand-row">
+        <img src="./logo_mg_dark_bg.png" alt="Management Gourmet" />
+        <p style="max-width:44ch;font-size:0.88rem;color:var(--on-dark-muted);">
+          Consultoría cercana, números claros y tecnología útil para restaurantes, hoteles, franquicias y grupos de alimentos y bebidas.
+        </p>
+      </div>
       <div class="footer-meta">
         <span>Un proyecto de New Media LATAM y Mentinno · Google Partner · Desde 2005</span>
-        <span>Prototipo GATE 2 · LOPDP Ecuador · Consent Mode v2</span>
+        <span>La Rioja 8, Cumbayá, Quito · WhatsApp 098 754 5519 · LOPDP Ecuador</span>
       </div>
     </div>
   </footer>
@@ -1357,9 +1575,7 @@
     const menuToggle = document.getElementById('menuToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
 
-    function syncHeader() {
-      header.classList.toggle('scrolled', window.scrollY > 40);
-    }
+    function syncHeader() { header.classList.toggle('scrolled', window.scrollY > 40); }
     window.addEventListener('scroll', syncHeader, { passive: true });
     syncHeader();
 
@@ -1384,29 +1600,33 @@
       });
     });
 
-    // Capítulo 1: Progresión narrativa ligada al scroll (y clicable)
+    // Historia de 3 actos ligada al scroll
     const HERO_STAGES = [
       {
+        act: 'Acto 1 · El esfuerzo',
         clock: '19:30',
-        title: 'Servicio lleno en sala y delivery',
-        desc: 'Cuatro locales operando al 100%, pero las mermas y compras de cocina aún no se cruzan con la caja.',
+        title: 'Todo lleno, pero sin respiro',
+        desc: 'Las mesas están copadas, los pedidos no paran y tu equipo corre sin pausa. Desde afuera el negocio es un éxito total.',
         pct: '33%'
       },
       {
-        clock: '22:45',
-        title: 'Desvío detectado antes del cierre',
-        desc: 'Los agentes de IA de Mentinno alertan +4,2% de desviación en proteínas en Local 03 antes de cerrar turno.',
+        act: 'Acto 2 · La fuga silenciosa',
+        clock: '23:15',
+        title: 'La plata se escapa sin avisarte',
+        desc: 'En un local se sirvió de más, un proveedor subió precios y tu plato más pedido casi no deja ganancia. Nadie avisa hoy: te enteras cuando el mes ya cerró.',
         pct: '67%'
       },
       {
+        act: 'Acto 3 · Vuelves a tener el mando',
         clock: '08:00',
-        title: 'Decisión lista en tu escritorio',
-        desc: 'Tablero ejecutivo con receta ajustada, margen protegido y acciones listas para aprobación directiva.',
+        title: 'Claridad antes de abrir puertas',
+        desc: 'En una sola lectura sabes qué ajustar hoy, qué local necesita apoyo y cuánto dinero real queda en tu bolsillo para crecer en paz.',
         pct: '100%'
       }
     ];
 
     const heroCinema = document.getElementById('inicio');
+    const storyAct = document.getElementById('storyAct');
     const storyClock = document.getElementById('storyClock');
     const storyTitle = document.getElementById('storyTitle');
     const storyDesc = document.getElementById('storyDesc');
@@ -1416,6 +1636,7 @@
 
     function setHeroStage(idx) {
       const s = HERO_STAGES[idx];
+      storyAct.textContent = s.act;
       storyClock.textContent = s.clock;
       storyTitle.textContent = s.title;
       storyDesc.textContent = s.desc;
@@ -1440,61 +1661,89 @@
         heroCinema.style.setProperty('--hero-y', `${(-progress * 18).toFixed(1)}px`);
         if (!manualStage || progress > 0.05) {
           manualStage = false;
-          const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
-          setHeroStage(idx);
+          setHeroStage(progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2);
         }
       }, { passive: true });
     }
 
-    // Capítulo 3: Verticales HORECA (ficha bipartita cobre / vino)
+    // Sección 1 post-Hero: Verticales con fotografía cambiante
     const SEG_DATA = {
       cadenas: {
-        aiLabel: 'Lo que automatizamos y medimos',
-        aiTitle: 'Tablero comparativo por local + alertas IA',
-        aiBody: 'Estándares únicos de cocina y compra, auditoría de experiencia y alertas diarias antes de que el desvío llegue al cierre mensual.',
-        teamLabel: 'Lo que decide tu dirección',
-        teamTitle: 'Crecer y franquiciar sin diluir el margen',
-        teamBody: 'Apruebas la siguiente apertura con modelo financiero validado y retorno calculado por punto de venta.'
+        photo: './mg_card_multiunit_bar.jpg',
+        alt: 'Barra y salón de cadena gastronómica con lámparas cálidas',
+        badge: 'Varios locales bajo el mismo estándar',
+        caption: 'Sabes al día cuál local gana, cuál se desvía y por qué, sin esperar el cierre de mes.',
+        topLabel: 'Qué ordenamos contigo',
+        topTitle: 'Una sola forma de operar en todos tus locales',
+        topBody: 'Estandarizamos recetas, compras y atención, y activamos alertas diarias cuando un local gasta o desperdicia más de la cuenta.',
+        botLabel: 'Qué tranquilidad recuperas',
+        botTitle: 'Crecer y franquiciar sin que baje la calidad ni la ganancia',
+        botBody: 'Decides tu próxima apertura sabiendo cuánto necesitas invertir y cuándo recuperas tu dinero.'
       },
       restaurantes: {
-        aiLabel: 'Lo que automatizamos y medimos',
-        aiTitle: 'Ingeniería de carta y costeo vivo por receta',
-        aiBody: 'Identificas qué platos sostienen la utilidad real y qué mermas ocultas se llevan el esfuerzo de la sala y el delivery.',
-        teamLabel: 'Lo que decide tu dirección',
-        teamTitle: 'Un negocio que no depende solo de tu presencia',
-        teamBody: 'Recuperas foco directivo para innovar, ajustar precios con criterio o abrir el siguiente concepto.'
+        photo: './mg_pillar_operations.jpg',
+        alt: 'Dueño y chef revisando carta e ingredientes en cocina real',
+        badge: 'Carta y costos que sí cuadran',
+        caption: 'Descubres qué platos sostienen el negocio y cuáles solo dan trabajo sin dejar utilidad.',
+        topLabel: 'Qué ordenamos contigo',
+        topTitle: 'Carta, porciones y compras bajo control',
+        topBody: 'Calculamos cuánto cuesta realmente cada plato que sale de cocina y ajustamos porciones y precios sin espantar a tus clientes.',
+        botLabel: 'Qué tranquilidad recuperas',
+        botTitle: 'Un restaurante que funciona aunque no estés todo el día',
+        botBody: 'Dejas de apagar incendios diarios y recuperas tiempo para dirigir, innovar o abrir otro concepto.'
       },
       hoteles: {
-        aiLabel: 'Lo que automatizamos y medimos',
-        aiTitle: 'Estado de resultados separado por centro de consumo',
-        aiBody: 'Desayuno, bar, restaurante y banquetes medidos por separado, junto a mystery shopping y capacitación de equipo.',
-        teamLabel: 'Lo que decide tu dirección',
-        teamTitle: 'Una operación de A&B que aporta margen y prestigio',
-        teamBody: 'El área gastronómica deja de verse como costo fijo y se convierte en motivo para elegir tu hotel.'
+        photo: './mg_scene_hotel_table.jpg',
+        alt: 'Comedor de hotel boutique preparado antes del servicio',
+        badge: 'Restaurante y eventos que aportan al hotel',
+        caption: 'Desayuno, bar, restaurante y salones medidos con claridad uno por uno.',
+        topLabel: 'Qué ordenamos contigo',
+        topTitle: 'Ver cuánto deja realmente cada espacio de comidas',
+        topBody: 'Separamos los números de desayunos, bar y banquetes, evaluamos la atención con visitas incógnitas y entrenamos a tu equipo.',
+        botLabel: 'Qué tranquilidad recuperas',
+        botTitle: 'Una mesa que da prestigio y también deja ganancia',
+        botBody: 'Tu oferta gastronómica deja de verse como un gasto del hotel y se vuelve un motivo para volver.'
       },
       catering: {
-        aiLabel: 'Lo que automatizamos y medimos',
-        aiTitle: 'Modelos exactos de personal, montaje y logística',
-        aiBody: 'Cotizaciones ágiles con costo real por evento y analítica de rentabilidad por cliente corporativo.',
-        teamLabel: 'Lo que decide tu dirección',
-        teamTitle: 'Elegir los contratos que sí convienen',
-        teamBody: 'Proteges el margen en eventos de alto volumen y transformas pedidos puntuales en convenios recurrentes.'
+        photo: './mg_pillar_expansion.jpg',
+        alt: 'Salón lleno durante servicio de evento y cena',
+        badge: 'Cotizaciones rápidas y rentables',
+        caption: 'Dejas de cotizar a ojo para saber con exactitud qué eventos sí te convienen.',
+        topLabel: 'Qué ordenamos contigo',
+        topTitle: 'Precios reales que incluyen personal, montaje y logística',
+        topBody: 'Armamos plantillas claras para que tu equipo cotice rápido sin regalar margen en los eventos más grandes.',
+        botLabel: 'Qué tranquilidad recuperas',
+        botTitle: 'Elegir los contratos que valen la pena',
+        botBody: 'Proteges tu utilidad en cada evento y conviertes clientes de una vez en cuentas fijas del año.'
       }
     };
 
     const segCard = document.getElementById('segCard');
+    const segPhoto = document.getElementById('segPhoto');
+    const segBadge = document.getElementById('segBadge');
+    const segCaption = document.getElementById('segCaption');
+
     function renderSeg(key) {
       const d = SEG_DATA[key];
+      segPhoto.style.opacity = '0.35';
+      setTimeout(() => {
+        segPhoto.src = d.photo;
+        segPhoto.alt = d.alt;
+        segPhoto.style.opacity = '1';
+      }, 120);
+      segBadge.textContent = d.badge;
+      segCaption.textContent = d.caption;
+
       segCard.innerHTML = `
         <div class="bipartite-top">
-          <span class="bipartite-label">${d.aiLabel}</span>
-          <h3>${d.aiTitle}</h3>
-          <p style="font-size:0.9rem;">${d.aiBody}</p>
+          <span class="bipartite-label">${d.topLabel}</span>
+          <h3>${d.topTitle}</h3>
+          <p style="font-size:0.92rem;">${d.topBody}</p>
         </div>
         <div class="bipartite-bottom">
-          <span class="bipartite-label" style="color:var(--copper-bright);">${d.teamLabel}</span>
-          <h3>${d.teamTitle}</h3>
-          <p style="font-size:0.9rem;color:var(--on-dark-muted);">${d.teamBody}</p>
+          <span class="bipartite-label" style="color:var(--vermilion-bright);">${d.botLabel}</span>
+          <h3>${d.botTitle}</h3>
+          <p style="font-size:0.92rem;color:var(--on-dark-muted);">${d.botBody}</p>
         </div>
       `;
     }
@@ -1508,7 +1757,7 @@
       });
     });
 
-    // Capítulo 4: Calculadora de fuga de margen HORECA
+    // Sección 2 post-Hero: Calculadora humana + gráfico dinámico de 3 fugas
     const slLocales = document.getElementById('slLocales');
     const slVenta = document.getElementById('slVenta');
     const slDesvio = document.getElementById('slDesvio');
@@ -1517,11 +1766,15 @@
     const valDesvio = document.getElementById('valDesvio');
     const roiAnnual = document.getElementById('roiAnnual');
     const roiMonthly = document.getElementById('roiMonthly');
+    const leakCompras = document.getElementById('leakCompras');
+    const leakMermas = document.getElementById('leakMermas');
+    const leakCarta = document.getElementById('leakCarta');
+    const barCompras = document.getElementById('barCompras');
+    const barMermas = document.getElementById('barMermas');
+    const barCarta = document.getElementById('barCarta');
     const sendRoiBtn = document.getElementById('sendRoiBtn');
 
-    function fmtUSD(n) {
-      return '$' + Math.round(n).toLocaleString('es-EC');
-    }
+    function fmtUSD(n) { return '$' + Math.round(n).toLocaleString('es-EC'); }
 
     function updateRoi() {
       const loc = Number(slLocales.value);
@@ -1530,12 +1783,25 @@
       const monthly = loc * venta * (desvio / 100);
       const annual = monthly * 12;
 
+      // Pesos realistas que varían suavemente con la escala (más locales = más peso en compras/estándar)
+      const pCompras = Math.min(48, 38 + Math.round(loc * 0.4));
+      const pMermas = 35;
+      const pCarta = 100 - pCompras - pMermas;
+
       valLocales.textContent = loc === 1 ? '1 local' : `${loc} locales`;
       valVenta.textContent = fmtUSD(venta);
       valDesvio.textContent = `${desvio.toFixed(1).replace('.', ',')}%`;
-      roiMonthly.textContent = `${fmtUSD(monthly)} / mes`;
+      roiMonthly.textContent = `${fmtUSD(monthly)} cada mes`;
       roiAnnual.textContent = fmtUSD(annual);
-      sendRoiBtn.textContent = `Auditar ${loc === 1 ? 'este local' : `estos ${loc} locales`} en un diagnóstico`;
+
+      leakCompras.textContent = `${fmtUSD(monthly * (pCompras / 100))} / mes`;
+      leakMermas.textContent = `${fmtUSD(monthly * (pMermas / 100))} / mes`;
+      leakCarta.textContent = `${fmtUSD(monthly * (pCarta / 100))} / mes`;
+      barCompras.style.width = `${pCompras}%`;
+      barMermas.style.width = `${pMermas}%`;
+      barCarta.style.width = `${pCarta}%`;
+
+      sendRoiBtn.textContent = `Revisar ${loc === 1 ? 'este local' : `estos ${loc} locales`} en una llamada`;
     }
     [slLocales, slVenta, slDesvio].forEach(el => el.addEventListener('input', updateRoi));
     updateRoi();
@@ -1543,19 +1809,19 @@
     sendRoiBtn.addEventListener('click', () => {
       const loc = Number(slLocales.value);
       document.getElementById('pLocales').value = loc === 1 ? '1 local' : `${loc} locales`;
-      document.getElementById('pReto').value = `Estimación inicial: ${loc} local(es), venta promedio ${valVenta.textContent}/mes y desviación ${valDesvio.textContent} (~${roiAnnual.textContent}/año recuperables). Deseo revisar línea base.`;
+      document.getElementById('pReto').value = `Tengo ${loc === 1 ? '1 local' : `${loc} locales`} (venta promedio ${valVenta.textContent}/mes) y estimo una fuga cercana a ${roiAnnual.textContent} al año. Quisiera revisar dónde empezar a ordenar.`;
       document.getElementById('diagnostico').scrollIntoView({ behavior: 'smooth' });
       document.getElementById('pNombre').focus({ preventScroll: true });
     });
 
-    // Capítulo 5: Control deslizante "Mueve la línea de control"
+    // Sección 3A: Línea de apoyo humana
     const CUT_NOTES = [
-      'Nivel 1: los agentes de IA de Mentinno alertan mermas y variaciones de compras diarias; tu equipo opera el resto.',
-      'Nivel 2: IA y tableros automatizan alertas de merma y costeo vivo por receta; dirección aprueba controles por local y carta.',
-      'Nivel 3: los agentes y tableros de Mentinno vigilan mermas, recetas y márgenes diarios por local; tu directorio aprueba auditorías, cambios de carta y nuevas aperturas.',
-      'Nivel 4: se suma mystery shopping basado en evidencia en sala; dirección decide ajustes de carta, precios y expansión.',
-      'Nivel 5: acompañamos hasta ingeniería de carta y optimización de precios con datos; tu directorio decide inversión y franquicias.',
-      'Nivel 6: acompañamiento integral de punta a punta desde control diario con IA hasta caso de inversión para escalar y franquiciar.'
+      'Hasta el paso 1: recibes avisos diarios cuando suben precios o mermas en cocina; tu equipo decide todo lo demás.',
+      'Hasta el paso 2: sabes al instante cuánto cuesta cada plato y qué compras se salieron de presupuesto.',
+      'Hasta el paso 3: ves en una sola pantalla cómo va cada local cada día; tú y tu equipo deciden visitas de servicio, cambios de carta y aperturas.',
+      'Hasta el paso 4: sumamos visitas incógnitas para cuidar la experiencia del cliente en mesa; tú apruebas cambios en carta y expansión.',
+      'Hasta el paso 5: te acompañamos a renovar tu carta y precios con números reales; tu equipo decide el ritmo de crecimiento.',
+      'Hasta el paso 6: caminamos contigo de principio a fin, desde ordenar el día a día hasta abrir o franquiciar nuevos locales con seguridad.'
     ];
 
     const slCut = document.getElementById('slCut');
@@ -1566,13 +1832,13 @@
 
     function setCut(level) {
       slCut.value = String(level);
-      valCut.textContent = `Nivel ${level} / 6`;
+      valCut.textContent = `Paso ${level} de 6`;
       cutBoard.style.setProperty('--cut-pct', `${(level / 6) * 100}%`);
       cutCols.forEach((col, i) => {
         const isAi = i + 1 <= level;
         col.classList.toggle('is-ai', isAi);
         const badge = col.querySelector('.cut-badge');
-        badge.textContent = `${isAi ? 'IA / Datos' : 'Tu dirección'} · 0${i + 1}`;
+        badge.textContent = `${isAi ? 'Te avisamos' : 'Tu equipo'} · 0${i + 1}`;
       });
       cutReadout.textContent = CUT_NOTES[level - 1];
     }
@@ -1581,26 +1847,26 @@
     cutCols.forEach(col => col.addEventListener('click', () => setCut(Number(col.dataset.cut))));
     setCut(3);
 
-    // Botones de pilares que precargan diagnóstico
+    // Botones de pilares que precargan la conversación
     document.querySelectorAll('[data-pillar]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.getElementById('pReto').value = `Interés en ${btn.dataset.pillar}.`;
+        document.getElementById('pReto').value = `Me interesa conversar sobre: ${btn.dataset.pillar}.`;
         document.getElementById('diagnostico').scrollIntoView({ behavior: 'smooth' });
         document.getElementById('pNombre').focus({ preventScroll: true });
       });
     });
 
-    // Validación interactiva del formulario del prototipo
+    // Validación cercana del formulario
     document.getElementById('protoForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const status = document.getElementById('protoStatus');
       if (!e.target.checkValidity()) {
         status.style.color = '#B91C1C';
-        status.textContent = 'Completa los campos obligatorios y marca la autorización LOPDP Ecuador.';
+        status.textContent = 'Completa tus datos y marca la autorización de privacidad para enviarnos tu consulta.';
         return;
       }
       status.style.color = '#15803D';
-      status.textContent = 'Prototipo validado: en Etapa 3 este envío abre resumen en WhatsApp (098 754 5519) y dispara evento dataLayer.';
+      status.textContent = '¡Listo! En la versión final este botón abre el resumen directo en WhatsApp (098 754 5519) y avisa a nuestro equipo.';
     });
   </script>
 </body>

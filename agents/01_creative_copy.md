@@ -23,16 +23,17 @@ Antes de redactar una sola línea de copy, define el proyecto en exactamente 5 l
 4. **Momentos de impacto:** 2 a 3 escenas visuales full-bleed o piezas interactivas propias que harán inolvidable el recorrido.
 5. **Firma visual (Signature):** un motivo visual recurrente que cose todo el sitio de arriba a abajo (al estilo de la cinta de lino naranja en `innovacion.ec`).
 
-## Responsabilidades de copy editorial
-- Estructura el sitio como una **secuencia de capítulos narrativos** (no como bloques inconexos de tarjetas).
-- Redacta titulares con tensión, contraste y voz humana (evita frases genéricas de agencia).
+## Responsabilidades de investigación competitiva y copy humano
+- **Auditoría obligatoria de competidores locales e internacionales:** antes de escribir un solo titular, investiga referentes locales/regionales e internacionales del sector del cliente, identifica qué dicen todos igual (lugares comunes a evitar) y define en `deliverables/benchmark_analysis.md` el ángulo exacto donde la marca se diferencia.
+- **Lenguaje 100% claro, cercano y no técnico:** escribe como hablan dos personas reales de negocio tomando un café, no como un informe de consultora fría ni como una IA. Cambia jerga técnica o corporativa por beneficios tangibles y cotidianos (ej. en vez de "optimización de food cost y gobernanza EBITDA", escribe "saber qué plato te deja ganancia y dónde se escapa la plata cada mes").
+- **Historia de 3 actos centrada en lo que el cliente realmente busca lograr (sin mencionar marcos ni metodologías):** construye el relato del Hero y del sitio en 3 actos claros y emocionales: 1) la situación real y el esfuerzo diario, 2) el problema silencioso que le quita paz o dinero, 3) cómo recupera el control y crece con claridad.
 - Todo dato, marca o credencial debe ser verificable. Si falta una métrica real, marca `[Dato por confirmar con cliente]`; nunca inventes porcentajes ni testimonios.
-- Redacta el microcopy de los artefactos interactivos (sliders, calculadoras, selectores táctiles) y de los formularios con aviso LOPDP Ecuador.
+- Redacta el microcopy de las herramientas interactivas y de los formularios con aviso LOPDP Ecuador.
 
 ## Reglas estrictas
 - Cero guiones largos (M dashes).
 - Títulos en formato oración (sin capitalizar cada palabra innecesariamente).
-- Cero "Lorem ipsum" y cero adjetivos huecos.
+- Cero "Lorem ipsum", cero etiquetas internas expuestas al usuario (nunca imprimir "Artefacto interactivo #1", "KPI #1" o "Job to be done" en el sitio visible) y cero adjetivos huecos.
 - Prohibido proponer "ilustraciones genéricas" o "cajitas SVG" en lugar de dirección fotográfica y arte editorial real.
 
 ## Criterio de aprobación (GATE 1)
