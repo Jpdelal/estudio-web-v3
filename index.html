@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Digital Agéntico v3.0 | Mentinno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #1E4A72;
+      --cyan: #00B8E6;
+      --gris: #6B7280;
+      --negro: #000000;
+      --blanco: #FFFFFF;
+      --fondo: #F9FAFB;
+      --borde: #ABB5BF;
+      --font-display: 'Montserrat', sans-serif;
+      --font-body: 'Open Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--fondo);
+      color: var(--negro);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(button, input, select, textarea, a):focus-visible {
+      outline: 3px solid var(--cyan);
+      outline-offset: 2px;
+    }
+
+    header {
+      background: var(--blanco);
+      border-bottom: 1px solid var(--borde);
+      padding: 1rem 2rem;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--azul);
+    }
+
+    .brand span {
+      color: var(--cyan);
+      font-weight: 400;
+      font-size: 0.88rem;
+      margin-left: 0.5rem;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      min-height: 36px;
+      border-radius: 4px;
+      border: 1px solid var(--borde);
+      color: var(--gris);
+      background: var(--fondo);
+      cursor: pointer;
+    }
+
+    .step-pill.active {
+      background: var(--azul);
+      color: var(--blanco);
+      border-color: var(--azul);
+    }
+
+    .step-pill.done {
+      border-color: var(--cyan);
+      color: var(--azul);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    .panel {
+      display: none;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      color: var(--azul);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--cyan);
+    }
+
+    .subtitle {
+      color: var(--gris);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 760px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-card {
+      text-align: left;
+      font-weight: 400;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      padding: 1.25rem;
+      background: var(--blanco);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .mode-card:hover {
+      border-color: var(--cyan);
+    }
+
+    .mode-card.selected {
+      border: 2px solid var(--azul);
+      background: #f0f6fa;
+    }
+
+    .mode-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--azul);
+      margin-bottom: 0.35rem;
+    }
+
+    .mode-card p {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--gris);
+      line-height: 1.45;
+    }
+
+    .field {
+      margin-bottom: 1.15rem;
+    }
+
+    label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--azul);
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: max(1rem, 1em);
+      padding: 0.65rem 0.8rem;
+      min-height: 44px;
+      border: 1px solid var(--borde);
+      border-radius: 4px;
+      background: var(--blanco);
+      color: var(--negro);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .row-2 { grid-template-columns: 1fr; }
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--borde);
+      border-radius: 6px;
+      padding: 1.25rem;
+      text-align: center;
+      background: var(--fondo);
+      margin-bottom: 1rem;
+    }
+
+    .upload-zone[hidden] {
+      display: none;
+    }
+
+    .upload-zone input {
+      margin-top: 0.5rem;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--borde);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    button {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.7rem 1.25rem;
+      min-height: 44px;
+      border-radius: 4px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--azul); color: var(--blanco); }
+    .btn-primary:hover { background: #163a5a; }
+    .btn-accent { background: var(--cyan); color: var(--negro); }
+    .btn-accent:hover { background: #00a0c9; }
+    .btn-outline { background: transparent; border: 1px solid var(--borde); color: var(--azul); }
+    .btn-outline:hover { border-color: var(--azul); }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      font-size: 0.82rem;
+      padding: 0.45rem 0.9rem;
+      min-height: 38px;
+      background: var(--fondo);
+      color: var(--gris);
+      border: 1px solid var(--borde);
+    }
+
+    .tab.active {
+      background: var(--azul);
+      color: var(--blanco);
+      border-color: var(--azul);
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 280px;
+      max-height: 440px;
+    }
+
+    .status {
+      font-size: 0.85rem;
+      color: var(--azul);
+      font-weight: 600;
+      margin-top: 0.5rem;
+      min-height: 1.2rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">MENTINNO <span>Estudio Digital Agéntico v3.0</span></div>
+      <nav class="stepper" aria-label="Progreso del asistente">
+        <button type="button" class="step-pill active" data-go="1" aria-current="step">1. Inicio</button>
+        <button type="button" class="step-pill" data-go="2">2. Contexto y referencias</button>
+        <button type="button" class="step-pill" data-go="3">3. Dirección y stack</button>
+        <button type="button" class="step-pill" data-go="4">4. Paquete para Antigravity</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PASO 1 -->
+    <section class="panel active" id="step-1" aria-labelledby="step-1-heading">
+      <h1 id="step-1-heading" tabindex="-1">¿Cómo quieres iniciar tu proyecto web?</h1>
+      <p class="subtitle">Elige una vía de entrada. Al final obtendrás <code>00_brief.md</code>, <code>design_tokens.json</code> y el prompt listo para entregar a Antigravity.</p>
+
+      <div class="mode-grid" role="group" aria-label="Vía de entrada del proyecto">
+        <button type="button" class="mode-card selected" data-mode="wizard" aria-pressed="true">
+          <strong>Preguntas guiadas</strong>
+          <p>Responde preguntas puntuales paso a paso para estructurar el brief sin redactar desde cero.</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="upload" aria-pressed="false">
+          <strong>Subir brief existente</strong>
+          <p>Carga un archivo <code>.md</code>, <code>.txt</code> o <code>.json</code> y el panel integrará su contenido directo al pedido.</p>
+        </button>
+        <button type="button" class="mode-card" data-mode="reference" aria-pressed="false">
+          <strong>Partir de referencias</strong>
+          <p>Indica URLs de inspiración y define qué quieres superar o diferenciar visualmente.</p>
+        </button>
+      </div>
+
+      <div id="uploadBox" class="upload-zone" hidden>
+        <label for="briefFile">Sube tu brief (.md, .txt o .json)</label>
+        <input type="file" id="briefFile" accept=".md,.txt,.json" />
+        <p class="status" id="fileStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="nav-bar">
+        <span style="font-size:0.85rem;color:var(--gris);">Sin complicaciones: todo queda conectado al mismo flujo.</span>
+        <button type="button" class="btn-primary" data-next="2">Continuar</button>
+      </div>
+    </section>
+
+    <!-- PASO 2 -->
+    <section class="panel" id="step-2" aria-labelledby="step-2-heading" hidden>
+      <h2 id="step-2-heading" tabindex="-1">2. Contexto del negocio y referencias</h2>
+      <p class="subtitle">Completa solo lo que no esté ya en tu archivo subido.</p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="marca">Marca o proyecto</label>
+          <input type="text" id="marca" name="marca" value="Mentinno" placeholder="Ej. Mentinno o nombre del cliente" enterkeyhint="next" />
+        </div>
+        <div class="field">
+          <label for="kpi">Objetivo principal (KPI #1)</label>
+          <input type="text" id="kpi" name="kpi" value="Generar solicitudes de diagnóstico ejecutivo" enterkeyhint="next" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="audiencia">Audiencia objetivo y fricción principal</label>
+        <textarea id="audiencia" name="audiencia" placeholder="Ej. Directores y gerentes que necesitan resultados medibles en transformación digital y analítica."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="oferta">Oferta concreta y prueba social</label>
+        <textarea id="oferta" name="oferta" placeholder="Ej. Consultoría, metodología propia, casos reales y trayectoria desde 2005."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="referencias">URLs o referencias visuales (una por línea)</label>
+        <textarea id="referencias" name="referencias" spellcheck="false" autocapitalize="none" placeholder="https://innovacion.ec/&#10;Otras referencias de interacción, ritmo o estética..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="uploadedContent">Texto adicional o contenido leído del archivo subido</label>
+        <textarea id="uploadedContent" name="uploadedContent" placeholder="Si subiste un archivo en el paso 1, aparecerá aquí automáticamente."></textarea>
+      </div>
+
+      <div class="nav-bar">
+        <button type="button" class="btn-outline" data-next="1">Atrás</button>
+        <button type="button" class="btn-primary" data-next="3">Continuar</button>
+      </div>
+    </section>
+
+    <!-- PASO 3 -->
+    <section class="panel" id="step-3" aria-labelledby="step-3-heading" hidden>
+      <h2 id="step-3-heading" tabindex="-1">3. Dirección visual, stack y modo de ejecución</h2>
+      <p class="subtitle">Define las reglas de diseño y qué tan autónomo quieres que avance Antigravity.</p>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="brandStyle">Sistema visual base</label>
+          <select id="brandStyle" name="brandStyle">
+            <option value="mentinno">Mentinno corporativo (#1E4A72, #00B8E6, Montserrat/Open Sans)</option>
+            <option value="editorial_dark">Editorial de alto contraste (Oscuro #0A0A0C + acento cyan)</option>
+            <option value="custom">Personalizado según referencias adjuntas</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="stack">Stack técnico</label>
+          <select id="stack" name="stack">
+            <option value="Astro + Tailwind CSS + GSAP">Astro + Tailwind CSS + GSAP</option>
+            <option value="Next.js + Tailwind CSS + Framer Motion">Next.js + Tailwind CSS + Framer Motion</option>
+            <option value="HTML + CSS + JS vanilla">HTML + CSS + JS vanilla</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="autonomia">Modo de ejecución en Antigravity</label>
+        <select id="autonomia" name="autonomia">
+          <option value="gate1">Detenerse en Gate 1 (revisar concepto, copy y tokens antes de programar)</option>
+          <option value="full">Avance completo en secuencia (Etapas 1 a 4 hasta qa_report.md)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="prohibiciones">Prohibiciones y cumplimiento obligatorio</label>
+        <input type="text" id="prohibiciones" name="prohibiciones" value="Sin fotos de stock genéricas, sin gradientes morados, sin guiones largos (M dashes), cumplir LOPDP Ecuador y Consent Mode v2." />
+      </div>
+
+      <div class="nav-bar">
+        <button type="button" class="btn-outline" data-next="2">Atrás</button>
+        <button type="button" class="btn-accent" id="buildBtn">Generar paquete listo</button>
+      </div>
+    </section>
+
+    <!-- PASO 4 -->
+    <section class="panel" id="step-4" aria-labelledby="step-4-heading" hidden>
+      <h2 id="step-4-heading" tabindex="-1">4. Todo listo para entregar a Antigravity</h2>
+      <p class="subtitle">Descarga los archivos en tu carpeta del proyecto y pega el prompt maestro en el chat de Antigravity.</p>
+
+      <div class="tabs" role="tablist" aria-label="Artefactos generados">
+        <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="output" data-out="prompt">Prompt maestro</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="output" data-out="brief">context/00_brief.md</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="output" data-out="tokens">deliverables/design_tokens.json</button>
+      </div>
+
+      <pre id="output" role="tabpanel" tabindex="0"></pre>
+
+      <div class="nav-bar">
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+          <button type="button" class="btn-outline" data-next="3">Editar pedido</button>
+          <button type="button" class="btn-outline" id="dlBrief">Descargar 00_brief.md</button>
+          <button type="button" class="btn-outline" id="dlTokens">Descargar design_tokens.json</button>
+        </div>
+        <button type="button" class="btn-accent" id="copyBtn">Copiar salida actual</button>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    let currentStep = 1;
+    let selectedMode = 'wizard';
+    let currentOut = 'prompt';
+    let artifacts = { prompt: '', brief: '', tokens: '' };
+
+    function goStep(n, moveFocus = true) {
+      currentStep = n;
+      document.querySelectorAll('.panel').forEach((p, idx) => {
+        const isActive = idx + 1 === n;
+        p.classList.toggle('active', isActive);
+        p.hidden = !isActive;
+      });
+      document.querySelectorAll('.step-pill').forEach((pill, idx) => {
+        const isActive = idx + 1 === n;
+        pill.classList.toggle('active', isActive);
+        pill.classList.toggle('done', idx + 1 < n);
+        if (isActive) {
+          pill.setAttribute('aria-current', 'step');
+        } else {
+          pill.removeAttribute('aria-current');
+        }
+      });
+      if (n === 4) buildArtifacts();
+      if (moveFocus) {
+        const heading = document.getElementById(`step-${n}-heading`);
+        if (heading) heading.focus();
+      }
+    }
+
+    document.querySelectorAll('.step-pill').forEach(pill => {
+      pill.addEventListener('click', () => goStep(Number(pill.dataset.go)));
+    });
+
+    document.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => goStep(Number(btn.dataset.next)));
+    });
+
+    document.getElementById('buildBtn').addEventListener('click', () => {
+      buildArtifacts();
+      goStep(4);
+    });
+
+    document.querySelectorAll('.mode-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.mode-card').forEach(c => {
+          c.classList.remove('selected');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        card.classList.add('selected');
+        card.setAttribute('aria-pressed', 'true');
+        selectedMode = card.dataset.mode;
+        document.getElementById('uploadBox').hidden = selectedMode !== 'upload';
+      });
+    });
+
+    document.getElementById('briefFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('uploadedContent').value = reader.result;
+        document.getElementById('fileStatus').textContent = `Archivo cargado: ${file.name}`;
+      };
+      reader.readAsText(file);
+    });
+
+    function buildTokens(styleKey) {
+      const isDark = styleKey === 'editorial_dark';
+      return JSON.stringify({
+        meta: {
+          system_name: styleKey === 'mentinno'
+            ? 'Mentinno Corporativo v3.0'
+            : styleKey === 'editorial_dark'
+              ? 'Editorial High-Impact v3.0'
+              : 'Personalizado por Referencias v3.0',
+          strict_mode: true
+        },
+        palette: isDark ? {
+          bg_primary: '#0A0A0C',
+          bg_surface: '#121216',
+          text_primary: '#F4F4F5',
+          text_secondary: '#A1A1AA',
+          accent_primary: '#00B8E6',
+          accent_secondary: '#1E4A72',
+          border_subtle: 'rgba(255,255,255,0.12)'
+        } : {
+          bg_primary: '#FFFFFF',
+          bg_surface: '#F9FAFB',
+          text_primary: '#000000',
+          text_secondary: '#6B7280',
+          accent_primary: '#1E4A72',
+          accent_secondary: '#00B8E6',
+          border_subtle: '#ABB5BF'
+        },
+        typography: {
+          font_display: "'Montserrat', sans-serif",
+          font_body: "'Open Sans', sans-serif",
+          scale: {
+            hero: 'clamp(2.5rem, 5.5vw, 4.75rem)',
+            h2: 'clamp(1.85rem, 3.5vw, 3rem)',
+            h3: 'clamp(1.3rem, 2vw, 1.65rem)',
+            body: 'clamp(1rem, 1.05vw, 1.125rem)'
+          }
+        },
+        motion: {
+          easing_snappy: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          duration_micro: '180ms',
+          duration_reveal: '600ms',
+          reduced_motion_fallback: 'instant-opacity-only'
+        }
+      }, null, 2);
+    }
+
+    function buildArtifacts() {
+      const marca = document.getElementById('marca').value.trim() || '[Marca]';
+      const kpi = document.getElementById('kpi').value.trim() || '[KPI #1]';
+      const audiencia = document.getElementById('audiencia').value.trim() || '[Audiencia]';
+      const oferta = document.getElementById('oferta').value.trim() || '[Oferta y prueba social]';
+      const referencias = document.getElementById('referencias').value.trim() || 'Ninguna indicada';
+      const uploaded = document.getElementById('uploadedContent').value.trim();
+      const brandStyle = document.getElementById('brandStyle').value;
+      const stack = document.getElementById('stack').value;
+      const autonomia = document.getElementById('autonomia').value;
+      const prohibiciones = document.getElementById('prohibiciones').value.trim();
+
+      artifacts.tokens = buildTokens(brandStyle);
+
+      artifacts.brief = `# Brief del proyecto
+
+- Marca / Proyecto: ${marca}
+- Vía de entrada: ${selectedMode}
+- KPI principal: ${kpi}
+- Audiencia y fricción: ${audiencia}
+- Oferta y prueba social: ${oferta}
+- Stack obligatorio: ${stack}
+- Prohibiciones y cumplimiento: ${prohibiciones}
+
+## Referencias
+${referencias}
+${uploaded ? `\n## Contexto adicional / Brief cargado\n${uploaded}\n` : ''}`;
+
+      const execInstruction = autonomia === 'full'
+        ? 'Ejecuta de forma secuencial las Etapas 1, 2, 3 y 4 definidas en `ORCHESTRATOR.md`, generando todos los entregables en `/deliverables/`, el código en `/src/`, corriendo `bash scripts/verify.sh` y dejando el cierre documentado en `/deliverables/qa_report.md`.'
+        : 'Ejecuta la Etapa 1 invocando `agents/01_creative_copy.md`, `agents/02_ux_architecture.md` y `agents/03_design_system.md`, genera `/deliverables/creative_direction.md`, `/deliverables/ux_sitemap.md` y actualiza `/deliverables/design_tokens.json`. Detente en el GATE 1 para mi aprobación.';
+
+      artifacts.prompt = `Lee \`ORCHESTRATOR.md\`, \`context/00_brief.md\`, \`context/01_brand_dna.md\`, \`deliverables/design_tokens.json\` y los archivos en \`context/references/\`.
+
+Proyecto activo: ${marca}
+Stack obligatorio: ${stack}
+
+${execInstruction}
+
+Reglas estrictas: respeta los tokens, evita plantillas genéricas, redacta copy real (no Lorem ipsum) y no uses guiones largos (M dashes).`;
+
+      renderOutput();
+    }
+
+    function renderOutput() {
+      document.getElementById('output').textContent = artifacts[currentOut];
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+        currentOut = tab.dataset.out;
+        renderOutput();
+      });
+    });
+
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('dlBrief').addEventListener('click', () => {
+      buildArtifacts();
+      downloadFile('00_brief.md', artifacts.brief, 'text/markdown;charset=utf-8');
+      document.getElementById('status').textContent = 'Descargado 00_brief.md';
+    });
+
+    document.getElementById('dlTokens').addEventListener('click', () => {
+      buildArtifacts();
+      downloadFile('design_tokens.json', artifacts.tokens, 'application/json;charset=utf-8');
+      document.getElementById('status').textContent = 'Descargado design_tokens.json';
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('output').textContent);
+        document.getElementById('status').textContent = 'Copiado al portapapeles.';
+      } catch {
+        document.getElementById('status').textContent = 'Selecciona el texto y copia manualmente.';
+      }
+    });
+  </script>
+</body>
+</html>

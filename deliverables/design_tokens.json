@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "system_name": "Mentinno Corporativo v3.0",
+    "strict_mode": true
+  },
+  "palette": {
+    "bg_primary": "#FFFFFF",
+    "bg_surface": "#F9FAFB",
+    "text_primary": "#000000",
+    "text_secondary": "#6B7280",
+    "accent_primary": "#1E4A72",
+    "accent_secondary": "#00B8E6",
+    "border_subtle": "#ABB5BF"
+  },
+  "typography": {
+    "font_display": "'Montserrat', sans-serif",
+    "font_body": "'Open Sans', sans-serif",
+    "scale": {
+      "hero": "clamp(2.5rem, 5.5vw, 4.75rem)",
+      "h2": "clamp(1.85rem, 3.5vw, 3rem)",
+      "h3": "clamp(1.3rem, 2vw, 1.65rem)",
+      "body": "clamp(1rem, 1.05vw, 1.125rem)"
+    }
+  },
+  "motion": {
+    "easing_snappy": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "duration_micro": "180ms",
+    "duration_reveal": "600ms",
+    "reduced_motion_fallback": "instant-opacity-only"
+  }
+}
