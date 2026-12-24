@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../data/managementGourmet';
+import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
@@ -8,102 +9,66 @@ import { SITE } from '../data/managementGourmet';
   description="Política de tratamiento de datos personales, derechos ARCO+ conforme a la LOPDP Ecuador y gestión de cookies con Google Consent Mode v2 de Management Gourmet."
   canonicalPath="/privacidad"
 >
-  <section class="section-pad bg-bg-primary">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-      <div class="pb-6 border-b border-border-subtle">
-        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
-          Cumplimiento normativo · LOPDP Ecuador
-        </p>
-        <h1 class="heading-section text-accent-primary">
+  <section class="bg-paper text-on-light py-14 sm:py-20">
+    <div class="w-[min(820px,100%-clamp(2rem,6vw,4rem))] mx-auto space-y-8">
+      <div class="pb-6 border-b border-on-light/15">
+        <span class="eyebrow-line text-vermilion">Cumplimiento normativo · LOPDP Ecuador</span>
+        <h1 class="text-3xl sm:text-4xl font-bold text-on-light mt-3">
           Política de privacidad y protección de datos personales
         </h1>
-        <p class="text-sm text-text-secondary mt-3">
-          En <strong>{SITE.name}</strong> (proyecto de New Media LATAM y Mentinno) tratamos los
-          datos personales con transparencia, seguridad y estricto apego a la Ley Orgánica de
-          Protección de Datos Personales del Ecuador (LOPDP).
+        <p class="text-sm sm:text-base text-on-light-muted mt-3">
+          En <strong>{SITE.name}</strong> (proyecto de New Media LATAM y Mentinno) cuidamos tus
+          datos personales con transparencia, seguridad y apego a la Ley Orgánica de Protección de
+          Datos Personales del Ecuador (LOPDP).
         </p>
       </div>
 
-      <article class="space-y-6 text-sm sm:text-base text-text-secondary leading-relaxed">
+      <article class="space-y-6 text-sm sm:text-base text-on-light-muted leading-relaxed">
         <section class="space-y-2">
-          <h2 class="font-display font-bold text-lg text-accent-primary">
-            1. Responsable del tratamiento
-          </h2>
+          <h2 class="font-display font-bold text-lg text-on-light">1. Responsable del tratamiento</h2>
           <p>
             Management Gourmet (New Media LATAM y Mentinno), con domicilio en {SITE.address}. Para
-            cualquier consulta o solicitud relacionada con privacidad, puedes escribir a{' '}
-            <a href={`mailto:${SITE.email}`} class="text-accent-primary font-semibold underline">
+            cualquier consulta sobre privacidad escribe a{' '}
+            <a href={`mailto:${SITE.email}`} class="text-vermilion font-semibold underline">
               {SITE.email}
             </a>{' '}
-            o comunicarte al teléfono {SITE.phoneDisplay}.
+            o al teléfono {SITE.phoneDisplay}.
           </p>
         </section>
 
         <section class="space-y-2">
-          <h2 class="font-display font-bold text-lg text-accent-primary">
-            2. Finalidad del tratamiento de datos
-          </h2>
-          <p>Los datos enviados a través del formulario de diagnóstico ejecutivo se utilizan exclusivamente para:</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li>Evaluar el perfil operativo de tu negocio HORECA y preparar tu diagnóstico inicial.</li>
-            <li>Coordinar reuniones, propuestas de consultoría y seguimiento comercial solicitado por ti.</li>
-            <li>Cumplir obligaciones legales y de atención de solicitudes de titulares.</li>
+          <h2 class="font-display font-bold text-lg text-on-light">2. Para qué usamos tus datos</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Entender la situación de tu restaurante, hotel o cadena y preparar tu diagnóstico inicial.</li>
+            <li>Coordinar reuniones, propuestas de consultoría y seguimiento solicitado por ti.</li>
+            <li>Atender solicitudes legales o de ejercicio de derechos de titulares.</li>
           </ul>
         </section>
 
         <section class="space-y-2">
-          <h2 class="font-display font-bold text-lg text-accent-primary">
-            3. Base legitimadora y conservación
-          </h2>
+          <h2 class="font-display font-bold text-lg text-on-light">3. Tus derechos (ARCO+ bajo LOPDP Ecuador)</h2>
           <p>
-            El tratamiento se sustenta en tu consentimiento expreso, libre e informado otorgado en
-            el formulario o en el gestor de cookies. Conservaremos tus datos únicamente durante el
-            tiempo necesario para atender tu solicitud o mientras exista una relación profesional
-            vigente, salvo obligación legal de conservación.
-          </p>
-        </section>
-
-        <section class="space-y-2">
-          <h2 class="font-display font-bold text-lg text-accent-primary">
-            4. Derechos del titular (ARCO+ bajo LOPDP Ecuador)
-          </h2>
-          <p>Puedes ejercer en cualquier momento tus derechos de:</p>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><strong>Acceso:</strong> conocer qué datos personales tratamos sobre ti.</li>
-            <li><strong>Rectificación y actualización:</strong> corregir datos inexactos o incompletos.</li>
-            <li><strong>Eliminación:</strong> solicitar la supresión de tus datos cuando ya no sean necesarios.</li>
-            <li><strong>Oposición y suspensión:</strong> oponerte a tratamientos específicos o revocar tu consentimiento.</li>
-            <li><strong>Portabilidad:</strong> recibir tus datos en un formato estructurado y de uso común.</li>
-          </ul>
-          <p>
-            Para ejercer cualquiera de estos derechos envía una solicitud a{' '}
-            <a href={`mailto:${SITE.email}`} class="text-accent-primary font-semibold underline">
+            Puedes pedir en cualquier momento acceso, rectificación, actualización, eliminación,
+            oposición, suspensión o portabilidad de tus datos enviando un correo a{' '}
+            <a href={`mailto:${SITE.email}`} class="text-vermilion font-semibold underline">
               {SITE.email}
-            </a>{' '}
-            indicando tu nombre completo y el derecho que deseas ejercer.
+            </a>
+            .
           </p>
         </section>
 
         <section class="space-y-2">
-          <h2 class="font-display font-bold text-lg text-accent-primary">
-            5. Cookies y Google Consent Mode v2
-          </h2>
+          <h2 class="font-display font-bold text-lg text-on-light">4. Cookies y Google Consent Mode v2</h2>
           <p>
             Este sitio inicia con todas las cookies de analítica y publicidad en estado denegado
-            por defecto (`analytics_storage: denied`, `ad_storage: denied`, `ad_user_data: denied`,
-            `ad_personalization: denied`). Solo se habilitan si otorgas tu consentimiento desde el
-            banner o desde el enlace "Configurar cookies" disponible en el pie de página.
+            por defecto. Solo se activan si das tu consentimiento desde el aviso de cookies o desde
+            el enlace "Configurar cookies" del pie de página.
           </p>
         </section>
       </article>
 
-      <div class="pt-4 border-t border-border-subtle">
-        <a
-          href="/"
-          class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded font-display font-semibold text-sm bg-accent-primary text-white hover:bg-accent-primary-hover"
-        >
-          Volver al inicio
-        </a>
+      <div class="pt-4 border-t border-on-light/15">
+        <a href={withBase('/')} class="btn-vermilion">Volver al inicio</a>
       </div>
     </div>
   </section>

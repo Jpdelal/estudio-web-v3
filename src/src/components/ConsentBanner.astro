@@ -1,19 +1,23 @@
+---
+import { withBase } from '../utils/url';
+---
+
 <aside
   id="consent-banner"
   role="region"
   aria-label="Preferencias de privacidad y cookies"
   hidden
-  class="fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto bg-bg-primary border-2 border-accent-primary rounded-lg shadow-xl p-4 sm:p-5"
+  class="fixed bottom-3 inset-x-3 z-50 max-w-4xl mx-auto bg-ink border border-vermilion/60 rounded-xl shadow-2xl p-4 sm:p-5 text-on-dark"
 >
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
     <div class="space-y-1">
-      <p class="font-display font-bold text-sm text-accent-primary">
+      <p class="font-display font-bold text-sm text-on-dark">
         Privacidad y cookies (LOPDP Ecuador · Consent Mode v2)
       </p>
-      <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+      <p class="text-xs sm:text-sm text-on-dark/75 leading-relaxed">
         Usamos almacenamiento esencial para el funcionamiento del sitio. Solo activaremos analítica
-        y medición de rendimiento si nos das tu consentimiento expreso.{' '}
-        <a href="/privacidad" class="text-accent-primary font-semibold underline">
+        si nos das tu permiso expreso.{' '}
+        <a href={withBase('/privacidad')} class="text-vermilion-bright font-semibold underline">
           Ver política de privacidad
         </a>
         .
@@ -23,21 +27,21 @@
       <button
         type="button"
         id="consent-reject-btn"
-        class="min-h-[44px] px-3.5 py-2 rounded font-display font-semibold text-xs border border-border-subtle text-accent-primary bg-bg-surface hover:border-accent-primary cursor-pointer"
+        class="min-h-[42px] px-3.5 py-2 rounded-full font-display font-semibold text-xs border border-on-dark/25 text-on-dark bg-transparent hover:border-vermilion-bright cursor-pointer"
       >
-        Rechazar no esenciales
+        Solo esenciales
       </button>
       <button
         type="button"
         id="consent-config-btn"
-        class="min-h-[44px] px-3.5 py-2 rounded font-display font-semibold text-xs border border-accent-primary text-accent-primary bg-bg-primary hover:bg-bg-tint cursor-pointer"
+        class="min-h-[42px] px-3.5 py-2 rounded-full font-display font-semibold text-xs border border-vermilion/60 text-vermilion-bright bg-transparent hover:bg-vermilion/10 cursor-pointer"
       >
         Configurar
       </button>
       <button
         type="button"
         id="consent-accept-btn"
-        class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs bg-accent-primary hover:bg-accent-primary-hover text-white cursor-pointer"
+        class="btn-vermilion min-h-[42px] px-4 py-2 text-xs"
       >
         Aceptar analítica
       </button>
@@ -48,90 +52,81 @@
 <dialog
   id="consent-modal"
   aria-labelledby="consent-modal-title"
-  class="m-auto w-[min(92vw,34rem)] rounded-lg border border-border-subtle bg-bg-primary p-6 text-text-primary shadow-2xl"
+  class="m-auto w-[min(92vw,34rem)] rounded-xl border border-on-dark/20 bg-ink p-6 text-on-dark shadow-2xl"
 >
-  <div class="flex items-start justify-between gap-4 pb-3 border-b border-border-subtle">
-    <h2 id="consent-modal-title" class="font-display font-bold text-lg text-accent-primary">
+  <div class="flex items-start justify-between gap-4 pb-3 border-b border-on-dark/15">
+    <h2 id="consent-modal-title" class="font-display font-bold text-lg text-on-dark">
       Configuración de cookies y privacidad
     </h2>
     <button
       type="button"
       id="consent-close-modal"
       aria-label="Cerrar configuración de cookies"
-      class="w-10 h-10 rounded border border-border-subtle text-accent-primary font-bold bg-bg-surface cursor-pointer"
+      class="w-10 h-10 rounded-full border border-on-dark/20 text-on-dark font-bold bg-ground cursor-pointer"
     >
       ✕
     </button>
   </div>
 
-  <p class="text-sm text-text-secondary mt-3 mb-4 leading-relaxed">
-    Gestiona tus preferencias conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP
-    Ecuador) y Google Consent Mode v2. Puedes cambiar esta decisión en cualquier momento desde el
-    pie de página.
+  <p class="text-sm text-on-dark/75 mt-3 mb-4 leading-relaxed">
+    Gestiona tus preferencias conforme a la LOPDP Ecuador y Google Consent Mode v2. Puedes cambiar
+    tu elección en cualquier momento desde el pie de página.
   </p>
 
   <div class="space-y-3 mb-6">
-    <div class="p-3.5 rounded border border-border-subtle bg-bg-surface flex items-start justify-between gap-3">
+    <div class="p-3.5 rounded-lg border border-on-dark/15 bg-ground flex items-start justify-between gap-3">
       <div>
-        <p class="font-display font-semibold text-sm text-accent-primary">Cookies esenciales</p>
-        <p class="text-xs text-text-secondary">
-          Necesarias para seguridad básica y recordar tu preferencia de privacidad. Siempre activas.
+        <p class="font-display font-semibold text-sm text-on-dark">Cookies esenciales</p>
+        <p class="text-xs text-on-dark/70">
+          Necesarias para seguridad básica y guardar tu preferencia de privacidad. Siempre activas.
         </p>
       </div>
-      <span class="text-xs font-display font-semibold text-accent-primary shrink-0">Activas</span>
+      <span class="font-mono text-xs font-bold text-vermilion-bright shrink-0">Activas</span>
     </div>
 
     <label
       for="toggle-analytics"
-      class="p-3.5 rounded border border-border-subtle bg-bg-primary flex items-start justify-between gap-3 cursor-pointer"
+      class="p-3.5 rounded-lg border border-on-dark/15 bg-ground/60 flex items-start justify-between gap-3 cursor-pointer"
     >
       <div>
-        <span class="block font-display font-semibold text-sm text-accent-primary">
-          Analítica y medición de rendimiento
+        <span class="block font-display font-semibold text-sm text-on-dark">
+          Analítica y medición de visitas
         </span>
-        <span class="block text-xs text-text-secondary">
-          Permite medir visitas y conversiones agregadas (`analytics_storage`).
+        <span class="block text-xs text-on-dark/70">
+          Nos ayuda a saber qué artículos y herramientas resultan más útiles.
         </span>
       </div>
-      <input
-        type="checkbox"
-        id="toggle-analytics"
-        class="mt-1 w-5 h-5 accent-accent-primary shrink-0"
-      />
+      <input type="checkbox" id="toggle-analytics" class="mt-1 w-5 h-5 accent-vermilion shrink-0" />
     </label>
 
     <label
       for="toggle-marketing"
-      class="p-3.5 rounded border border-border-subtle bg-bg-primary flex items-start justify-between gap-3 cursor-pointer"
+      class="p-3.5 rounded-lg border border-on-dark/15 bg-ground/60 flex items-start justify-between gap-3 cursor-pointer"
     >
       <div>
-        <span class="block font-display font-semibold text-sm text-accent-primary">
-          Personalización y atribución publicitaria
+        <span class="block font-display font-semibold text-sm text-on-dark">
+          Medición de campañas
         </span>
-        <span class="block text-xs text-text-secondary">
-          Habilita medición de campañas (`ad_storage`, `ad_user_data`, `ad_personalization`).
+        <span class="block text-xs text-on-dark/70">
+          Permite medir el rendimiento de campañas digitales cuando llegan visitas desde anuncios.
         </span>
       </div>
-      <input
-        type="checkbox"
-        id="toggle-marketing"
-        class="mt-1 w-5 h-5 accent-accent-primary shrink-0"
-      />
+      <input type="checkbox" id="toggle-marketing" class="mt-1 w-5 h-5 accent-vermilion shrink-0" />
     </label>
   </div>
 
-  <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-border-subtle">
+  <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-on-dark/15">
     <button
       type="button"
       id="consent-save-prefs"
-      class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs border border-accent-primary text-accent-primary bg-bg-primary hover:bg-bg-tint cursor-pointer"
+      class="min-h-[44px] px-4 py-2 rounded-full font-display font-semibold text-xs border border-on-dark/25 text-on-dark bg-transparent cursor-pointer"
     >
       Guardar preferencias
     </button>
     <button
       type="button"
       id="consent-accept-all-modal"
-      class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs bg-accent-primary hover:bg-accent-primary-hover text-white cursor-pointer"
+      class="btn-vermilion min-h-[44px] px-5 py-2 text-xs"
     >
       Aceptar todas
     </button>
@@ -200,18 +195,12 @@
   document.getElementById('consent-accept-btn')?.addEventListener('click', () => {
     applyConsent({ analytics: true, marketing: false, updatedAt: new Date().toISOString() });
   });
-
   document.getElementById('consent-reject-btn')?.addEventListener('click', () => {
     applyConsent({ analytics: false, marketing: false, updatedAt: new Date().toISOString() });
   });
-
   document.getElementById('consent-config-btn')?.addEventListener('click', openPreferencesModal);
   document.getElementById('open-cookie-settings-footer')?.addEventListener('click', openPreferencesModal);
-
-  document.getElementById('consent-close-modal')?.addEventListener('click', () => {
-    modal?.close();
-  });
-
+  document.getElementById('consent-close-modal')?.addEventListener('click', () => modal?.close());
   document.getElementById('consent-save-prefs')?.addEventListener('click', () => {
     applyConsent({
       analytics: Boolean(analyticsToggle?.checked),
@@ -219,7 +208,6 @@
       updatedAt: new Date().toISOString(),
     });
   });
-
   document.getElementById('consent-accept-all-modal')?.addEventListener('click', () => {
     applyConsent({ analytics: true, marketing: true, updatedAt: new Date().toISOString() });
   });

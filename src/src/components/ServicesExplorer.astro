@@ -1,0 +1,188 @@
+---
+import { SERVICES, PROJECT_TRACKS } from '../data/managementGourmet';
+import { withBase } from '../utils/url';
+
+const CATEGORIES = [
+  { id: 'todos', label: 'Todos los servicios (8)' },
+  { id: 'operacion', label: 'Operación y proyectos' },
+  { id: 'ia_datos', label: 'IA e investigación' },
+  { id: 'experiencia', label: 'Mystery shopping y hoteles' },
+  { id: 'crecimiento', label: 'Marketing y franquicias' },
+];
+---
+
+<section id="servicios" class="bg-paper text-on-light py-16 sm:py-24 border-y border-on-light/10">
+  <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
+    <div class="max-w-3xl reveal-up">
+      <span class="eyebrow-line text-vermilion">Servicios integrados · Proyectos e investigación</span>
+      <h2 class="text-3xl sm:text-5xl font-bold text-on-light mt-3 mb-3">
+        Todo lo que necesitas para ordenar tu negocio en un solo equipo
+      </h2>
+      <p class="text-base text-on-light-muted">
+        Cada área funciona por separado o como un plan completo. Filtra por necesidad y haz clic en
+        cualquier servicio para ver qué incluye y cuándo conviene activarlo.
+      </p>
+    </div>
+
+    <!-- Filtros interactivos de categoría -->
+    <div
+      role="tablist"
+      aria-label="Filtrar servicios de Management Gourmet"
+      class="flex flex-wrap gap-2 mt-7 mb-8"
+      data-service-filters
+    >
+      {
+        CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-filter-cat={cat.id}
+            class:list={[
+              'srv-filter-btn min-h-[42px] px-4 py-2 rounded-full font-display font-semibold text-xs sm:text-sm border transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-ground text-on-dark border-ground'
+                : 'bg-paper-card text-on-light border-on-light/20 hover:border-vermilion',
+            ]}
+          >
+            {cat.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Grid interactivo de servicios con foto y detalle desplegable -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5" data-services-grid>
+      {
+        SERVICES.map((srv, idx) => (
+          <article
+            data-service-card
+            data-category={srv.category}
+            class="min-w-0 bg-paper-card border border-on-light/15 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between transition-transform duration-200 hover:-translate-y-0.5"
+          >
+            <div>
+              <div class="relative aspect-[4/3] overflow-hidden bg-ink">
+                <img
+                  src={withBase(srv.photo)}
+                  alt={srv.photoAlt}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  class="photo-zoom-reveal w-full h-full object-cover block"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-ground/85 text-on-dark font-mono text-[10px] font-bold uppercase tracking-wide">
+                  {srv.partnerBadge}
+                </span>
+              </div>
+
+              <div class="p-5">
+                <span class="font-mono text-[11px] font-bold uppercase tracking-wider text-vermilion">
+                  0{idx + 1} · {srv.categoryLabel}
+                </span>
+                <h3 class="font-display font-bold text-lg text-on-light mt-1.5 mb-2 leading-snug">
+                  {srv.title}
+                </h3>
+                <p class="text-sm text-on-light-muted leading-relaxed">{srv.tagline}</p>
+
+                <details class="mt-4 pt-3 border-t border-on-light/12 group">
+                  <summary class="font-display font-bold text-xs text-on-light cursor-pointer list-none flex items-center justify-between gap-2 py-1">
+                    <span>Ver qué incluye y cuándo conviene</span>
+                    <span class="font-mono text-vermilion text-base group-open:rotate-45 transition-transform" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="mt-3 space-y-2.5 text-xs text-on-light-muted leading-relaxed">
+                    <p>
+                      <strong class="text-on-light">Cuándo conviene:</strong> {srv.whenYouNeedIt}
+                    </p>
+                    <ul class="space-y-1.5 list-disc pl-4">
+                      {srv.deliverables.map((item) => (
+                        <li>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5">
+              <button
+                type="button"
+                data-prefill-prompt={srv.diagnosticPrompt}
+                class="w-full min-h-[42px] px-4 py-2 rounded-full font-display font-bold text-xs border border-on-light/25 text-on-light hover:bg-ground hover:text-on-dark hover:border-ground transition-colors cursor-pointer"
+              >
+                Consultar por este servicio
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <!-- Franja de Proyectos y Grupos Acompañados -->
+    <div class="mt-14 pt-10 border-t border-on-light/15">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="eyebrow-line text-vermilion">Proyectos y trayectoria comprobada</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-on-light mt-2">
+            Experiencia real en cadenas, restaurantes emblemáticos y hotelería
+          </h3>
+        </div>
+        <a
+          href={withBase('/#diagnostico')}
+          class="font-display font-bold text-sm text-vermilion underline underline-offset-4"
+        >
+          Cuéntanos sobre tu proyecto →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 reveal-group">
+        {
+          PROJECT_TRACKS.map((track) => (
+            <div class="reveal-item min-w-0 rounded-xl bg-ground text-on-dark p-6 border border-on-dark/10">
+              <p class="font-mono text-[11px] uppercase tracking-wider text-vermilion-bright mb-2">
+                {track.type}
+              </p>
+              <p class="font-display font-bold text-base text-on-dark mb-2.5 leading-snug">
+                {track.brands}
+              </p>
+              <p class="text-sm text-on-dark/75 leading-relaxed">{track.scope}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterBar = document.querySelector('[data-service-filters]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-service-card]'));
+
+  if (filterBar) {
+    const buttons = Array.from(filterBar.querySelectorAll<HTMLButtonElement>('[data-filter-cat]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.filterCat || 'todos';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-ground', active);
+          b.classList.toggle('text-on-dark', active);
+          b.classList.toggle('border-ground', active);
+          b.classList.toggle('bg-paper-card', !active);
+          b.classList.toggle('text-on-light', !active);
+          b.classList.toggle('border-on-light/20', !active);
+        });
+
+        cards.forEach((card) => {
+          const match = chosen === 'todos' || card.dataset.category === chosen;
+          card.hidden = !match;
+        });
+
+        const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event: 'service_category_filtered', service_category: chosen });
+      });
+    });
+  }
+</script>

@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/managementGourmet';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const formattedDate = post.data.pubDate.toLocaleDateString('es-EC', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: post.data.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+  image: new URL(post.data.coverImage, SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} | ${SITE.name}`}
+  description={post.data.description}
+  canonicalPath={`/blog/${post.slug}`}
+  ogImage={post.data.coverImage}
+  articleSchema={articleSchema}
+>
+  <article>
+    <header class="bg-ground py-12 sm:py-16 border-b border-on-dark/15">
+      <div class="w-[min(860px,100%-clamp(2rem,6vw,4rem))] mx-auto space-y-5">
+        <a
+          href={withBase('/blog')}
+          class="inline-flex items-center gap-2 font-mono text-xs text-vermilion-bright hover:underline"
+        >
+          ← Volver a todos los artículos
+        </a>
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-on-dark/70">
+          <span class="px-2.5 py-1 rounded bg-vermilion text-on-vermilion font-bold uppercase">
+            {post.data.category}
+          </span>
+          <span>{formattedDate}</span>
+          <span>·</span>
+          <span>{post.data.readTime}</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-on-dark leading-tight">
+          {post.data.title}
+        </h1>
+        <p class="text-base sm:text-lg text-on-dark/75 leading-relaxed">
+          {post.data.description}
+        </p>
+        <p class="text-xs font-mono text-on-dark/65">
+          Escrito por <strong class="text-on-dark">{post.data.author}</strong> · {SITE.name}
+        </p>
+      </div>
+    </header>
+
+    <div class="bg-paper text-on-light py-12 sm:py-16">
+      <div class="w-[min(860px,100%-clamp(2rem,6vw,4rem))] mx-auto">
+        <figure class="rounded-2xl overflow-hidden border border-on-light/15 mb-10 bg-ink">
+          <img
+            src={withBase(post.data.coverImage)}
+            alt={post.data.coverAlt}
+            width="1200"
+            height="900"
+            fetchpriority="high"
+            class="w-full aspect-[16/10] object-cover block"
+          />
+        </figure>
+
+        <div class="article-prose max-w-none">
+          <Content />
+        </div>
+
+        <aside class="mt-14 p-6 sm:p-8 rounded-2xl bg-ground text-on-dark border border-vermilion/40 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="space-y-1.5">
+            <p class="font-mono text-xs uppercase text-vermilion-bright">¿Vives esto en tu negocio?</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-on-dark">
+              Conversemos sobre tus números reales
+            </h2>
+            <p class="text-sm text-on-dark/75 max-w-md">
+              Una primera conversación práctica con el equipo de Management Gourmet para definir por
+              dónde empezar con retorno medible.
+            </p>
+          </div>
+          <a href={withBase('/#diagnostico')} class="btn-vermilion shrink-0">
+            Pedir conversación
+          </a>
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

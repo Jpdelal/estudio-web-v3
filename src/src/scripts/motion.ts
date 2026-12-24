@@ -1,3 +1,4 @@
+import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -9,11 +10,27 @@ export function initMotion(): void {
     return;
   }
 
-  document.querySelectorAll<HTMLElement>('.reveal-block').forEach((el) => {
+  // Smooth scrolling con Lenis sincronizado con GSAP ScrollTrigger
+  const lenis = new Lenis({
+    duration: 1.05,
+    easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    touchMultiplier: 1.4,
+  });
+
+  lenis.on('scroll', ScrollTrigger.update);
+
+  gsap.ticker.add((time) => {
+    lenis.raf(time * 1000);
+  });
+  gsap.ticker.lagSmoothing(0);
+
+  // Revelados sutiles GPU-friendly (solo transform y opacity)
+  document.querySelectorAll<HTMLElement>('.reveal-up').forEach((el) => {
     gsap.from(el, {
       opacity: 0,
-      y: 20,
-      duration: 0.6,
+      y: 22,
+      duration: 0.65,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {
@@ -24,19 +41,18 @@ export function initMotion(): void {
     });
   });
 
-  document.querySelectorAll<HTMLElement>('.reveal-stagger').forEach((container) => {
-    const items = container.querySelectorAll<HTMLElement>('.reveal-item');
+  document.querySelectorAll<HTMLElement>('.reveal-group').forEach((group) => {
+    const items = group.querySelectorAll<HTMLElement>('.reveal-item');
     if (!items.length) return;
-
     gsap.from(items, {
       opacity: 0,
       y: 18,
       duration: 0.55,
-      stagger: 0.06,
+      stagger: 0.07,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {
-        trigger: container,
+        trigger: group,
         start: 'top 86%',
         once: true,
       },

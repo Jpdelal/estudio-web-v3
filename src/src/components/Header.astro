@@ -1,129 +1,122 @@
 ---
 import { NAV_LINKS, SITE } from '../data/managementGourmet';
+import { withBase } from '../utils/url';
 ---
 
-<header class="sticky top-0 z-40 bg-bg-primary/95 backdrop-blur-sm border-b border-border-subtle">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-    <a
-      href="/"
-      class="flex items-center gap-3 text-accent-primary no-underline group min-h-[44px]"
-      aria-label={`${SITE.name}, inicio`}
-    >
-      <svg
-        width="34"
-        height="34"
-        viewBox="0 0 34 34"
-        fill="none"
-        aria-hidden="true"
-        class="shrink-0"
-      >
-        <rect width="34" height="34" rx="6" fill="#1E4A72"></rect>
-        <path
-          d="M8 24V10h3.3l4.2 7.1L19.7 10H23v14h-3v-8.1L16.3 22h-1.6L11 15.9V24H8z"
-          fill="#FFFFFF"
-        ></path>
-        <circle cx="26.5" cy="22.5" r="2.5" fill="#00B8E6"></circle>
-      </svg>
-      <div class="leading-tight">
-        <span class="block font-display font-bold text-base sm:text-lg tracking-tight text-accent-primary">
-          Management Gourmet
-        </span>
-        <span class="block text-[11px] font-display font-semibold tracking-wide text-text-secondary">
-          Por Mentinno · Desde 2005
-        </span>
-      </div>
+<header
+  id="site-header"
+  class="sticky top-0 z-50 h-16 lg:h-[78px] flex items-center bg-ground/35 backdrop-blur-md border-b border-transparent transition-colors duration-300"
+>
+  <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto flex items-center justify-between gap-4">
+    <a href={withBase('/')} class="inline-flex items-center shrink-0" aria-label={`${SITE.name}, inicio`}>
+      <img
+        src={withBase('/brand/logo_mg_dark_bg.png')}
+        alt={SITE.name}
+        width="180"
+        height="90"
+        class="h-8 sm:h-9 lg:h-11 w-auto block"
+      />
     </a>
 
     <nav aria-label="Principal" class="hidden lg:flex items-center gap-6">
       {
         NAV_LINKS.map((link) => (
           <a
-            href={link.href}
-            class="font-display text-sm font-semibold text-text-secondary hover:text-accent-primary transition-colors py-2"
+            href={withBase(link.href)}
+            class="text-sm font-medium text-on-dark/75 hover:text-on-dark transition-colors py-2"
           >
             {link.label}
           </a>
         ))
       }
-      <a
-        href="/#diagnostico"
-        class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded font-display font-semibold text-sm bg-accent-primary hover:bg-accent-primary-hover text-white transition-colors"
-      >
-        Agendar diagnóstico
+      <a href={withBase('/#diagnostico')} class="btn-vermilion text-sm px-5 py-2.5">
+        Conversemos
       </a>
     </nav>
 
-    <div class="flex lg:hidden items-center gap-2">
+    <div class="flex lg:hidden items-center gap-2 shrink-0">
       <a
-        href="/#diagnostico"
-        class="inline-flex items-center justify-center min-h-[40px] px-3 py-1.5 rounded font-display font-semibold text-xs bg-accent-primary text-white"
+        href={withBase('/#diagnostico')}
+        class="btn-vermilion min-h-[38px] px-3.5 py-1.5 text-xs"
       >
-        Diagnóstico
+        Conversemos
       </a>
       <button
         type="button"
         id="mobile-menu-toggle"
         aria-expanded="false"
-        aria-controls="mobile-nav-panel"
-        aria-label="Abrir menú de navegación"
-        class="inline-flex items-center justify-center w-11 h-11 rounded border border-border-subtle text-accent-primary bg-bg-surface"
+        aria-controls="mobile-nav-drawer"
+        class="min-h-[38px] px-3 py-1.5 rounded-full border border-on-dark/20 bg-ink text-on-dark font-mono text-xs cursor-pointer"
       >
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
+        Menú
       </button>
     </div>
   </div>
-
-  <div
-    id="mobile-nav-panel"
-    hidden
-    class="lg:hidden border-t border-border-subtle bg-bg-primary px-4 py-4"
-  >
-    <nav aria-label="Menú móvil" class="flex flex-col gap-1">
-      {
-        NAV_LINKS.map((link) => (
-          <a
-            href={link.href}
-            class="mobile-nav-link font-display font-semibold text-sm text-accent-primary py-3 px-2 rounded hover:bg-bg-surface"
-          >
-            {link.label}
-          </a>
-        ))
-      }
-      <a
-        href="/#diagnostico"
-        class="mobile-nav-link mt-2 inline-flex items-center justify-center min-h-[48px] rounded font-display font-semibold text-sm bg-accent-primary text-white"
-      >
-        Solicitar diagnóstico ejecutivo
-      </a>
-    </nav>
-  </div>
 </header>
 
-<script>
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const mobilePanel = document.getElementById('mobile-nav-panel');
+<nav
+  id="mobile-nav-drawer"
+  aria-label="Menú móvil"
+  hidden
+  class="fixed inset-x-0 bottom-0 top-16 z-49 bg-ground border-t border-on-dark/15 px-6 py-5 flex flex-col gap-1 overflow-y-auto"
+>
+  {
+    NAV_LINKS.map((link) => (
+      <a
+        href={withBase(link.href)}
+        class="mobile-drawer-link font-display font-bold text-lg text-on-dark py-3.5 border-b border-on-dark/10"
+      >
+        {link.label}
+      </a>
+    ))
+  }
+  <a
+    href={withBase('/#diagnostico')}
+    class="mobile-drawer-link btn-vermilion mt-4 w-full"
+  >
+    Coordinar primera conversación
+  </a>
+</nav>
 
-  if (toggleBtn && mobilePanel) {
-    const closeMenu = () => {
-      mobilePanel.hidden = true;
+<script>
+  const header = document.getElementById('site-header');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  function syncHeaderBg() {
+    if (!header) return;
+    const isSolid = window.scrollY > 40 || Boolean(drawer && !drawer.hidden);
+    header.classList.toggle('bg-ground', isSolid);
+    header.classList.toggle('bg-ground/35', !isSolid);
+    header.classList.toggle('border-on-dark/15', isSolid);
+    header.classList.toggle('border-transparent', !isSolid);
+  }
+
+  window.addEventListener('scroll', syncHeaderBg, { passive: true });
+  syncHeaderBg();
+
+  if (toggleBtn && drawer && header) {
+    const closeDrawer = () => {
+      drawer.hidden = true;
       toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.setAttribute('aria-label', 'Abrir menú de navegación');
+      toggleBtn.textContent = 'Menú';
+      syncHeaderBg();
     };
 
     toggleBtn.addEventListener('click', () => {
-      const willOpen = mobilePanel.hidden;
-      mobilePanel.hidden = !willOpen;
-      toggleBtn.setAttribute('aria-expanded', String(willOpen));
-      toggleBtn.setAttribute(
-        'aria-label',
-        willOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
-      );
+      const opening = drawer.hidden;
+      if (opening) {
+        const rect = header.getBoundingClientRect();
+        drawer.style.top = `${Math.max(64, Math.round(rect.bottom))}px`;
+      }
+      drawer.hidden = !opening;
+      toggleBtn.setAttribute('aria-expanded', String(opening));
+      toggleBtn.textContent = opening ? 'Cerrar' : 'Menú';
+      syncHeaderBg();
     });
 
-    mobilePanel.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', closeMenu);
+    drawer.querySelectorAll('.mobile-drawer-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
     });
   }
 </script>

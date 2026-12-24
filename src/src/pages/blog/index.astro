@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/managementGourmet';
+import { withBase } from '../../utils/url';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['Todos', ...Array.from(new Set(posts.map((p) => p.data.category)))];
+---
+
+<BaseLayout
+  title={`Blog y análisis práctico | ${SITE.name}`}
+  description="Artículos prácticos sobre rentabilidad en restaurantes, IA aplicada a cocinas, mystery shopping, marketing gastronómico y expansión de cadenas."
+  canonicalPath="/blog"
+>
+  <section class="bg-ground py-14 sm:py-20 border-b border-on-dark/15">
+    <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
+      <span class="eyebrow-line text-vermilion-bright">Conocimiento real desde 2005</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-on-dark mt-3 mb-4 max-w-2xl">
+        Ideas claras para cuidar tu margen y hacer crecer tu negocio
+      </h1>
+      <p class="text-base text-on-dark/75 max-w-2xl">
+        Guías cortas y directas basadas en lo que vemos cada semana en restaurantes, hoteles,
+        cadenas y franquicias. Sin relleno ni tecnicismos.
+      </p>
+
+      <div class="flex flex-wrap gap-2 mt-8" role="tablist" aria-label="Categorías del blog" data-blog-filters>
+        {
+          categories.map((cat, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-blog-cat={cat}
+              class:list={[
+                'min-h-[42px] px-4 py-2 rounded-full font-display font-semibold text-xs sm:text-sm border transition-colors cursor-pointer',
+                idx === 0
+                  ? 'bg-vermilion text-on-vermilion border-vermilion'
+                  : 'bg-ink text-on-dark/80 border-on-dark/20 hover:border-vermilion-bright',
+              ]}
+            >
+              {cat}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper text-on-light py-14 sm:py-20">
+    <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          posts.map((post) => (
+            <article
+              data-blog-card
+              data-category={post.data.category}
+              class="min-w-0 bg-paper-card border border-on-light/15 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between"
+            >
+              <div>
+                <a href={withBase(`/blog/${post.slug}`)} class="block aspect-[4/3] overflow-hidden bg-ink">
+                  <img
+                    src={withBase(post.data.coverImage)}
+                    alt={post.data.coverAlt}
+                    width="640"
+                    height="480"
+                    loading="lazy"
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                </a>
+                <div class="p-6">
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] mb-2.5">
+                    <span class="font-bold uppercase text-vermilion">{post.data.category}</span>
+                    <span class="text-on-light-muted">{post.data.readTime}</span>
+                  </div>
+                  <h2 class="font-display font-bold text-xl text-on-light leading-snug mb-2.5">
+                    <a
+                      href={withBase(`/blog/${post.slug}`)}
+                      class="hover:text-vermilion transition-colors"
+                    >
+                      {post.data.title}
+                    </a>
+                  </h2>
+                  <p class="text-sm text-on-light-muted leading-relaxed">{post.data.description}</p>
+                </div>
+              </div>
+              <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs text-on-light-muted">
+                <span>{post.data.author}</span>
+                <a
+                  href={withBase(`/blog/${post.slug}`)}
+                  class="font-display font-bold text-vermilion hover:underline"
+                >
+                  Leer artículo →
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector('[data-blog-filters]');
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+  if (bar) {
+    const btns = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-blog-cat]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.dataset.blogCat || 'Todos';
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-vermilion', active);
+          b.classList.toggle('text-on-vermilion', active);
+          b.classList.toggle('border-vermilion', active);
+          b.classList.toggle('bg-ink', !active);
+          b.classList.toggle('text-on-dark/80', !active);
+          b.classList.toggle('border-on-dark/20', !active);
+        });
+        cards.forEach((c) => {
+          c.hidden = chosen !== 'Todos' && c.dataset.category !== chosen;
+        });
+      });
+    });
+  }
+</script>

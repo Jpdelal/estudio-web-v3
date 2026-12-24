@@ -1,32 +1,40 @@
 ---
 import { NAV_LINKS, SITE } from '../data/managementGourmet';
+import { withBase } from '../utils/url';
 ---
 
-<footer class="bg-bg-surface border-t border-border-subtle mt-auto">
-  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-border-subtle">
-      <div>
-        <p class="font-display font-bold text-lg text-accent-primary mb-2">Management Gourmet</p>
-        <p class="text-sm text-text-secondary max-w-sm leading-relaxed">
-          Consultoría en operaciones, rentabilidad, analítica e inteligencia artificial aplicada
-          para cadenas, restaurantes, hoteles y negocios HORECA.
+<footer class="bg-gradient-to-b from-ground to-[#1C1314] border-t border-on-dark/15 mt-auto">
+  <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto py-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-on-dark/15">
+      <div class="md:col-span-5 space-y-4">
+        <img
+          src={withBase('/brand/logo_mg_dark_bg.png')}
+          alt={SITE.name}
+          width="240"
+          height="120"
+          class="h-14 w-auto block"
+          loading="lazy"
+        />
+        <p class="text-sm text-on-dark/75 max-w-sm leading-relaxed">
+          Consultoría cercana, números claros, investigación, mystery shopping, marketing e IA
+          aplicada para restaurantes, hoteles y cadenas en Ecuador y Latinoamérica.
         </p>
-        <p class="text-xs font-display font-semibold text-accent-primary mt-4">
-          Un proyecto de New Media LATAM y Mentinno · Google Partner
+        <p class="font-mono text-xs text-vermilion-bright">
+          Un proyecto de New Media LATAM y Mentinno · Google Partner · Desde 2005
         </p>
       </div>
 
-      <div>
-        <h2 class="font-display font-bold text-sm uppercase tracking-wider text-accent-primary mb-3">
-          Navegación
+      <div class="md:col-span-3">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-vermilion-bright mb-4">
+          Recorrido
         </h2>
-        <ul class="space-y-2 text-sm">
+        <ul class="space-y-2.5 text-sm">
           {
             NAV_LINKS.map((link) => (
               <li>
                 <a
-                  href={link.href}
-                  class="text-text-secondary hover:text-accent-primary transition-colors"
+                  href={withBase(link.href)}
+                  class="text-on-dark/75 hover:text-on-dark transition-colors"
                 >
                   {link.label}
                 </a>
@@ -35,28 +43,28 @@ import { NAV_LINKS, SITE } from '../data/managementGourmet';
           }
           <li>
             <a
-              href="/#diagnostico"
-              class="text-accent-primary font-semibold hover:underline"
+              href={withBase('/#diagnostico')}
+              class="text-vermilion-bright font-semibold hover:underline"
             >
-              Solicitar diagnóstico ejecutivo
+              Coordinar primera conversación
             </a>
           </li>
         </ul>
       </div>
 
-      <div>
-        <h2 class="font-display font-bold text-sm uppercase tracking-wider text-accent-primary mb-3">
-          Contacto y cumplimiento
+      <div class="md:col-span-4">
+        <h2 class="font-mono text-xs uppercase tracking-widest text-vermilion-bright mb-4">
+          Contacto y privacidad
         </h2>
-        <ul class="space-y-2 text-sm text-text-secondary">
+        <ul class="space-y-2.5 text-sm text-on-dark/75">
           <li>{SITE.address}</li>
           <li>
-            Teléfono / WhatsApp:{' '}
+            WhatsApp / Teléfono:{' '}
             <a
               href={`https://wa.me/${SITE.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-accent-primary font-semibold hover:underline"
+              class="text-on-dark font-semibold hover:text-vermilion-bright transition-colors"
             >
               {SITE.phoneDisplay}
             </a>
@@ -65,19 +73,22 @@ import { NAV_LINKS, SITE } from '../data/managementGourmet';
             Correo:{' '}
             <a
               href={`mailto:${SITE.email}`}
-              class="text-accent-primary font-semibold hover:underline"
+              class="text-on-dark font-semibold hover:text-vermilion-bright transition-colors"
             >
               {SITE.email}
             </a>
           </li>
           <li class="pt-2 flex flex-wrap gap-4">
-            <a href="/privacidad" class="text-accent-primary underline underline-offset-2 text-xs font-semibold">
+            <a
+              href={withBase('/privacidad')}
+              class="text-xs font-semibold text-on-dark underline underline-offset-4 hover:text-vermilion-bright"
+            >
               Política de privacidad (LOPDP Ecuador)
             </a>
             <button
               type="button"
               id="open-cookie-settings-footer"
-              class="text-accent-primary underline underline-offset-2 text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer"
+              class="text-xs font-semibold text-vermilion-bright underline underline-offset-4 bg-transparent border-0 p-0 cursor-pointer"
             >
               Configurar cookies
             </button>
@@ -86,8 +97,8 @@ import { NAV_LINKS, SITE } from '../data/managementGourmet';
       </div>
     </div>
 
-    <div class="pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-text-secondary">
-      <p>© {new Date().getFullYear()} Management Gourmet. Todos los derechos reservados.</p>
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-on-dark/60">
+      <p>© {new Date().getFullYear()} {SITE.name}. Todos los derechos reservados.</p>
       <p>Cumplimiento LOPDP Ecuador · Google Consent Mode v2</p>
     </div>
   </div>
