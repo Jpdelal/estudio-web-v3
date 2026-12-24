@@ -440,13 +440,19 @@
     }
 
     @media (max-width: 960px) {
-      .hero-cinema { height: auto; }
-      .hero-stage { position: relative; height: auto; min-height: 92svh; padding-block: 2.5rem 3.5rem; }
-      .hero-grid { grid-template-columns: 1fr; padding-block: 1rem; gap: 1.75rem; }
+      .hero-cinema { height: 185svh; }
+      .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 580px; padding-block: 1.5rem 2rem; }
+      .hero-grid { grid-template-columns: 1fr; padding-block: 0.75rem; gap: 1.25rem; }
+      .hero-copy h1 { font-size: clamp(1.95rem, 6.2vw, 3.1rem); margin-top: 0.65rem; margin-bottom: 0.75rem; }
+      .hero-sub { font-size: 0.94rem; margin-bottom: 1.1rem; }
+      .hero-ctas { margin-bottom: 1rem; }
+      .hero-bg { object-position: 72% center; }
       .hero-scrim {
         background:
-          linear-gradient(180deg, rgba(14,16,19,0.78) 0%, rgba(14,16,19,0.88) 55%, rgba(14,16,19,0.97) 100%);
+          linear-gradient(180deg, rgba(14,16,19,0.52) 0%, rgba(14,16,19,0.72) 48%, rgba(14,16,19,0.92) 100%);
       }
+      .story-card { padding: 1rem 1.1rem; }
+      .story-clock { font-size: 1.75rem; }
     }
 
     /* CAPÍTULO 2: BANDA DIAGONAL COBRE CON TEXTURA */
@@ -1427,7 +1433,6 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reducedMotion) {
       window.addEventListener('scroll', () => {
-        if (window.innerWidth < 960) return;
         const rect = heroCinema.getBoundingClientRect();
         const total = Math.max(1, heroCinema.offsetHeight - window.innerHeight);
         const progress = Math.min(1, Math.max(0, -rect.top / total));
