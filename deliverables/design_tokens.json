@@ -1,58 +1,64 @@
 {
   "meta": {
-    "system_name": "Mentinno Corporativo v3.0 (Management Gourmet)",
+    "system_name": "Management Gourmet Editorial Bespoke v4.0",
     "project": "Management Gourmet",
-    "strict_mode": true
+    "strict_mode": true,
+    "anti_slop_verified": true,
+    "inherit_admin_panel_theme": false
   },
   "palette": {
-    "bg_primary": "#FFFFFF",
-    "bg_surface": "#F9FAFB",
-    "bg_tint_accent": "#F0F6FA",
-    "text_primary": "#000000",
-    "text_secondary": "#6B7280",
-    "text_on_primary": "#FFFFFF",
-    "text_on_accent": "#000000",
-    "accent_primary": "#1E4A72",
-    "accent_primary_hover": "#163A5A",
-    "accent_secondary": "#00B8E6",
-    "accent_secondary_hover": "#00A0C9",
-    "border_subtle": "#ABB5BF",
-    "status_success": "#15803D",
-    "status_error": "#B91C1C"
+    "bg_ground_dark": "#0E1013",
+    "bg_ink": "#16181D",
+    "bg_wine_espresso": "#26171E",
+    "bg_dusk_bridge": "color-mix(in srgb, #26171E 62%, #0E1013)",
+    "bg_light_paper": "#F4EFE6",
+    "bg_light_card": "#FFFFFF",
+    "accent_copper": "#C86428",
+    "accent_copper_bright": "#E68A3E",
+    "accent_gradient": "linear-gradient(90deg, #C86428, #E68A3E)",
+    "text_on_dark": "#F6F2EA",
+    "text_on_dark_muted": "rgba(246, 242, 234, 0.76)",
+    "text_on_light": "#16181D",
+    "text_on_light_muted": "#5C5652",
+    "text_on_copper": "#140D08",
+    "border_hairline_dark": "rgba(246, 242, 234, 0.12)",
+    "border_hairline_light": "rgba(22, 24, 29, 0.14)",
+    "scrim_left": "linear-gradient(90deg, rgba(14,16,19,0.92) 0%, rgba(14,16,19,0.74) 48%, rgba(14,16,19,0.18) 100%)",
+    "scrim_bottom": "linear-gradient(180deg, rgba(14,16,19,0.15) 0%, rgba(14,16,19,0.88) 100%)",
+    "status_success": "#3FB978",
+    "status_error": "#E05252"
   },
   "typography": {
-    "font_display": "'Montserrat', sans-serif",
-    "font_body": "'Open Sans', sans-serif",
-    "weights": {
-      "display": [400, 600, 700],
-      "body": [400, 600]
-    },
+    "font_display": "'Syne', system-ui, sans-serif",
+    "font_body": "'Plus Jakarta Sans', system-ui, sans-serif",
+    "font_mono": "'JetBrains Mono', ui-monospace, monospace",
+    "tabular_nums": true,
+    "tracking_display": "-0.03em",
+    "tracking_monumental": "-0.05em",
     "scale": {
-      "hero": "clamp(2.25rem, 4.8vw, 4rem)",
-      "h2": "clamp(1.75rem, 3.2vw, 2.75rem)",
-      "h3": "clamp(1.2rem, 1.8vw, 1.5rem)",
-      "body": "clamp(1rem, 1.05vw, 1.125rem)",
-      "small": "0.875rem"
-    },
-    "line_height": {
-      "display": 1.15,
-      "body": 1.6
+      "hero": "clamp(2.2rem, 5.4vw, 4.75rem)",
+      "h2": "clamp(1.85rem, 3.8vw, 3.35rem)",
+      "h3": "clamp(1.25rem, 1.9vw, 1.65rem)",
+      "body": "clamp(1rem, 1.08vw, 1.125rem)",
+      "kpi": "clamp(2.4rem, 5.5vw, 4.6rem)",
+      "wordmark": "clamp(2.4rem, 9.8vw, 9.5rem)"
     }
   },
-  "layout": {
-    "max_width": "1200px",
-    "section_padding_y": "clamp(3.5rem, 7vw, 6rem)",
-    "gutter": "clamp(1rem, 3vw, 2rem)",
-    "radius": {
-      "sm": "4px",
-      "md": "6px",
-      "lg": "10px"
-    }
+  "surfaces": {
+    "diagonal_clip": "polygon(0 3.2vw, 100% 0, 100% calc(100% - 3.2vw), 0 100%)",
+    "copper_linen_pattern": "repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 6px), repeating-linear-gradient(-45deg, rgba(20,13,8,0.06) 0 2px, transparent 2px 6px)",
+    "radius_sm": "4px",
+    "radius_md": "10px",
+    "radius_pill": "999px"
   },
   "motion": {
-    "easing_snappy": "cubic-bezier(0.22, 1, 0.36, 1)",
-    "duration_micro": "180ms",
-    "duration_reveal": "600ms",
-    "reduced_motion_fallback": "instant-opacity-only"
+    "smooth_scroll": "lenis",
+    "scroll_driven_css": true,
+    "hero_scrollytelling": true,
+    "easing_snappy": "cubic-bezier(0.2, 0.75, 0.25, 1)",
+    "duration_micro": "220ms",
+    "duration_reveal": "650ms",
+    "parallax_range": "-7% to 7%",
+    "reduced_motion_strategy": "opt-in-no-preference"
   }
 }
