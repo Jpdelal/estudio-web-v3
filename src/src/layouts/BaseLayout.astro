@@ -1,0 +1,158 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { SITE, FAQS } from '../data/managementGourmet';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  includeFaqSchema?: boolean;
+}
+
+const {
+  title = `${SITE.name} | Consultoría, analítica e IA para restaurantes y hoteles`,
+  description = SITE.description,
+  canonicalPath = '/',
+  includeFaqSchema = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  url: SITE.url,
+  email: SITE.email,
+  telephone: SITE.phoneE164,
+  foundingDate: SITE.foundedYear,
+  description: SITE.description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'La Rioja 8, Cumbayá',
+    addressLocality: 'Quito',
+    addressCountry: 'EC',
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    name: 'Mentinno - New Media LATAM',
+  },
+  areaServed: 'Latin America',
+};
+
+const faqSchema = includeFaqSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    }
+  : null;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E4A72'/%3E%3Cpath d='M7 22V10h3.2l3.8 6.4L17.8 10H21v12h-2.8v-7.2L14.9 20h-1.8l-3.3-5.2V22H7z' fill='%23FFFFFF'/%3E%3Ccircle cx='24.5' cy='20.5' r='2.5' fill='%2300B8E6'/%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Google Consent Mode v2: estado inicial denegado antes de cualquier etiqueta de medición -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+
+      try {
+        var saved = localStorage.getItem('mg_consent_v2');
+        if (saved) {
+          var parsed = JSON.parse(saved);
+          gtag('consent', 'update', {
+            analytics_storage: parsed.analytics ? 'granted' : 'denied',
+            ad_storage: parsed.marketing ? 'granted' : 'denied',
+            ad_user_data: parsed.marketing ? 'granted' : 'denied',
+            ad_personalization: parsed.marketing ? 'granted' : 'denied',
+          });
+        }
+      } catch (e) {}
+    </script>
+
+    {
+      gtmId && (
+        <script is:inline define:vars={{ gtmId }}>
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
+        </script>
+      )
+    }
+
+    <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
+    {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+  </head>
+
+  <body class="bg-bg-primary text-text-primary min-h-screen flex flex-col">
+    <a href="#contenido" class="skip-link visually-hidden">Saltar al contenido principal</a>
+    <Header />
+    <main id="contenido" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <ConsentBanner />
+  </body>
+</html>

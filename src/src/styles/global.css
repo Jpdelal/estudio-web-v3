@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #FFFFFF;
+  --color-bg-surface: #F9FAFB;
+  --color-bg-tint: #F0F6FA;
+  --color-text-primary: #000000;
+  --color-text-secondary: #6B7280;
+  --color-accent-primary: #1E4A72;
+  --color-accent-primary-hover: #163A5A;
+  --color-accent-secondary: #00B8E6;
+  --color-accent-secondary-hover: #00A0C9;
+  --color-border-subtle: #ABB5BF;
+  --color-status-success: #15803D;
+  --color-status-error: #B91C1C;
+
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'Open Sans', system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-surface: #F9FAFB;
+  --bg-tint: #F0F6FA;
+  --text-primary: #000000;
+  --text-secondary: #6B7280;
+  --accent-primary: #1E4A72;
+  --accent-primary-hover: #163A5A;
+  --accent-secondary: #00B8E6;
+  --accent-secondary-hover: #00A0C9;
+  --border-subtle: #ABB5BF;
+  --status-success: #15803D;
+  --status-error: #B91C1C;
+
+  --text-hero: clamp(2.25rem, 4.8vw, 4rem);
+  --text-h2: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.8vw, 1.5rem);
+  --text-body: clamp(1rem, 1.05vw, 1.125rem);
+
+  --section-py: clamp(3.5rem, 7vw, 6rem);
+  --easing-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 180ms;
+  --duration-reveal: 600ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  font-size: var(--text-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  color: var(--accent-primary);
+}
+
+.heading-hero {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.heading-section {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.heading-card {
+  font-size: var(--text-h3);
+  font-weight: 700;
+}
+
+.section-pad {
+  padding-block: var(--section-py);
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-secondary);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  padding: 0.75rem 1.25rem;
+  border-radius: 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

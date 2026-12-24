@@ -1,0 +1,94 @@
+---
+import { NAV_LINKS, SITE } from '../data/managementGourmet';
+---
+
+<footer class="bg-bg-surface border-t border-border-subtle mt-auto">
+  <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-border-subtle">
+      <div>
+        <p class="font-display font-bold text-lg text-accent-primary mb-2">Management Gourmet</p>
+        <p class="text-sm text-text-secondary max-w-sm leading-relaxed">
+          Consultoría en operaciones, rentabilidad, analítica e inteligencia artificial aplicada
+          para cadenas, restaurantes, hoteles y negocios HORECA.
+        </p>
+        <p class="text-xs font-display font-semibold text-accent-primary mt-4">
+          Un proyecto de New Media LATAM y Mentinno · Google Partner
+        </p>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-sm uppercase tracking-wider text-accent-primary mb-3">
+          Navegación
+        </h2>
+        <ul class="space-y-2 text-sm">
+          {
+            NAV_LINKS.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-text-secondary hover:text-accent-primary transition-colors"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href="/#diagnostico"
+              class="text-accent-primary font-semibold hover:underline"
+            >
+              Solicitar diagnóstico ejecutivo
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display font-bold text-sm uppercase tracking-wider text-accent-primary mb-3">
+          Contacto y cumplimiento
+        </h2>
+        <ul class="space-y-2 text-sm text-text-secondary">
+          <li>{SITE.address}</li>
+          <li>
+            Teléfono / WhatsApp:{' '}
+            <a
+              href={`https://wa.me/${SITE.whatsappNumber}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent-primary font-semibold hover:underline"
+            >
+              {SITE.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            Correo:{' '}
+            <a
+              href={`mailto:${SITE.email}`}
+              class="text-accent-primary font-semibold hover:underline"
+            >
+              {SITE.email}
+            </a>
+          </li>
+          <li class="pt-2 flex flex-wrap gap-4">
+            <a href="/privacidad" class="text-accent-primary underline underline-offset-2 text-xs font-semibold">
+              Política de privacidad (LOPDP Ecuador)
+            </a>
+            <button
+              type="button"
+              id="open-cookie-settings-footer"
+              class="text-accent-primary underline underline-offset-2 text-xs font-semibold bg-transparent border-0 p-0 cursor-pointer"
+            >
+              Configurar cookies
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-wrap items-center justify-between gap-3 text-xs text-text-secondary">
+      <p>© {new Date().getFullYear()} Management Gourmet. Todos los derechos reservados.</p>
+      <p>Cumplimiento LOPDP Ecuador · Google Consent Mode v2</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,504 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroDiagram from '../components/HeroDiagram.astro';
+import HorecaSegmentSelector from '../components/HorecaSegmentSelector.astro';
+import DiagnosticForm from '../components/DiagnosticForm.astro';
+import {
+  SITE,
+  CLIENT_BRANDS,
+  ADVANTAGES,
+  PILLARS,
+  METHODOLOGY_STEPS,
+  BRIEFINGS,
+  FAQS,
+} from '../data/managementGourmet';
+---
+
+<BaseLayout
+  title="Management Gourmet | Consultoría, analítica e IA para restaurantes y hoteles"
+  description={SITE.description}
+  canonicalPath="/"
+  includeFaqSchema={true}
+>
+  <!-- SECCIÓN 1: HERO EJECUTIVO (visible inmediatamente para LCP óptimo) -->
+  <section id="inicio" class="bg-bg-primary border-b border-border-subtle py-12 sm:py-16 lg:py-20">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <p class="inline-flex items-center gap-2 px-3 py-1 rounded bg-bg-tint border border-accent-secondary/50 font-display font-semibold text-xs text-accent-primary">
+          <span class="w-2 h-2 rounded-full bg-accent-secondary" aria-hidden="true"></span>
+          Consultoría HORECA e inteligencia de negocios · Respaldo Mentinno desde 2005
+        </p>
+
+        <h1 class="heading-hero text-accent-primary">
+          Inteligencia y rentabilidad para cadenas, restaurantes y hoteles
+        </h1>
+
+        <p class="text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed">
+          Conectamos operación, finanzas, analítica e inteligencia artificial con tu estado de
+          resultados. Acompañamos a directorios y gerencias de alimentos y bebidas a proteger
+          margen, estandarizar locales y crecer con retorno medible.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#diagnostico"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded font-display font-bold text-sm bg-accent-primary hover:bg-accent-primary-hover text-white transition-colors"
+          >
+            Solicitar diagnóstico ejecutivo
+          </a>
+          <a
+            href="#pilares"
+            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded font-display font-semibold text-sm border border-accent-primary text-accent-primary hover:bg-bg-tint transition-colors"
+          >
+            Explorar los 3 pilares
+          </a>
+        </div>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-border-subtle text-sm">
+          <div>
+            <dt class="font-display font-bold text-accent-primary text-lg">Desde 2005</dt>
+            <dd class="text-xs text-text-secondary">Trayectoria en Ecuador y Latinoamérica</dd>
+          </div>
+          <div>
+            <dt class="font-display font-bold text-accent-primary text-lg">Mentinno + New Media</dt>
+            <dd class="text-xs text-text-secondary">Datos, IA, consultoría y performance</dd>
+          </div>
+          <div>
+            <dt class="font-display font-bold text-accent-primary text-lg">Google Partner</dt>
+            <dd class="text-xs text-text-secondary">Medición y crecimiento con retorno</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5">
+        <HeroDiagram />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: PRUEBA SOCIAL VERIFICADA -->
+  <section id="clientes" class="bg-bg-surface border-b border-border-subtle py-12 sm:py-14">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-7 reveal-block">
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-accent-primary">
+          Marcas y grupos que han confiado en nuestro criterio desde 2005
+        </h2>
+        <p class="text-sm text-text-secondary mt-1.5">
+          Experiencia comprobada en cadenas internacionales, restaurantes emblemáticos, hotelería y
+          conglomerados de alimentos y bebidas.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-2 sm:grid-cols-4 gap-3 reveal-stagger">
+        {
+          CLIENT_BRANDS.map((brand) => (
+            <li class="reveal-item bg-bg-primary border border-border-subtle rounded px-3.5 py-3 text-center font-display font-semibold text-xs sm:text-sm text-accent-primary flex items-center justify-center min-h-[54px]">
+              {brand}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: SELECTOR INTERACTIVO HORECA -->
+  <section id="segmentos" class="section-pad bg-bg-primary border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+          Diagnóstico por vertical HORECA
+        </p>
+        <h2 class="heading-section text-accent-primary">
+          Qué resolvemos según tu modelo de negocio
+        </h2>
+        <p class="text-sm sm:text-base text-text-secondary mt-3">
+          Selecciona tu tipo de operación para revisar la fricción habitual, nuestra intervención
+          directiva y el resultado esperado en tu estado de resultados.
+        </p>
+      </div>
+
+      <HorecaSegmentSelector />
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: PROPUESTA DIFERENCIADORA -->
+  <section id="enfoque" class="section-pad bg-bg-surface border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-4 reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary">
+          Diferenciación estructural
+        </p>
+        <h2 class="heading-section text-accent-primary">
+          Un chef consultor mejora el plato. Una agencia llena la sala. Nosotros conectamos ambos
+          con tu estado de resultados.
+        </h2>
+        <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+          Cuando cocina, experiencia de sala, finanzas y analítica trabajan por separado, el
+          crecimiento en ventas no se traduce en utilidad. Integramos todo bajo un mismo criterio
+          directivo.
+        </p>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 reveal-stagger">
+        {
+          ADVANTAGES.map((item) => (
+            <article class="reveal-item bg-bg-primary border border-border-subtle rounded-lg p-5">
+              <span class="inline-block font-display font-bold text-xs text-accent-secondary mb-2">
+                {item.code}
+              </span>
+              <h3 class="font-display font-bold text-base text-accent-primary mb-2">
+                {item.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed">{item.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 5: LOS 3 PILARES DE OFERTA MEJORADA -->
+  <section id="pilares" class="section-pad bg-bg-primary border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+          Oferta consultiva integrada
+        </p>
+        <h2 class="heading-section text-accent-primary">
+          Tres pilares para transformar rentabilidad, inteligencia y crecimiento
+        </h2>
+        <p class="text-sm sm:text-base text-text-secondary mt-3">
+          Cada pilar puede contratarse de forma independiente o articularse como programa completo
+          de acompañamiento para cadenas, restaurantes, hoteles y franquicias.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal-stagger">
+        {
+          PILLARS.map((pillar) => (
+            <article class="reveal-item flex flex-col justify-between bg-bg-primary border border-border-subtle border-t-4 border-t-accent-primary rounded-lg p-6 shadow-sm">
+              <div>
+                <span class="inline-block font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+                  {pillar.number}
+                </span>
+                <h3 class="heading-card text-accent-primary mb-3">{pillar.title}</h3>
+                <p class="text-sm text-text-secondary leading-relaxed mb-5">{pillar.summary}</p>
+
+                <h4 class="font-display font-bold text-xs uppercase tracking-wider text-accent-primary mb-2">
+                  Entregables clave
+                </h4>
+                <ul class="space-y-2 mb-5 text-sm text-text-primary">
+                  {pillar.deliverables.map((d) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-accent-secondary shrink-0" aria-hidden="true"></span>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="flex flex-wrap gap-1.5 mb-6">
+                  {pillar.specialties.map((tag) => (
+                    <span class="px-2.5 py-1 rounded bg-bg-surface border border-border-subtle font-display font-semibold text-[11px] text-accent-primary">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                data-prefill-prompt={pillar.diagnosticPrompt}
+                class="w-full min-h-[44px] px-4 py-2.5 rounded font-display font-semibold text-sm border border-accent-primary text-accent-primary hover:bg-accent-primary hover:text-white transition-colors cursor-pointer"
+              >
+                Solicitar diagnóstico sobre este pilar
+              </button>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: METODOLOGÍA ORIENTADA A RETORNO -->
+  <section id="metodologia" class="section-pad bg-bg-surface border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+          Disciplina financiera y operativa
+        </p>
+        <h2 class="heading-section text-accent-primary">
+          Cada proyecto empieza por el indicador que debe cambiar
+        </h2>
+        <p class="text-sm sm:text-base text-text-secondary mt-3">
+          Antes de invertir acordamos qué indicador de negocio se va a mover, cómo se mide y en qué
+          fechas revisamos resultados con dirección.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal-stagger">
+        {
+          METHODOLOGY_STEPS.map((item) => (
+            <li class="reveal-item bg-bg-primary border border-border-subtle rounded-lg p-5 flex flex-col">
+              <span class="font-display font-bold text-2xl text-accent-secondary mb-3">
+                {item.step}
+              </span>
+              <h3 class="font-display font-bold text-base text-accent-primary mb-2">
+                {item.title}
+              </h3>
+              <p class="text-sm text-text-secondary leading-relaxed">{item.description}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 7: AUTORIDAD DIRECTIVA Y RESPALDO DE GRUPO -->
+  <section id="autoridad" class="section-pad bg-bg-primary border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <div class="lg:col-span-7 bg-bg-surface border border-border-subtle rounded-lg p-6 sm:p-8 flex flex-col justify-between reveal-block">
+        <div>
+          <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+            Dirección ejecutiva y rigor académico
+          </p>
+          <h2 class="heading-section text-accent-primary mb-4">
+            Estrategia dirigida por {SITE.director}
+          </h2>
+          <p class="text-sm sm:text-base text-text-secondary leading-relaxed mb-4">
+            Director de Management Gourmet y docente de posgrados y maestrías en innovación,
+            finanzas, inteligencia artificial y marketing gastronómico en la Universidad San
+            Francisco de Quito (USFQ).
+          </p>
+          <p class="text-sm text-text-secondary leading-relaxed">
+            Su acompañamiento combina visión de directorio, modelado financiero real y despliegue
+            práctico de tecnología y datos en operaciones gastronómicas y hoteleras exigentes.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-border-subtle flex flex-wrap gap-3">
+          <span class="px-3 py-1.5 rounded bg-bg-primary border border-border-subtle font-display font-semibold text-xs text-accent-primary">
+            Docente de posgrados USFQ
+          </span>
+          <span class="px-3 py-1.5 rounded bg-bg-primary border border-border-subtle font-display font-semibold text-xs text-accent-primary">
+            Google Partner
+          </span>
+          <span class="px-3 py-1.5 rounded bg-bg-primary border border-border-subtle font-display font-semibold text-xs text-accent-primary">
+            20+ años en transformación empresarial
+          </span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-accent-primary text-white rounded-lg p-6 sm:p-8 flex flex-col justify-between reveal-block">
+        <div>
+          <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+            Respaldo institucional
+          </p>
+          <h3 class="font-display font-bold text-xl text-white mb-5">
+            Tres capacidades unificadas para tu negocio
+          </h3>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded bg-white/10 border border-white/15">
+              <p class="font-display font-bold text-sm text-accent-secondary">Management Gourmet</p>
+              <p class="text-xs sm:text-sm text-white/90 mt-1">
+                Consultoría especializada en operaciones, rentabilidad, cartas, franquicias y
+                hotelería HORECA.
+              </p>
+            </div>
+            <div class="p-4 rounded bg-white/10 border border-white/15">
+              <p class="font-display font-bold text-sm text-accent-secondary">Mentinno</p>
+              <p class="text-xs sm:text-sm text-white/90 mt-1">
+                Inteligencia de negocios, analítica avanzada, arquitectura de datos y agentes de
+                inteligencia artificial.
+              </p>
+            </div>
+            <div class="p-4 rounded bg-white/10 border border-white/15">
+              <p class="font-display font-bold text-sm text-accent-secondary">New Media LATAM</p>
+              <p class="text-xs sm:text-sm text-white/90 mt-1">
+                Agencia de performance, CRM y comunicación digital para escalar demanda cuando tu
+                operación está lista.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 8: CONOCIMIENTO Y BRIEFINGS EJECUTIVOS -->
+  <section id="conocimiento" class="section-pad bg-bg-surface border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary mb-2">
+          Conocimiento y criterio aplicado
+        </p>
+        <h2 class="heading-section text-accent-primary">
+          Briefings ejecutivos para directores HORECA
+        </h2>
+        <p class="text-sm sm:text-base text-text-secondary mt-3">
+          Marcos de trabajo reales que compartimos con directorios y equipos gerenciales sobre IA,
+          márgenes y expansión.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal-stagger">
+        {
+          BRIEFINGS.map((item) => (
+            <article class="reveal-item bg-bg-primary border border-border-subtle rounded-lg p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="font-display font-bold text-[11px] uppercase tracking-wider text-accent-secondary">
+                    {item.category}
+                  </span>
+                  <span class="text-[11px] text-text-secondary">{item.readTime}</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-accent-primary mb-2.5 leading-snug">
+                  {item.title}
+                </h3>
+                <p class="text-sm text-text-secondary leading-relaxed mb-5">{item.summary}</p>
+              </div>
+              <button
+                type="button"
+                data-prefill-prompt={item.prompt}
+                class="text-left font-display font-semibold text-xs sm:text-sm text-accent-primary hover:text-accent-secondary transition-colors bg-transparent border-0 p-0 cursor-pointer min-h-[36px]"
+              >
+                {item.cta} →
+              </button>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 9: PREGUNTAS FRECUENTES -->
+  <section id="faq" class="section-pad bg-bg-primary border-b border-border-subtle">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4 space-y-3 reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary">
+          Preguntas frecuentes
+        </p>
+        <h2 class="heading-section text-accent-primary">
+          Cómo trabajamos con tu equipo
+        </h2>
+        <p class="text-sm text-text-secondary leading-relaxed">
+          Respuestas directas antes de agendar tu diagnóstico ejecutivo.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3">
+        {
+          FAQS.map((faq, idx) => (
+            <div class="border border-border-subtle rounded-lg bg-bg-surface overflow-hidden">
+              <h3 class="m-0">
+                <button
+                  type="button"
+                  aria-expanded={idx === 0 ? 'true' : 'false'}
+                  aria-controls={`faq-answer-${idx}`}
+                  data-faq-trigger={`faq-answer-${idx}`}
+                  class="w-full text-left px-5 py-4 min-h-[52px] flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-accent-primary bg-transparent border-0 cursor-pointer"
+                >
+                  <span>{faq.question}</span>
+                  <span
+                    class="faq-icon font-display font-bold text-accent-secondary text-lg shrink-0"
+                    aria-hidden="true"
+                  >
+                    {idx === 0 ? '−' : '+'}
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={`faq-answer-${idx}`}
+                hidden={idx !== 0}
+                class="px-5 pb-5 text-sm text-text-secondary leading-relaxed border-t border-border-subtle/60 pt-3 bg-bg-primary"
+              >
+                {faq.answer}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 10: DIAGNÓSTICO EJECUTIVO (KPI #1) -->
+  <section id="diagnostico" class="section-pad bg-bg-surface">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-5 reveal-block">
+        <p class="font-display font-bold text-xs uppercase tracking-wider text-accent-secondary">
+          Primer paso sin fricción
+        </p>
+        <h2 id="diagnostico-heading" class="heading-section text-accent-primary">
+          Solicita un diagnóstico ejecutivo para tu operación
+        </h2>
+        <p class="text-sm sm:text-base text-text-secondary leading-relaxed">
+          Cuéntanos tu tipo de negocio y tu reto prioritario. Revisaremos tu caso para devolverte
+          una primera lectura clara y la ruta recomendada para iniciar por retorno.
+        </p>
+
+        <div class="bg-bg-primary border border-border-subtle rounded-lg p-5 space-y-3">
+          <p class="font-display font-bold text-sm text-accent-primary">
+            ¿Prefieres escribirnos directo ahora?
+          </p>
+          <a
+            href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
+              'Hola equipo de Management Gourmet, deseo coordinar un diagnóstico ejecutivo para mi negocio HORECA.'
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="direct-whatsapp-cta"
+            class="w-full inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded font-display font-bold text-sm bg-accent-secondary hover:bg-accent-secondary-hover text-black transition-colors"
+          >
+            Escribir por WhatsApp ({SITE.phoneDisplay})
+          </a>
+          <p class="text-xs text-text-secondary">
+            Sede: {SITE.address} · Correo:{' '}
+            <a href={`mailto:${SITE.email}`} class="text-accent-primary font-semibold underline">
+              {SITE.email}
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <DiagnosticForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initMotion } from '../scripts/motion';
+
+  initMotion();
+
+  // Botones de pilares y briefings que preseleccionan el diagnóstico
+  document.querySelectorAll<HTMLButtonElement>('[data-prefill-prompt]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const prompt = btn.dataset.prefillPrompt || '';
+      window.dispatchEvent(new CustomEvent('mg:prefill-diagnostic', { detail: { prompt } }));
+    });
+  });
+
+  // Acordeón accesible para preguntas frecuentes (encabezado envuelve botón)
+  document.querySelectorAll<HTMLButtonElement>('[data-faq-trigger]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.faqTrigger;
+      if (!targetId) return;
+      const panel = document.getElementById(targetId);
+      const icon = btn.querySelector('.faq-icon');
+      if (!panel) return;
+      const willExpand = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(willExpand));
+      panel.hidden = !willExpand;
+      if (icon) icon.textContent = willExpand ? '−' : '+';
+    });
+  });
+
+  // Evento de conversión para WhatsApp directo
+  document.getElementById('direct-whatsapp-cta')?.addEventListener('click', () => {
+    const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: 'whatsapp_cta_click', location: 'diagnostic_section' });
+  });
+</script>

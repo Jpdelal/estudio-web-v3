@@ -1,0 +1,226 @@
+<aside
+  id="consent-banner"
+  role="region"
+  aria-label="Preferencias de privacidad y cookies"
+  hidden
+  class="fixed bottom-4 inset-x-4 z-50 max-w-4xl mx-auto bg-bg-primary border-2 border-accent-primary rounded-lg shadow-xl p-4 sm:p-5"
+>
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+    <div class="space-y-1">
+      <p class="font-display font-bold text-sm text-accent-primary">
+        Privacidad y cookies (LOPDP Ecuador · Consent Mode v2)
+      </p>
+      <p class="text-xs sm:text-sm text-text-secondary leading-relaxed">
+        Usamos almacenamiento esencial para el funcionamiento del sitio. Solo activaremos analítica
+        y medición de rendimiento si nos das tu consentimiento expreso.{' '}
+        <a href="/privacidad" class="text-accent-primary font-semibold underline">
+          Ver política de privacidad
+        </a>
+        .
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button
+        type="button"
+        id="consent-reject-btn"
+        class="min-h-[44px] px-3.5 py-2 rounded font-display font-semibold text-xs border border-border-subtle text-accent-primary bg-bg-surface hover:border-accent-primary cursor-pointer"
+      >
+        Rechazar no esenciales
+      </button>
+      <button
+        type="button"
+        id="consent-config-btn"
+        class="min-h-[44px] px-3.5 py-2 rounded font-display font-semibold text-xs border border-accent-primary text-accent-primary bg-bg-primary hover:bg-bg-tint cursor-pointer"
+      >
+        Configurar
+      </button>
+      <button
+        type="button"
+        id="consent-accept-btn"
+        class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs bg-accent-primary hover:bg-accent-primary-hover text-white cursor-pointer"
+      >
+        Aceptar analítica
+      </button>
+    </div>
+  </div>
+</aside>
+
+<dialog
+  id="consent-modal"
+  aria-labelledby="consent-modal-title"
+  class="m-auto w-[min(92vw,34rem)] rounded-lg border border-border-subtle bg-bg-primary p-6 text-text-primary shadow-2xl"
+>
+  <div class="flex items-start justify-between gap-4 pb-3 border-b border-border-subtle">
+    <h2 id="consent-modal-title" class="font-display font-bold text-lg text-accent-primary">
+      Configuración de cookies y privacidad
+    </h2>
+    <button
+      type="button"
+      id="consent-close-modal"
+      aria-label="Cerrar configuración de cookies"
+      class="w-10 h-10 rounded border border-border-subtle text-accent-primary font-bold bg-bg-surface cursor-pointer"
+    >
+      ✕
+    </button>
+  </div>
+
+  <p class="text-sm text-text-secondary mt-3 mb-4 leading-relaxed">
+    Gestiona tus preferencias conforme a la Ley Orgánica de Protección de Datos Personales (LOPDP
+    Ecuador) y Google Consent Mode v2. Puedes cambiar esta decisión en cualquier momento desde el
+    pie de página.
+  </p>
+
+  <div class="space-y-3 mb-6">
+    <div class="p-3.5 rounded border border-border-subtle bg-bg-surface flex items-start justify-between gap-3">
+      <div>
+        <p class="font-display font-semibold text-sm text-accent-primary">Cookies esenciales</p>
+        <p class="text-xs text-text-secondary">
+          Necesarias para seguridad básica y recordar tu preferencia de privacidad. Siempre activas.
+        </p>
+      </div>
+      <span class="text-xs font-display font-semibold text-accent-primary shrink-0">Activas</span>
+    </div>
+
+    <label
+      for="toggle-analytics"
+      class="p-3.5 rounded border border-border-subtle bg-bg-primary flex items-start justify-between gap-3 cursor-pointer"
+    >
+      <div>
+        <span class="block font-display font-semibold text-sm text-accent-primary">
+          Analítica y medición de rendimiento
+        </span>
+        <span class="block text-xs text-text-secondary">
+          Permite medir visitas y conversiones agregadas (`analytics_storage`).
+        </span>
+      </div>
+      <input
+        type="checkbox"
+        id="toggle-analytics"
+        class="mt-1 w-5 h-5 accent-accent-primary shrink-0"
+      />
+    </label>
+
+    <label
+      for="toggle-marketing"
+      class="p-3.5 rounded border border-border-subtle bg-bg-primary flex items-start justify-between gap-3 cursor-pointer"
+    >
+      <div>
+        <span class="block font-display font-semibold text-sm text-accent-primary">
+          Personalización y atribución publicitaria
+        </span>
+        <span class="block text-xs text-text-secondary">
+          Habilita medición de campañas (`ad_storage`, `ad_user_data`, `ad_personalization`).
+        </span>
+      </div>
+      <input
+        type="checkbox"
+        id="toggle-marketing"
+        class="mt-1 w-5 h-5 accent-accent-primary shrink-0"
+      />
+    </label>
+  </div>
+
+  <div class="flex flex-wrap justify-end gap-2 pt-3 border-t border-border-subtle">
+    <button
+      type="button"
+      id="consent-save-prefs"
+      class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs border border-accent-primary text-accent-primary bg-bg-primary hover:bg-bg-tint cursor-pointer"
+    >
+      Guardar preferencias
+    </button>
+    <button
+      type="button"
+      id="consent-accept-all-modal"
+      class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs bg-accent-primary hover:bg-accent-primary-hover text-white cursor-pointer"
+    >
+      Aceptar todas
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const STORAGE_KEY = 'mg_consent_v2';
+  const banner = document.getElementById('consent-banner');
+  const modal = document.getElementById('consent-modal') as HTMLDialogElement | null;
+  const analyticsToggle = document.getElementById('toggle-analytics') as HTMLInputElement | null;
+  const marketingToggle = document.getElementById('toggle-marketing') as HTMLInputElement | null;
+
+  type ConsentPrefs = { analytics: boolean; marketing: boolean; updatedAt: string };
+
+  function applyConsent(prefs: ConsentPrefs) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
+    } catch {}
+
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: Record<string, unknown>[];
+    };
+
+    if (typeof w.gtag === 'function') {
+      w.gtag('consent', 'update', {
+        analytics_storage: prefs.analytics ? 'granted' : 'denied',
+        ad_storage: prefs.marketing ? 'granted' : 'denied',
+        ad_user_data: prefs.marketing ? 'granted' : 'denied',
+        ad_personalization: prefs.marketing ? 'granted' : 'denied',
+      });
+    }
+
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({
+      event: 'consent_preferences_updated',
+      analytics_consent: prefs.analytics ? 'granted' : 'denied',
+      marketing_consent: prefs.marketing ? 'granted' : 'denied',
+    });
+
+    if (banner) banner.hidden = true;
+    if (modal && modal.open) modal.close();
+  }
+
+  function readSaved(): ConsentPrefs | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? (JSON.parse(raw) as ConsentPrefs) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function openPreferencesModal() {
+    const saved = readSaved();
+    if (analyticsToggle) analyticsToggle.checked = Boolean(saved?.analytics);
+    if (marketingToggle) marketingToggle.checked = Boolean(saved?.marketing);
+    if (modal && !modal.open) modal.showModal();
+  }
+
+  if (!readSaved() && banner) {
+    banner.hidden = false;
+  }
+
+  document.getElementById('consent-accept-btn')?.addEventListener('click', () => {
+    applyConsent({ analytics: true, marketing: false, updatedAt: new Date().toISOString() });
+  });
+
+  document.getElementById('consent-reject-btn')?.addEventListener('click', () => {
+    applyConsent({ analytics: false, marketing: false, updatedAt: new Date().toISOString() });
+  });
+
+  document.getElementById('consent-config-btn')?.addEventListener('click', openPreferencesModal);
+  document.getElementById('open-cookie-settings-footer')?.addEventListener('click', openPreferencesModal);
+
+  document.getElementById('consent-close-modal')?.addEventListener('click', () => {
+    modal?.close();
+  });
+
+  document.getElementById('consent-save-prefs')?.addEventListener('click', () => {
+    applyConsent({
+      analytics: Boolean(analyticsToggle?.checked),
+      marketing: Boolean(marketingToggle?.checked),
+      updatedAt: new Date().toISOString(),
+    });
+  });
+
+  document.getElementById('consent-accept-all-modal')?.addEventListener('click', () => {
+    applyConsent({ analytics: true, marketing: true, updatedAt: new Date().toISOString() });
+  });
+</script>

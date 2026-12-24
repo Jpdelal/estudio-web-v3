@@ -1,0 +1,332 @@
+---
+import { SITE } from '../data/managementGourmet';
+---
+
+<div class="bg-bg-primary border border-border-subtle rounded-lg p-6 sm:p-8 shadow-sm">
+  <form
+    id="diagnostic-form"
+    action="/gracias"
+    method="GET"
+    novalidate
+    aria-labelledby="diagnostico-heading"
+    class="space-y-4"
+  >
+    <div id="form-error-summary" role="alert" hidden class="p-3.5 rounded border border-status-error bg-red-50 text-sm text-status-error font-semibold">
+      Por favor revisa los campos señalados para enviar tu solicitud de diagnóstico.
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="dg-nombre" class="block font-display font-semibold text-xs text-accent-primary mb-1.5">
+          Nombre completo <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="dg-nombre"
+          name="nombre"
+          required
+          autocomplete="name"
+          enterkeyhint="next"
+          aria-describedby="err-nombre"
+          placeholder="Ej. María Fernanda Salazar"
+          class="w-full min-h-[48px] px-3.5 py-2.5 text-base rounded border border-border-subtle bg-bg-primary text-text-primary"
+        />
+        <p id="err-nombre" class="text-xs text-status-error font-semibold mt-1 min-h-[1rem]"></p>
+      </div>
+
+      <div>
+        <label for="dg-correo" class="block font-display font-semibold text-xs text-accent-primary mb-1.5">
+          Correo corporativo <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="email"
+          id="dg-correo"
+          name="correo"
+          required
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="next"
+          aria-describedby="err-correo"
+          placeholder="nombre@empresa.com"
+          class="w-full min-h-[48px] px-3.5 py-2.5 text-base rounded border border-border-subtle bg-bg-primary text-text-primary"
+        />
+        <p id="err-correo" class="text-xs text-status-error font-semibold mt-1 min-h-[1rem]"></p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div>
+        <label for="dg-empresa" class="block font-display font-semibold text-xs text-accent-primary mb-1.5">
+          Empresa, cadena o hotel <span aria-hidden="true">*</span>
+        </label>
+        <input
+          type="text"
+          id="dg-empresa"
+          name="empresa"
+          required
+          autocomplete="organization"
+          enterkeyhint="next"
+          aria-describedby="err-empresa"
+          placeholder="Nombre de tu grupo o marca"
+          class="w-full min-h-[48px] px-3.5 py-2.5 text-base rounded border border-border-subtle bg-bg-primary text-text-primary"
+        />
+        <p id="err-empresa" class="text-xs text-status-error font-semibold mt-1 min-h-[1rem]"></p>
+      </div>
+
+      <div>
+        <label for="dg-segmento" class="block font-display font-semibold text-xs text-accent-primary mb-1.5">
+          Tipo de operación HORECA <span aria-hidden="true">*</span>
+        </label>
+        <select
+          id="dg-segmento"
+          name="segmento"
+          required
+          aria-describedby="err-segmento"
+          class="w-full min-h-[48px] px-3.5 py-2.5 text-base rounded border border-border-subtle bg-bg-primary text-text-primary"
+        >
+          <option value="">Selecciona tu modelo de negocio</option>
+          <option value="Cadenas y franquicias">Cadenas y franquicias</option>
+          <option value="Restaurantes y comida rápida (QSR)">Restaurantes y comida rápida (QSR)</option>
+          <option value="Hoteles y alimentos y bebidas (A&B)">Hoteles y alimentos y bebidas (A&B)</option>
+          <option value="Conglomerados de alimentos y catering">Conglomerados de alimentos y catering</option>
+          <option value="Otro negocio de alimentos y bebidas">Otro negocio de alimentos y bebidas</option>
+        </select>
+        <p id="err-segmento" class="text-xs text-status-error font-semibold mt-1 min-h-[1rem]"></p>
+      </div>
+    </div>
+
+    <div>
+      <label for="dg-locales" class="block font-display font-semibold text-xs text-accent-primary mb-1.5">
+        Escala de operación (locales o puntos de venta)
+      </label>
+      <select
+        id="dg-locales"
+        name="locales"
+        class="w-full min-h-[48px] px-3.5 py-2.5 text-base rounded border border-border-subtle bg-bg-primary text-text-primary"
+      >
+        <option value="1 local o sede">1 local o sede</option>
+        <option value="2 a 5 locales">2 a 5 locales</option>
+        <option value="6 a 15 locales">6 a 15 locales</option>
+        <option value="Más de 15 locales">Más de 15 locales</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="dg-reto" class="block font-display font-semibold text-xs text-accent-primary mb-1.5">
+        Reto prioritario u objetivo de retorno <span aria-hidden="true">*</span>
+      </label>
+      <textarea
+        id="dg-reto"
+        name="reto"
+        rows="4"
+        required
+        minlength="12"
+        aria-describedby="err-reto"
+        placeholder="Ej. Queremos reducir desviaciones de costo de alimentos entre locales e implementar tableros y alertas de IA antes del cierre mensual."
+        class="w-full px-3.5 py-2.5 text-base rounded border border-border-subtle bg-bg-primary text-text-primary"
+      ></textarea>
+      <p id="err-reto" class="text-xs text-status-error font-semibold mt-1 min-h-[1rem]"></p>
+    </div>
+
+    <!-- Consentimiento expreso LOPDP Ecuador (no premarcado) -->
+    <div class="p-3.5 rounded bg-bg-surface border border-border-subtle">
+      <div class="flex items-start gap-3">
+        <input
+          type="checkbox"
+          id="dg-lopdp"
+          name="lopdp"
+          required
+          aria-describedby="err-lopdp"
+          class="mt-1 w-5 h-5 accent-accent-primary shrink-0"
+        />
+        <label for="dg-lopdp" class="text-xs text-text-secondary leading-relaxed cursor-pointer">
+          Autorizo a <strong>Management Gourmet</strong> y <strong>Mentinno</strong> a tratar mis
+          datos personales únicamente para responder esta solicitud de diagnóstico ejecutivo,
+          conforme a la{' '}
+          <a href="/privacidad" class="text-accent-primary font-semibold underline">
+            Política de Privacidad y derechos ARCO+ (LOPDP Ecuador)
+          </a>
+          . <span aria-hidden="true">*</span>
+        </label>
+      </div>
+      <p id="err-lopdp" class="text-xs text-status-error font-semibold mt-1.5 min-h-[1rem]"></p>
+    </div>
+
+    <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="submit"
+        id="dg-submit"
+        class="w-full sm:w-auto min-h-[48px] px-6 py-3 rounded font-display font-bold text-sm bg-accent-primary hover:bg-accent-primary-hover text-white transition-colors cursor-pointer"
+      >
+        Solicitar diagnóstico ejecutivo
+      </button>
+      <span class="text-xs text-text-secondary">
+        Respuesta directa en menos de 1 día hábil.
+      </span>
+    </div>
+  </form>
+
+  <!-- Confirmación accesible -->
+  <div
+    id="dg-success-panel"
+    role="status"
+    aria-live="polite"
+    hidden
+    class="space-y-4 p-5 rounded-md border-2 border-status-success bg-green-50/70"
+  >
+    <p class="font-display font-bold text-base text-accent-primary">
+      Solicitud preparada con éxito
+    </p>
+    <p class="text-sm text-text-primary leading-relaxed">
+      Recibimos los datos de tu diagnóstico ejecutivo. Para acelerar la coordinación con la
+      dirección de Management Gourmet, puedes abrir ahora mismo el resumen en WhatsApp o enviarlo
+      por correo corporativo.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a
+        id="dg-whatsapp-confirm"
+        href={`https://wa.me/${SITE.whatsappNumber}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded font-display font-bold text-sm bg-accent-secondary hover:bg-accent-secondary-hover text-black"
+      >
+        Enviar resumen por WhatsApp ({SITE.phoneDisplay})
+      </a>
+      <a
+        id="dg-mailto-confirm"
+        href={`mailto:${SITE.email}`}
+        class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded font-display font-semibold text-sm border border-accent-primary text-accent-primary bg-bg-primary"
+      >
+        Enviar por correo ({SITE.email})
+      </a>
+      <button
+        type="button"
+        id="dg-reset-btn"
+        class="min-h-[44px] px-4 py-2 rounded font-display font-semibold text-xs border border-border-subtle text-text-secondary bg-bg-primary cursor-pointer"
+      >
+        Editar solicitud
+      </button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ whatsappNumber: SITE.whatsappNumber, contactEmail: SITE.email }}>
+  const form = document.getElementById('diagnostic-form');
+  const errorSummary = document.getElementById('form-error-summary');
+  const successPanel = document.getElementById('dg-success-panel');
+  const waConfirm = document.getElementById('dg-whatsapp-confirm');
+  const mailtoConfirm = document.getElementById('dg-mailto-confirm');
+  const resetBtn = document.getElementById('dg-reset-btn');
+
+  if (form) {
+    const fields = [
+      { id: 'dg-nombre', errId: 'err-nombre', msg: 'Ingresa tu nombre completo.' },
+      { id: 'dg-correo', errId: 'err-correo', msg: 'Ingresa un correo corporativo válido.' },
+      { id: 'dg-empresa', errId: 'err-empresa', msg: 'Indica el nombre de tu empresa, cadena o hotel.' },
+      { id: 'dg-segmento', errId: 'err-segmento', msg: 'Selecciona tu tipo de operación HORECA.' },
+      { id: 'dg-reto', errId: 'err-reto', msg: 'Describe brevemente tu reto prioritario (mínimo 12 caracteres).' },
+      { id: 'dg-lopdp', errId: 'err-lopdp', msg: 'Debes autorizar el tratamiento de datos conforme a la LOPDP Ecuador.' },
+    ];
+
+    const validateField = (cfg) => {
+      const el = document.getElementById(cfg.id);
+      const err = document.getElementById(cfg.errId);
+      if (!el || !err) return true;
+      const valid = el.checkValidity();
+      el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      el.classList.toggle('border-status-error', !valid);
+      err.textContent = valid ? '' : cfg.msg;
+      return valid;
+    };
+
+    fields.forEach((cfg) => {
+      const el = document.getElementById(cfg.id);
+      if (!el) return;
+      let touched = false;
+      el.addEventListener('blur', () => {
+        if (touched) validateField(cfg);
+      });
+      el.addEventListener('input', () => {
+        touched = true;
+        if (el.getAttribute('aria-invalid') === 'true') validateField(cfg);
+      });
+      el.addEventListener('change', () => {
+        touched = true;
+        validateField(cfg);
+      });
+    });
+
+    window.addEventListener('mg:prefill-diagnostic', (event) => {
+      const detail = event.detail || {};
+      const segmentoEl = document.getElementById('dg-segmento');
+      const retoEl = document.getElementById('dg-reto');
+      if (detail.segment && segmentoEl) {
+        segmentoEl.value = detail.segment;
+      }
+      if (detail.prompt && retoEl) {
+        retoEl.value = detail.prompt;
+      }
+      const section = document.getElementById('diagnostico');
+      if (section) section.scrollIntoView({ behavior: 'smooth' });
+      const nombreEl = document.getElementById('dg-nombre');
+      if (nombreEl) nombreEl.focus({ preventScroll: true });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let firstInvalid = null;
+
+      fields.forEach((cfg) => {
+        const ok = validateField(cfg);
+        if (!ok && !firstInvalid) {
+          firstInvalid = document.getElementById(cfg.id);
+        }
+      });
+
+      if (firstInvalid) {
+        if (errorSummary) errorSummary.hidden = false;
+        firstInvalid.focus();
+        return;
+      }
+
+      if (errorSummary) errorSummary.hidden = true;
+
+      const data = new FormData(form);
+      const summaryLines = [
+        'Hola equipo de Management Gourmet, solicito un diagnóstico ejecutivo:',
+        `Nombre: ${data.get('nombre')}`,
+        `Correo: ${data.get('correo')}`,
+        `Empresa: ${data.get('empresa')}`,
+        `Operación: ${data.get('segmento')}`,
+        `Escala: ${data.get('locales')}`,
+        `Reto prioritario: ${data.get('reto')}`,
+      ].join('\n');
+
+      if (waConfirm) {
+        waConfirm.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summaryLines)}`;
+      }
+      if (mailtoConfirm) {
+        mailtoConfirm.href = `mailto:${contactEmail}?subject=${encodeURIComponent(
+          `Diagnóstico ejecutivo: ${data.get('empresa')}`
+        )}&body=${encodeURIComponent(summaryLines)}`;
+      }
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'diagnostic_form_submit',
+        horeca_segment: String(data.get('segmento') || ''),
+        locations_band: String(data.get('locales') || ''),
+      });
+
+      form.hidden = true;
+      if (successPanel) successPanel.hidden = false;
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.hidden = false;
+      if (successPanel) successPanel.hidden = true;
+      document.getElementById('dg-nombre')?.focus();
+    });
+  }
+</script>
