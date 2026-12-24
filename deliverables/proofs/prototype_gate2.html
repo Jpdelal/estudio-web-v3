@@ -154,6 +154,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       min-height: 46px;
       padding: 0.72rem 1.4rem;
       border-radius: 999px;
@@ -166,7 +167,6 @@
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.2s var(--ease), filter 0.2s ease;
-      white-space: nowrap;
     }
 
     .btn-primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
@@ -649,8 +649,16 @@
       color: var(--on-dark);
     }
 
+    .seg-layout > *,
+    .calc-inner > *,
+    .contact-grid > *,
+    .control-visual-row > * {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     @media (max-width: 960px) {
-      .seg-layout { grid-template-columns: 1fr; }
+      .seg-layout { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* SECCIÓN CLAVE 2 POST-HERO: CALCULADORA CON GRÁFICO DINÁMICO DE FUGAS */
@@ -773,7 +781,8 @@
     }
 
     @media (max-width: 900px) {
-      .calc-inner { grid-template-columns: 1fr; }
+      .calc-inner { grid-template-columns: minmax(0, 1fr); }
+      .roi-readout { padding: 1.25rem; min-width: 0; max-width: 100%; }
       .scene-scrim-left { background: rgba(17, 13, 14, 0.88); }
     }
 
@@ -1617,7 +1626,7 @@
         pct: '67%'
       },
       {
-        act: 'Acto 3 · Vuelves a tener el mando',
+        act: 'Acto 3 · Tú al mando',
         clock: '08:00',
         title: 'Claridad antes de abrir puertas',
         desc: 'En una sola lectura sabes qué ajustar hoy, qué local necesita apoyo y cuánto dinero real queda en tu bolsillo para crecer en paz.',
