@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infografía de arquitectura | Mentinno Vértice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul: #1E4A72;
+      --azul-dark: #102B44;
+      --azul-mid: #285E8E;
+      --cyan: #00B8E6;
+      --cyan-soft: #E6F8FD;
+      --fondo: #F4F7FA;
+      --blanco: #FFFFFF;
+      --texto: #111827;
+      --gris: #5A6472;
+      --borde: #CBD5E1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #E8EEF4;
+      color: var(--texto);
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      width: 1600px;
+      background: var(--fondo);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(16, 43, 68, 0.18);
+      border: 1px solid #C5D1DE;
+    }
+
+    /* HEADER */
+    .hero {
+      background: linear-gradient(125deg, var(--azul-dark) 0%, var(--azul) 68%, #1A5C8A 100%);
+      color: var(--blanco);
+      padding: 34px 48px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      border-bottom: 5px solid var(--cyan);
+    }
+
+    .hero-left { max-width: 1020px; }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 184, 230, 0.14);
+      border: 1px solid rgba(0, 184, 230, 0.55);
+      color: #8BE8FF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: var(--cyan); }
+
+    .hero p {
+      font-size: 15.5px;
+      color: #DCE8F2;
+      max-width: 860px;
+      line-height: 1.45;
+    }
+
+    .hero-badges {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      min-width: 320px;
+    }
+
+    .kpi-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .kpi-pill strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.1;
+    }
+
+    .kpi-pill span {
+      font-size: 11.5px;
+      color: #D7E5F0;
+    }
+
+    /* MAIN ARCHITECTURE BODY */
+    .body {
+      padding: 28px 44px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .layer {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 18px 24px 20px;
+      position: relative;
+    }
+
+    .layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E5ECF3;
+    }
+
+    .layer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .layer-num {
+      background: var(--azul);
+      color: var(--blanco);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .layer-num.cyan {
+      background: var(--cyan);
+      color: var(--azul-dark);
+    }
+
+    .layer-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--azul);
+    }
+
+    .layer-sub {
+      font-size: 12.5px;
+      color: var(--gris);
+      font-weight: 600;
+    }
+
+    .flow-arrow {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 14px;
+      margin: -10px 0;
+      z-index: 2;
+    }
+
+    .flow-arrow svg {
+      color: var(--cyan);
+      filter: drop-shadow(0 2px 3px rgba(0, 184, 230, 0.35));
+    }
+
+    /* ROW 1: INPUT + ORCHESTRATOR */
+    .split-top {
+      display: grid;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 20px;
+    }
+
+    .mini-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mini-card {
+      background: var(--fondo);
+      border: 1px solid #D6E0EA;
+      border-radius: 8px;
+      padding: 11px 12px;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      color: var(--azul);
+      margin-bottom: 4px;
+    }
+
+    .mini-card p {
+      font-size: 11.5px;
+      color: var(--gris);
+      line-height: 1.38;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      color: var(--azul-dark);
+      border: 1px solid #AEE8F8;
+    }
+
+    .chip.dark {
+      background: #E9F0F7;
+      border-color: #C3D4E6;
+      color: var(--azul);
+    }
+
+    .orch-box {
+      background: linear-gradient(180deg, #F8FBFE 0%, #EEF6FC 100%);
+      border: 2px solid var(--azul);
+    }
+
+    .orch-modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mode-pill {
+      background: var(--blanco);
+      border: 1px solid #C5D7E8;
+      border-left: 4px solid var(--cyan);
+      border-radius: 7px;
+      padding: 10px 12px;
+    }
+
+    .mode-pill strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      color: var(--azul);
+      margin-bottom: 3px;
+    }
+
+    .mode-pill p {
+      font-size: 11.5px;
+      color: var(--gris);
+      line-height: 1.35;
+    }
+
+    /* ROW 2: 7 AGENTS */
+    .agents-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 10px;
+    }
+
+    .agent-card {
+      background: var(--fondo);
+      border: 1px solid #CFDCE8;
+      border-top: 4px solid var(--azul);
+      border-radius: 8px;
+      padding: 12px 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .agent-card.accent { border-top-color: var(--cyan); }
+
+    .agent-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .agent-id {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blanco);
+      background: var(--azul);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .agent-card.accent .agent-id {
+      background: var(--cyan);
+      color: var(--azul-dark);
+    }
+
+    .agent-card h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--azul-dark);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .agent-card p {
+      font-size: 11px;
+      color: var(--gris);
+      line-height: 1.38;
+    }
+
+    .agent-out {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--azul);
+      background: var(--blanco);
+      border: 1px solid #D5E1EC;
+      border-radius: 4px;
+      padding: 4px 6px;
+    }
+
+    /* ROW 3: 4 GATES + OUTPUTS */
+    .gates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .gate-card {
+      background: var(--azul-dark);
+      color: var(--blanco);
+      border-radius: 9px;
+      padding: 14px 16px;
+      border-left: 5px solid var(--cyan);
+      position: relative;
+    }
+
+    .gate-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .gate-card strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .gate-card p {
+      font-size: 11.5px;
+      color: #D0E1F0;
+      line-height: 1.4;
+    }
+
+    /* ROW 4: OUTPUTS */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .out-card {
+      background: var(--fondo);
+      border: 1px solid #CFDCE8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .out-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--azul);
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .out-card strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12.5px;
+      color: var(--azul-dark);
+      margin-bottom: 3px;
+    }
+
+    .out-card p {
+      font-size: 11.3px;
+      color: var(--gris);
+      line-height: 1.38;
+    }
+
+    /* FOOTER PROOF BAR */
+    .footer-bar {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 16px 44px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .proof-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .proof-badge {
+      background: var(--cyan);
+      color: var(--azul-dark);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .proof-text {
+      font-size: 13px;
+      color: #E7F2FA;
+    }
+
+    .proof-text strong {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--blanco);
+    }
+
+    .proof-metrics {
+      display: flex;
+      gap: 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #9EEBFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas" id="infographic-root">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="brand-tag"><span class="brand-dot"></span> MENTINNO | ARQUITECTURA WEB AGÉNTICA v5.0</div>
+        <h1>Mentinno <span>Vértice</span>: arquitectura del sistema de 7 agentes</h1>
+        <p>Cómo transformamos un brief de negocio en un sitio web a medida con fotografía real, scroll interactivo, CMS opcional, correo directo y auditoría en navegador real, sin estética genérica de plantilla IA.</p>
+      </div>
+      <div class="hero-badges">
+        <div class="kpi-pill">
+          <strong>7 agentes</strong>
+          <span>Orquestados o independientes</span>
+        </div>
+        <div class="kpi-pill">
+          <strong>4 Gates</strong>
+          <span>Validación antes de programar</span>
+        </div>
+        <div class="kpi-pill">
+          <strong>Con / Sin CMS</strong>
+          <span>Editor /admin/ y Pages CMS</span>
+        </div>
+        <div class="kpi-pill">
+          <strong>&gt;= 85/100</strong>
+          <span>Rúbrica bloqueante Anti-Slop</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- CAPAS 1 y 2 -->
+      <div class="split-top">
+        <!-- CAPA 1 -->
+        <section class="layer">
+          <div class="layer-head">
+            <div class="layer-title-group">
+              <span class="layer-num">CAPA 1</span>
+              <span class="layer-title">Centro de comando visual (index.html v5.0)</span>
+            </div>
+            <span class="layer-sub">Cero fricción operativa</span>
+          </div>
+          <div class="mini-grid-3">
+            <div class="mini-card">
+              <strong>1. Preguntas guiadas</strong>
+              <p>Asistente de alto impacto en 5 pasos para estructurar negocio, canales y diseño.</p>
+            </div>
+            <div class="mini-card">
+              <strong>2. Brief existente</strong>
+              <p>Lectura local de archivos .md, .txt o .json cargados directo en el navegador.</p>
+            </div>
+            <div class="mini-card">
+              <strong>3. Rediseño y migración</strong>
+              <p>Escaneo de web previa (WordPress/Divi), migración de artículos y mapa 301.</p>
+            </div>
+          </div>
+          <div class="chip-row">
+            <span class="chip">Genera: 00_brief.md</span>
+            <span class="chip">design_tokens.json</span>
+            <span class="chip">.pages.yml (si activa CMS)</span>
+            <span class="chip dark">Prompt maestro multiplataforma</span>
+          </div>
+        </section>
+
+        <!-- CAPA 2 -->
+        <section class="layer orch-box">
+          <div class="layer-head">
+            <div class="layer-title-group">
+              <span class="layer-num cyan">CAPA 2</span>
+              <span class="layer-title">Orquestador maestro (v5.0)</span>
+            </div>
+            <span class="layer-sub">Antigravity · Claude · ChatGPT</span>
+          </div>
+          <div class="orch-modes">
+            <div class="mode-pill">
+              <strong>Modo orquestador completo</strong>
+              <p>Coordina los 7 agentes en secuencia con 4 pausas de aprobación visual y técnica.</p>
+            </div>
+            <div class="mode-pill">
+              <strong>Modo agentes independientes</strong>
+              <p>Activa solo los roles puntuales necesarios (copy, kit de marca, CMS o QA).</p>
+            </div>
+          </div>
+          <div class="chip-row">
+            <span class="chip dark">Estilo Mentinno solo en panel admin</span>
+            <span class="chip dark">Identidad propia por cliente</span>
+            <span class="chip dark">Español humano, 0 guiones largos</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="flow-arrow">
+        <svg width="26" height="18" viewBox="0 0 26 18" fill="none"><path d="M13 2V15M13 15L6 8.5M13 15L20 8.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- CAPA 3: 7 AGENTES -->
+      <section class="layer">
+        <div class="layer-head">
+          <div class="layer-title-group">
+            <span class="layer-num">CAPA 3</span>
+            <span class="layer-title">Escuadrón de 7 agentes especialistas (agents/)</span>
+          </div>
+          <span class="layer-sub">Roles portables en Markdown, versionados en GitHub Template</span>
+        </div>
+        <div class="agents-grid">
+          <div class="agent-card">
+            <div>
+              <div class="agent-top"><span class="agent-id">01</span></div>
+              <h4>Copy, benchmark y 3 actos</h4>
+              <p>Audita competidores locales e internacionales, define historia cercana y dirección fotográfica.</p>
+            </div>
+            <div class="agent-out">creative_direction.md</div>
+          </div>
+          <div class="agent-card">
+            <div>
+              <div class="agent-top"><span class="agent-id">02</span></div>
+              <h4>Arquitectura UX y CMS</h4>
+              <p>Mapa por capítulos, rutas, estructura del blog/CMS y flujos de conversión sin fricción.</p>
+            </div>
+            <div class="agent-out">ux_sitemap.md</div>
+          </div>
+          <div class="agent-card accent">
+            <div>
+              <div class="agent-top"><span class="agent-id">03</span></div>
+              <h4>Design system y kit de marca</h4>
+              <p>Extrae colores del logotipo real, crea variantes claro/oscuro/isotipo y prototipo navegable.</p>
+            </div>
+            <div class="agent-out">brand_kit + Gate 2</div>
+          </div>
+          <div class="agent-card accent">
+            <div>
+              <div class="agent-top"><span class="agent-id">04</span></div>
+              <h4>Frontend, CMS y correo</h4>
+              <p>Astro + Tailwind, editor /admin/ + .pages.yml, contact.php, WhatsApp y paquete .zip.</p>
+            </div>
+            <div class="agent-out">/src/ + .zip listo</div>
+          </div>
+          <div class="agent-card">
+            <div>
+              <div class="agent-top"><span class="agent-id">05</span></div>
+              <h4>Motion y scrollytelling</h4>
+              <p>Hero fijo en 3 actos, Lenis, GSAP ScrollTrigger, calculadoras y reduced-motion.</p>
+            </div>
+            <div class="agent-out">storyboard_scroll.md</div>
+          </div>
+          <div class="agent-card">
+            <div>
+              <div class="agent-top"><span class="agent-id">06</span></div>
+              <h4>SEO, 301 y LOPDP</h4>
+              <p>Schema JSON-LD, redirecciones 301, privacidad Ecuador y Google Consent Mode v2.</p>
+            </div>
+            <div class="agent-out">.htaccess + compliance</div>
+          </div>
+          <div class="agent-card accent">
+            <div>
+              <div class="agent-top"><span class="agent-id">07</span></div>
+              <h4>QA visual y Anti-Slop</h4>
+              <p>Pruebas en navegador real (1440px y 390px), verificación de fotos y 0 errores.</p>
+            </div>
+            <div class="agent-out">qa_report.md (&gt;=85)</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="flow-arrow">
+        <svg width="26" height="18" viewBox="0 0 26 18" fill="none"><path d="M13 2V15M13 15L6 8.5M13 15L20 8.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- CAPA 4: 4 GATES -->
+      <section class="layer">
+        <div class="layer-head">
+          <div class="layer-title-group">
+            <span class="layer-num cyan">CAPA 4</span>
+            <span class="layer-title">Gobernanza por 4 Gates verificables (pruebas reales antes y después de programar)</span>
+          </div>
+          <span class="layer-sub">El cliente aprueba el diseño vivo antes de escribir /src/</span>
+        </div>
+        <div class="gates-grid">
+          <div class="gate-card">
+            <div class="gate-label">Gate 1 · Estrategia y arte</div>
+            <strong>Concepto, benchmark y fotos</strong>
+            <p>Validación del mensaje humano, diferenciación frente a competidores y pruebas visuales reales.</p>
+          </div>
+          <div class="gate-card">
+            <div class="gate-label">Gate 2 · Prototipo vivo</div>
+            <strong>Diseño interactivo navegable</strong>
+            <p>Hero con scroll, kit de marca y artefactos interactivos probados antes de desarrollar el sitio.</p>
+          </div>
+          <div class="gate-card">
+            <div class="gate-label">Gate 3 · Auditoría técnica</div>
+            <strong>Build y verify.sh --audit-site</strong>
+            <p>Valida compilación, medios locales, JSON tokens, cero guiones largos y cero Lorem ipsum.</p>
+          </div>
+          <div class="gate-card">
+            <div class="gate-label">Gate 4 · QA en navegador</div>
+            <strong>Escritorio, móvil y cierre</strong>
+            <p>Inspección real a 1440x900 y 390x844, cero desbordes, cero errores y puntaje Anti-Slop.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="flow-arrow">
+        <svg width="26" height="18" viewBox="0 0 26 18" fill="none"><path d="M13 2V15M13 15L6 8.5M13 15L20 8.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+
+      <!-- CAPA 5: SALIDAS DE PRODUCCIÓN -->
+      <section class="layer">
+        <div class="layer-head">
+          <div class="layer-title-group">
+            <span class="layer-num">CAPA 5</span>
+            <span class="layer-title">Salida lista para producción y operación continua</span>
+          </div>
+          <span class="layer-sub">Flexible según la infraestructura de cada cliente</span>
+        </div>
+        <div class="outputs-grid">
+          <div class="out-card">
+            <div class="out-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+            </div>
+            <div>
+              <strong>Sitio web ultra rápido</strong>
+              <p>Astro + Tailwind + GSAP, fotografía optimizada y Core Web Vitals listos para posicionar.</p>
+            </div>
+          </div>
+          <div class="out-card">
+            <div class="out-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <div>
+              <strong>CMS visual opcional</strong>
+              <p>Editor /admin/ (Sveltia CMS) + Pages CMS sin plugins pesados ni riesgos de WordPress.</p>
+            </div>
+          </div>
+          <div class="out-card">
+            <div class="out-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z" opacity="0.2"/><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </div>
+            <div>
+              <strong>Conversión directa</strong>
+              <p>Formularios directo a correo (contact.php), WhatsApp prellenado o Webhook Make/Zoho.</p>
+            </div>
+          </div>
+          <div class="out-card">
+            <div class="out-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div>
+              <strong>Despliegue sin fricción</strong>
+              <p>Paquete .zip listo para SiteGround, Cloudflare Pages o GitHub Pages con redirecciones 301.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER PROOF BAR -->
+    <footer class="footer-bar">
+      <div class="proof-left">
+        <span class="proof-badge">Caso validado en vivo</span>
+        <span class="proof-text"><strong>Management Gourmet (managementgourmet.com)</strong>: rediseño integral y migración completa de WordPress/Divi ejecutada con Mentinno Vértice.</span>
+      </div>
+      <div class="proof-metrics">
+        <span>90 artículos migrados</span>
+        <span>97 redirecciones 301</span>
+        <span>95/100 Anti-Slop</span>
+        <span>0 errores en QA</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
