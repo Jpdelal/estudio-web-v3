@@ -79,20 +79,20 @@ fi
 SCAN_TARGETS=("index.html" "ORCHESTRATOR.md" "agents" "context" "deliverables" "src")
 EM_DASH=$'\xe2\x80\x94'
 
-if grep -rn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro "$EM_DASH" "${SCAN_TARGETS[@]}" >/dev/null 2>&1; then
+if grep -rnI --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro "$EM_DASH" "${SCAN_TARGETS[@]}" >/dev/null 2>&1; then
   fail "Se detectaron guiones largos (M dashes) en archivos del proyecto:"
-  grep -rn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro "$EM_DASH" "${SCAN_TARGETS[@]}" || true
+  grep -rnI --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro "$EM_DASH" "${SCAN_TARGETS[@]}" || true
 else
   pass "Sin guiones largos (M dashes) detectados"
 fi
 
-if grep -rni --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro \
+if grep -rniI --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro \
   --exclude="ORCHESTRATOR.md" --exclude="01_creative_copy.md" --exclude="04_frontend_engineering.md" \
   --exclude="07_qa_audit.md" --exclude="01_brand_dna.md" --exclude="index.html" --exclude="README.md" \
   --exclude="qa_report.md" \
   "lorem ipsum" "${SCAN_TARGETS[@]}" >/dev/null 2>&1; then
   fail "Se detectó texto de relleno 'Lorem ipsum' en entregables o código fuente:"
-  grep -rni --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro \
+  grep -rniI --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist --exclude-dir=.next --exclude-dir=.astro \
     --exclude="ORCHESTRATOR.md" --exclude="01_creative_copy.md" --exclude="04_frontend_engineering.md" \
     --exclude="07_qa_audit.md" --exclude="01_brand_dna.md" --exclude="index.html" --exclude="README.md" \
     --exclude="qa_report.md" \
