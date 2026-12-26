@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudio Digital Agéntico v4.0 | Panel Mentinno</title>
+  <title>Estudio Digital Agéntico v5.0 | Mentinno</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <style>
-    /* Identidad visual exclusiva del panel de administración (Mentinno) */
     :root {
       --azul: #1E4A72;
+      --azul-hover: #163a5a;
       --cyan: #00B8E6;
-      --gris: #6B7280;
-      --negro: #000000;
+      --cyan-hover: #009ec7;
+      --gris: #5A6472;
+      --negro: #111827;
       --blanco: #FFFFFF;
-      --fondo: #F9FAFB;
-      --borde: #ABB5BF;
+      --fondo: #F6F8FA;
+      --borde: #C7D0DA;
+      --suave: #EEF5FA;
       --font-display: 'Montserrat', sans-serif;
       --font-body: 'Open Sans', sans-serif;
     }
@@ -31,58 +33,59 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    :where(button, input, select, textarea, a):focus-visible {
-      outline: 3px solid var(--cyan);
-      outline-offset: 2px;
-    }
-
     header {
       background: var(--blanco);
       border-bottom: 1px solid var(--borde);
-      padding: 1rem 2rem;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
 
     .header-inner {
-      max-width: 1200px;
+      max-width: 1220px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .brand {
       font-family: var(--font-display);
       font-weight: 700;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: var(--azul);
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+      flex-wrap: wrap;
     }
 
     .brand span {
       color: var(--cyan);
-      font-weight: 400;
-      font-size: 0.88rem;
-      margin-left: 0.5rem;
+      font-weight: 600;
+      font-size: 0.84rem;
     }
 
     .stepper {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
 
     .step-pill {
       font-family: var(--font-display);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 0.45rem 0.75rem;
-      min-height: 36px;
+      padding: 0.4rem 0.72rem;
       border-radius: 4px;
       border: 1px solid var(--borde);
       color: var(--gris);
       background: var(--fondo);
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .step-pill.active {
@@ -94,438 +97,697 @@
     .step-pill.done {
       border-color: var(--cyan);
       color: var(--azul);
+      background: var(--suave);
     }
 
     main {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 4rem;
+      padding: 1.75rem 1.25rem 4rem;
     }
 
-    .notice {
-      background: #f0f6fa;
-      border: 1px solid var(--cyan);
-      border-left: 4px solid var(--azul);
-      border-radius: 4px;
+    .notice-bar {
+      background: var(--suave);
+      border-left: 4px solid var(--cyan);
       padding: 0.85rem 1rem;
-      font-size: 0.85rem;
+      border-radius: 4px;
+      font-size: 0.86rem;
       color: var(--azul);
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
 
     .panel {
       display: none;
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 6px;
-      padding: 2rem;
+      border-radius: 8px;
+      padding: 1.85rem;
     }
 
-    .panel.active {
-      display: block;
-    }
+    .panel.active { display: block; }
 
-    h1, h2 {
+    h1, h2, h3 {
       font-family: var(--font-display);
       color: var(--azul);
     }
 
-    h1 {
-      font-size: 1.6rem;
-      margin-bottom: 0.4rem;
-    }
+    h1 { font-size: 1.55rem; margin-bottom: 0.35rem; }
 
     h2 {
       font-size: 1.2rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       padding-bottom: 0.5rem;
       border-bottom: 2px solid var(--cyan);
     }
 
+    h3 { font-size: 0.96rem; margin-bottom: 0.6rem; }
+
     .subtitle {
       color: var(--gris);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
+      font-size: 0.93rem;
+      margin-bottom: 1.35rem;
     }
 
-    .mode-grid {
+    .card-grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.35rem;
     }
 
-    @media (max-width: 760px) {
-      .mode-grid { grid-template-columns: 1fr; }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
     }
 
-    .mode-card {
-      text-align: left;
-      font-weight: 400;
+    @media (max-width: 780px) {
+      .card-grid-3, .card-grid-2, .row-2, .row-3 { grid-template-columns: 1fr !important; }
+      .panel { padding: 1.25rem; }
+    }
+
+    .select-card {
       border: 1px solid var(--borde);
       border-radius: 6px;
-      padding: 1.25rem;
-      background: var(--blanco);
+      padding: 1.1rem;
       cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+      background: var(--blanco);
     }
 
-    .mode-card:hover { border-color: var(--cyan); }
-    .mode-card.selected { border: 2px solid var(--azul); background: #f0f6fa; }
+    .select-card:hover { border-color: var(--cyan); }
 
-    .mode-card strong {
+    .select-card.selected {
+      border: 2px solid var(--azul);
+      background: var(--suave);
+    }
+
+    .select-card strong {
       display: block;
       font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 0.98rem;
       color: var(--azul);
-      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
     }
 
-    .mode-card p {
-      font-family: var(--font-body);
-      font-size: 0.85rem;
+    .select-card p {
+      font-size: 0.82rem;
       color: var(--gris);
-      line-height: 1.45;
     }
 
-    .field { margin-bottom: 1.15rem; }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.45rem;
+      border-radius: 3px;
+      background: var(--suave);
+      color: var(--azul);
+      margin-bottom: 0.4rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .field { margin-bottom: 1.1rem; }
 
     label {
       display: block;
       font-family: var(--font-display);
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 600;
       color: var(--azul);
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.32rem;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--gris);
+      margin-top: 0.25rem;
     }
 
     input[type="text"],
+    input[type="email"],
     input[type="url"],
     select,
     textarea {
       width: 100%;
       font-family: var(--font-body);
-      font-size: max(1rem, 1em);
+      font-size: 0.94rem;
       padding: 0.65rem 0.8rem;
-      min-height: 44px;
       border: 1px solid var(--borde);
       border-radius: 4px;
       background: var(--blanco);
       color: var(--negro);
     }
 
-    textarea { min-height: 92px; resize: vertical; }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    @media (max-width: 680px) { .row-2 { grid-template-columns: 1fr; } }
+    textarea { min-height: 84px; resize: vertical; }
 
     .upload-zone {
       border: 2px dashed var(--borde);
       border-radius: 6px;
-      padding: 1.25rem;
+      padding: 1.15rem;
       text-align: center;
       background: var(--fondo);
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
     }
 
-    .upload-zone[hidden] { display: none; }
-    .upload-zone input { margin-top: 0.5rem; }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    @media (max-width: 720px) {
+      .check-grid { grid-template-columns: 1fr; }
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      background: var(--fondo);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"] {
+      margin-top: 0.22rem;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--azul);
+      flex-shrink: 0;
+    }
+
+    .check-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.83rem;
+      color: var(--azul);
+    }
+
+    .check-item small {
+      display: block;
+      font-size: 0.77rem;
+      color: var(--gris);
+    }
+
+    .section-box {
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      padding: 1.1rem;
+      margin-bottom: 1.15rem;
+      background: #FCFDFE;
+    }
 
     .nav-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 1.75rem;
+      margin-top: 1.5rem;
       padding-top: 1rem;
       border-top: 1px solid var(--borde);
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     button {
       font-family: var(--font-display);
       font-weight: 600;
-      font-size: 0.9rem;
-      padding: 0.7rem 1.25rem;
-      min-height: 44px;
+      font-size: 0.88rem;
+      padding: 0.68rem 1.15rem;
       border-radius: 4px;
       border: none;
       cursor: pointer;
     }
 
     .btn-primary { background: var(--azul); color: var(--blanco); }
-    .btn-primary:hover { background: #163a5a; }
-    .btn-accent { background: var(--cyan); color: var(--negro); }
-    .btn-accent:hover { background: #00a0c9; }
+    .btn-primary:hover { background: var(--azul-hover); }
+    .btn-accent { background: var(--cyan); color: #062133; }
+    .btn-accent:hover { background: var(--cyan-hover); }
     .btn-outline { background: transparent; border: 1px solid var(--borde); color: var(--azul); }
     .btn-outline:hover { border-color: var(--azul); }
 
-    .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .tabs {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
 
     .tab {
-      font-size: 0.82rem;
-      padding: 0.45rem 0.9rem;
-      min-height: 38px;
+      font-size: 0.8rem;
+      padding: 0.45rem 0.85rem;
       background: var(--fondo);
       color: var(--gris);
       border: 1px solid var(--borde);
     }
 
-    .tab.active { background: var(--azul); color: var(--blanco); border-color: var(--azul); }
+    .tab.active {
+      background: var(--azul);
+      color: var(--blanco);
+      border-color: var(--azul);
+    }
 
     pre {
-      background: #0f172a;
-      color: #f8fafc;
+      background: #0F172A;
+      color: #F8FAFC;
       padding: 1rem;
-      border-radius: 4px;
-      font-size: 0.82rem;
+      border-radius: 6px;
+      font-size: 0.81rem;
       line-height: 1.5;
       overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-word;
-      min-height: 280px;
-      max-height: 440px;
+      min-height: 290px;
+      max-height: 460px;
     }
 
     .status {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--azul);
       font-weight: 600;
-      margin-top: 0.5rem;
+      margin-top: 0.6rem;
       min-height: 1.2rem;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
+    .links-footer {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: var(--suave);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      color: var(--gris);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
+
+    .links-footer a {
+      color: var(--azul);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .links-footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">MENTINNO <span>Estudio Digital Agéntico v4.0</span></div>
-      <nav class="stepper" aria-label="Progreso del asistente">
-        <button type="button" class="step-pill active" data-go="1" aria-current="step">1. Inicio</button>
-        <button type="button" class="step-pill" data-go="2">2. Negocio y referencias</button>
-        <button type="button" class="step-pill" data-go="3">3. Arte, interacción y Gates</button>
-        <button type="button" class="step-pill" data-go="4">4. Paquete para Antigravity</button>
-      </nav>
+      <div class="brand">MENTINNO <span>Estudio Digital Agéntico v5.0 Final</span></div>
+      <div class="stepper" role="tablist" aria-label="Pasos del generador">
+        <button class="step-pill active" data-go="1">1. Modo y agentes</button>
+        <button class="step-pill" data-go="2">2. Negocio y canales</button>
+        <button class="step-pill" data-go="3">3. Diseño, UX y CMS</button>
+        <button class="step-pill" data-go="4">4. Stack y optimización</button>
+        <button class="step-pill" data-go="5">5. Paquete final</button>
+      </div>
     </div>
   </header>
 
   <main>
-    <div class="notice">
-      <strong>Regla v4.0:</strong> la estética Mentinno es solo para este panel de control. Tu sitio resultante tendrá dirección de arte propia, fotografía/visuales reales, scrollytelling interactivo y pruebas visuales en <strong>Gate 1</strong> y <strong>Gate 2</strong> antes de programar.
+    <div class="notice-bar">
+      <strong>Regla de diseño v5.0:</strong> la paleta azul/cyan de Mentinno es exclusiva de este panel administrativo. Cada sitio cliente se diseña con su propio kit de marca, fotografía real, scroll interactivo, opción con o sin CMS y auditoría Anti-Slop en navegador real.
     </div>
 
     <!-- PASO 1 -->
-    <section class="panel active" id="step-1" aria-labelledby="step-1-heading">
-      <h1 id="step-1-heading" tabindex="-1">¿Cómo quieres iniciar tu proyecto web?</h1>
-      <p class="subtitle">Elige una vía de entrada. Al final obtendrás <code>00_brief.md</code>, <code>design_tokens.json</code> base y el prompt maestro v4.0 con validación por etapas.</p>
+    <section class="panel active" id="step-1">
+      <h1>1. ¿Cómo quieres operar el Estudio Digital Agéntico?</h1>
+      <p class="subtitle">Elige tu vía de entrada y define si correrás el orquestador completo (7 agentes + 4 Gates) o agentes independientes puntuales.</p>
 
-      <div class="mode-grid" role="group" aria-label="Vía de entrada del proyecto">
-        <button type="button" class="mode-card selected" data-mode="wizard" aria-pressed="true">
-          <strong>Preguntas guiadas</strong>
-          <p>Estructura el brief, referencias interactivas, arte y artefactos de negocio paso a paso.</p>
-        </button>
-        <button type="button" class="mode-card" data-mode="upload" aria-pressed="false">
+      <h3>Vía de entrada del proyecto</h3>
+      <div class="card-grid-3" id="entryGrid">
+        <div class="select-card selected" data-entry="wizard">
+          <span class="badge">Guiado</span>
+          <strong>Preguntas de alto impacto</strong>
+          <p>Responde las decisiones clave paso a paso sin redactar documentos desde cero.</p>
+        </div>
+        <div class="select-card" data-entry="upload">
+          <span class="badge">Archivo</span>
           <strong>Subir brief existente</strong>
-          <p>Carga un archivo <code>.md</code>, <code>.txt</code> o <code>.json</code> y el panel integrará su contenido directo al pedido.</p>
-        </button>
-        <button type="button" class="mode-card" data-mode="reference" aria-pressed="false">
-          <strong>Partir de referencias</strong>
-          <p>Indica URLs de inspiración (como <code>innovacion.ec</code>) para auditar su hilo narrativo, scroll e interacción.</p>
-        </button>
+          <p>Carga un archivo <code>.md</code>, <code>.txt</code> o <code>.json</code> y el panel lo integra directo.</p>
+        </div>
+        <div class="select-card" data-entry="redesign">
+          <span class="badge">Rediseño / Migración</span>
+          <strong>Auditar y renovar sitio actual</strong>
+          <p>Escanea una web existente (WordPress/Divi u otra), conserva su SEO y moderniza diseño e interacción.</p>
+        </div>
       </div>
 
-      <div id="uploadBox" class="upload-zone" hidden>
-        <label for="briefFile">Sube tu brief (.md, .txt o .json)</label>
+      <div id="uploadBox" class="upload-zone" style="display:none;">
+        <label for="briefFile">Sube tu brief o notas (.md, .txt o .json)</label>
         <input type="file" id="briefFile" accept=".md,.txt,.json" />
-        <p class="status" id="fileStatus" role="status" aria-live="polite"></p>
+        <p class="status" id="fileStatus"></p>
+      </div>
+
+      <h3>Modo de ejecución: orquestador completo vs. agentes independientes</h3>
+      <div class="card-grid-2" id="orchGrid">
+        <div class="select-card selected" data-orch="full_orchestrator">
+          <span class="badge">Recomendado</span>
+          <strong>Orquestador completo (7 agentes + 4 Gates visuales)</strong>
+          <p>Ejecuta en orden: benchmark y copy, kit de marca y prototipo navegable, desarrollo + CMS, y QA real en escritorio y móvil.</p>
+        </div>
+        <div class="select-card" data-orch="standalone_agents">
+          <span class="badge">Modular</span>
+          <strong>Invocar agentes independientes</strong>
+          <p>Activa solo los especialistas que necesitas hoy (por ejemplo: solo Copy + Benchmark, solo Kit de Marca o solo Auditoría QA).</p>
+        </div>
+      </div>
+
+      <div id="agentsPicker" class="section-box" style="display:none;">
+        <h3>Selecciona qué agentes independientes activar</h3>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/01_creative_copy.md" checked /><span><strong>01. Copy, Benchmark y 3 Actos</strong><small>Investiga competidores locales/internacionales, redacta copy humano sin jerga y define dirección fotográfica.</small></span></label>
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/02_ux_architecture.md" checked /><span><strong>02. Arquitectura UX y Conversión</strong><small>Hilo narrativo por capítulos, rutas, mapa de contenidos, CMS y flujos de contacto.</small></span></label>
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/03_design_system.md" checked /><span><strong>03. Design System y Kit de Marca</strong><small>Extrae colores del logotipo real, crea variantes del logo, design_tokens.json y prototipo Gate 2.</small></span></label>
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/04_frontend_engineering.md" /><span><strong>04. Ingeniería Frontend y CMS</strong><small>Construye /src/, integra CMS (/admin/ + .pages.yml), formulario a correo/WhatsApp y paquete de despliegue.</small></span></label>
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/05_motion_interaction.md" /><span><strong>05. Motion y Scrollytelling</strong><small>Sticky Hero en 3 actos, calculadoras interactivas, Lenis + GSAP ScrollTrigger y reduced-motion.</small></span></label>
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/06_seo_analytics_compliance.md" /><span><strong>06. SEO, Migración 301 y LOPDP</strong><small>Schema JSON-LD, redirecciones 301 desde sitios previos, Google Consent Mode v2 y privacidad.</small></span></label>
+          <label class="check-item"><input type="checkbox" class="agent-chk" value="agents/07_qa_audit.md" /><span><strong>07. QA Visual Real y Anti-Slop</strong><small>Auditoría real en navegador 1440px y 390px, verificación de imágenes, cero desbordes y puntaje >= 85/100.</small></span></label>
+        </div>
       </div>
 
       <div class="nav-bar">
-        <span style="font-size:0.85rem;color:var(--gris);">Flujo v4.0: Benchmark real + Pruebas de arte (Gate 1) + Prototipo interactivo (Gate 2) + Código + QA real en navegador.</span>
-        <button type="button" class="btn-primary" data-next="2">Continuar</button>
+        <span style="font-size:0.84rem;color:var(--gris);">Compatible con Antigravity, Claude / Claude Duet y ChatGPT / dots.</span>
+        <button type="button" class="btn-primary" onclick="goStep(2)">Continuar a negocio y canales</button>
       </div>
     </section>
 
     <!-- PASO 2 -->
-    <section class="panel" id="step-2" aria-labelledby="step-2-heading" hidden>
-      <h2 id="step-2-heading" tabindex="-1">2. Contexto del negocio y referencias de interacción</h2>
-      <p class="subtitle">Completa los datos clave del proyecto y las URLs que el Agente 01 debe navegar en vivo.</p>
+    <section class="panel" id="step-2">
+      <h2>2. Contexto del negocio, competidores y canales de conversión</h2>
+      <p class="subtitle">Define qué debe lograr el sitio, contra quién compite y por qué canales exactos recibe contactos.</p>
 
       <div class="row-2">
         <div class="field">
           <label for="marca">Marca o proyecto</label>
-          <input type="text" id="marca" name="marca" value="" placeholder="Ej. Management Gourmet" enterkeyhint="next" />
+          <input type="text" id="marca" value="" placeholder="Ej. Management Gourmet, Hotel X o Clínica Y" />
         </div>
         <div class="field">
           <label for="kpi">Objetivo principal (KPI #1)</label>
-          <input type="text" id="kpi" name="kpi" value="" placeholder="Ej. Generar solicitudes cualificadas de consultoría y demostrar autoridad" enterkeyhint="next" />
+          <input type="text" id="kpi" value="Generar conversaciones calificadas por correo y WhatsApp" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="sitioActual">URL actual del cliente (si existe para rediseño o migración)</label>
+          <input type="url" id="sitioActual" placeholder="https://www.ejemplo.com/" />
+        </div>
+        <div class="field">
+          <label for="ubicacion">País / ciudades de operación</label>
+          <input type="text" id="ubicacion" value="Ecuador y Latinoamérica" />
         </div>
       </div>
 
       <div class="field">
-        <label for="audiencia">Audiencia objetivo y fricción principal</label>
-        <textarea id="audiencia" name="audiencia" placeholder="Ej. Directores de hoteles, cadenas de restaurantes, franquicias y negocios HORECA que venden bien pero necesitan proteger margen y escalar con datos e IA."></textarea>
+        <label for="audiencia">Audiencia objetivo y dolor concreto (en sus propias palabras)</label>
+        <textarea id="audiencia" placeholder="Ej. Dueños y gerentes que llenan su negocio pero no ven reflejada la ganancia al cierre de mes."></textarea>
       </div>
 
       <div class="field">
-        <label for="oferta">Oferta concreta y prueba social</label>
-        <textarea id="oferta" name="oferta" placeholder="Ej. Consultoría, analítica, IA y transformación operativa respaldada por Mentinno y trayectoria desde 2005."></textarea>
+        <label for="oferta">Servicios, oferta concreta y prueba social real</label>
+        <textarea id="oferta" placeholder="Ej. Lista de servicios clave, años de trayectoria, marcas atendidas, casos verificables."></textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="competidores">Competidores locales e internacionales a superar</label>
+          <textarea id="competidores" placeholder="Ej. Competidor local 1, referente internacional 2 (para diferenciar textos y propuesta de valor)."></textarea>
+        </div>
+        <div class="field">
+          <label for="referencias">URLs de referencia visual o de interacción</label>
+          <textarea id="referencias" placeholder="https://innovacion.ec/&#10;Otras referencias de ritmo, scroll o estética..."></textarea>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <h3>Canales de contacto y captura de leads</h3>
+        <div class="row-3">
+          <div class="field">
+            <label for="formChannel">Destino de formularios</label>
+            <select id="formChannel">
+              <option value="php_email">Directo a correo corporativo (contact.php en SiteGround/hosting)</option>
+              <option value="make_zoho">Webhook a Make / Zoho CRM</option>
+              <option value="whatsapp_only">Solo mensajes directos a WhatsApp (sin formulario)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="contactEmail">Correo receptor de formularios</label>
+            <input type="email" id="contactEmail" placeholder="contacto@tuempresa.com" />
+          </div>
+          <div class="field">
+            <label for="whatsappNum">WhatsApp con código de país (solo dígitos)</label>
+            <input type="text" id="whatsappNum" placeholder="Ej. 593987545519" />
+          </div>
+        </div>
       </div>
 
       <div class="field">
-        <label for="referencias">URLs de referencia de interacción, scroll y sitio actual (una por línea)</label>
-        <textarea id="referencias" name="referencias" spellcheck="false" autocapitalize="none" placeholder="Referencia de interacción y scroll: https://innovacion.ec/&#10;Sitio actual del cliente: https://..."></textarea>
-      </div>
-
-      <div class="field">
-        <label for="uploadedContent">Texto adicional o contenido leído del archivo subido</label>
-        <textarea id="uploadedContent" name="uploadedContent" placeholder="Si subiste un archivo en el paso 1, aparecerá aquí automáticamente."></textarea>
+        <label for="uploadedContent">Contexto adicional o texto cargado desde archivo</label>
+        <textarea id="uploadedContent" placeholder="Si subiste un archivo en el paso 1 aparecerá aquí; también puedes pegar notas libres."></textarea>
       </div>
 
       <div class="nav-bar">
-        <button type="button" class="btn-outline" data-next="1">Atrás</button>
-        <button type="button" class="btn-primary" data-next="3">Continuar</button>
+        <button type="button" class="btn-outline" onclick="goStep(1)">Atrás</button>
+        <button type="button" class="btn-primary" onclick="goStep(3)">Continuar a diseño y CMS</button>
       </div>
     </section>
 
     <!-- PASO 3 -->
-    <section class="panel" id="step-3" aria-labelledby="step-3-heading" hidden>
-      <h2 id="step-3-heading" tabindex="-1">3. Dirección visual bespoke, interacción y Gates de validación</h2>
-      <p class="subtitle">Define el universo estético del sitio cliente (independiente del panel Mentinno) y el nivel de pruebas por etapa.</p>
+    <section class="panel" id="step-3">
+      <h2>3. Dirección visual, experiencia interactiva y configuración de CMS</h2>
+      <p class="subtitle">Define si el sitio llevará editor CMS integrado, el nivel de impacto visual y los módulos interactivos obligatorios.</p>
 
-      <div class="row-2">
+      <div class="section-box">
+        <h3>¿El sitio incluirá CMS para editar contenidos y blog?</h3>
+        <div class="card-grid-3" id="cmsGrid">
+          <div class="select-card selected" data-cms="cms_blog_site">
+            <span class="badge">Recomendado</span>
+            <strong>Con CMS visual (/admin/ + Pages CMS)</strong>
+            <p>Edita artículos del blog, fotos y textos clave desde el navegador sin tocar código ni mantener WordPress.</p>
+          </div>
+          <div class="select-card" data-cms="cms_full_migration">
+            <span class="badge">CMS + Migración</span>
+            <strong>Con CMS + migración de blog previo</strong>
+            <p>Escanea WordPress/Divi existente, transforma todos los artículos a Markdown limpio y crea redirecciones 301.</p>
+          </div>
+          <div class="select-card" data-cms="no_cms">
+            <span class="badge">Ultra ligero</span>
+            <strong>Sin CMS (sitio 100% estático)</strong>
+            <p>Ideal para campañas puntuales, lanzamientos o landing pages donde los textos rara vez cambian.</p>
+          </div>
+        </div>
+        <div class="field" id="cmsCategoriesWrap">
+          <label for="cmsCategories">Categorías iniciales del blog o secciones administrables (separadas por coma)</label>
+          <input type="text" id="cmsCategories" value="Estrategia y operación, Casos prácticos, Tendencias e IA, Guías" />
+        </div>
+      </div>
+
+      <div class="row-3">
         <div class="field">
-          <label for="brandStyle">Dirección visual del sitio resultante</label>
-          <select id="brandStyle" name="brandStyle">
-            <option value="editorial_disruptivo">Editorial inmersivo y disruptivo (contraste alternado oscuro/acento/claro, fotografía real y scrollytelling)</option>
-            <option value="cinema_dark">Cinematográfico oscuro de alto impacto (profundidad de plano, tipografía monumental y textura táctil)</option>
-            <option value="bespoke_referencias">Sistema visual 100% a medida según referencias y mundo material del sector</option>
-            <option value="mentinno_institucional">Mentinno institucional (usar solo si el sitio es para la propia marca Mentinno)</option>
+          <label for="brandStyle">Estética y universo visual del sitio cliente</label>
+          <select id="brandStyle">
+            <option value="bespoke_editorial">Bespoke editorial cinematográfico (derivado del logo del cliente)</option>
+            <option value="editorial_dark">Alto contraste oscuro (#0B0D10) + acento vibrante</option>
+            <option value="warm_crafted">Editorial cálido artesanal (papel marfil + tintas oscuras)</option>
+            <option value="tech_precision">Tecnológico minimalista de precisión</option>
+            <option value="mentinno">Mentinno corporativo (#1E4A72 / #00B8E6)</option>
           </select>
         </div>
         <div class="field">
-          <label for="stack">Stack técnico</label>
-          <select id="stack" name="stack">
-            <option value="Astro + Tailwind CSS + GSAP + Lenis">Astro + Tailwind CSS + GSAP + Lenis</option>
-            <option value="Next.js + Tailwind CSS + Framer Motion + Lenis">Next.js + Tailwind CSS + Framer Motion + Lenis</option>
-            <option value="HTML + CSS Scroll-Driven Animations + JS">HTML + CSS Scroll-Driven Animations + JS</option>
+          <label for="brandKitMode">Logotipo y Kit de marca</label>
+          <select id="brandKitMode">
+            <option value="extract_logo">Extraer paleta del logo real del cliente y generar variantes (claro/oscuro/isotipo)</option>
+            <option value="manual_tokens">Crear sistema visual desde cero según brief y referencias</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="copyTone">Tono editorial de redacción</label>
+          <select id="copyTone">
+            <option value="human_story">Cercano, humano, sin tecnicismos y con historia de 3 actos</option>
+            <option value="executive_b2b">Ejecutivo B2B directo con cifras y pruebas verificables</option>
+            <option value="conversion_direct">Comercial de respuesta directa orientado a agendamiento</option>
           </select>
         </div>
       </div>
 
-      <div class="field">
-        <label for="mundoMaterial">Mundo material, fotografía y motivo visual unificador ("Signature")</label>
-        <input type="text" id="mundoMaterial" name="mundoMaterial" placeholder="Ej. Alta gastronomía y fuego controlado, acero y piedra oscura, fotografía editorial real con acento ámbar/cobre." />
-      </div>
-
-      <div class="field">
-        <label for="artefactos">Artefactos interactivos deseados (mínimo 2)</label>
-        <input type="text" id="artefactos" name="artefactos" value="Hero con narrativa de scroll + Calculadora interactiva de ROI/margen con sliders + Control deslizante interactivo de alcance/gobernanza." />
-      </div>
-
-      <div class="field">
-        <label for="autonomia">Control por etapas y pruebas previas al desarrollo</label>
-        <select id="autonomia" name="autonomia">
-          <option value="staged_gates">Validación paso a paso con pruebas visuales (Gate 1: Benchmark + Arte + Copy -> Gate 2: Prototipo interactivo -> Desarrollo -> QA real)</option>
-          <option value="gate1_only">Detenerse en Gate 1 (Benchmark real, concepto 5 líneas, copy y pruebas fotográficas)</option>
-          <option value="full_qa">Avance completo Etapas 1 a 4 incluyendo prototipo, imágenes reales y QA en navegador (1440px y 390px)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="prohibiciones">Prohibiciones y cumplimiento obligatorio</label>
-        <input type="text" id="prohibiciones" name="prohibiciones" value="Nada que parezca plantilla IA, sin tarjetas blancas repetitivas, sin fotos de stock genéricas, sin gradientes morados, sin guiones largos (M dashes), cumplir LOPDP Ecuador y Consent Mode v2." />
+      <h3>Módulos interactivos y dirección de arte obligatorios</h3>
+      <div class="check-grid">
+        <label class="check-item"><input type="checkbox" class="feat-chk" value="Hero con narrativa de 3 actos en scroll (sticky scrollytelling)" checked /><span><strong>Hero con historia en 3 actos</strong><small>Escena fija mientras haces scroll con transiciones reales y sin texto robótico.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="feat-chk" value="Calculadora o simulador interactivo de valor con gráfico dinámico" checked /><span><strong>Calculadora o simulador interactivo</strong><small>Sliders en tiempo real con números claros y conexión directa al formulario.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="feat-chk" value="Explorador interactivo de servicios y proyectos con filtros" checked /><span><strong>Explorador interactivo de servicios</strong><small>Filtros por categoría, ficha desplegable, entregables y CTA contextual.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="feat-chk" value="Fotografía editorial propia en todas las secciones clave (cero stock genérico)" checked /><span><strong>Fotografía editorial en todas las secciones</strong><small>Generación o curación coherente de fotos y gráficos más allá del Hero.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="feat-chk" value="Scroll fluido (Lenis) + GSAP ScrollTrigger + CSS Scroll-Driven" checked /><span><strong>Motor de scroll fluido (Lenis + GSAP)</strong><small>Con degradación automática para prefers-reduced-motion.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="feat-chk" value="Botón flotante de WhatsApp y mensajes prellenados en CTAs" checked /><span><strong>Mensajes prellenados a WhatsApp</strong><small>Acceso rápido no intrusivo en móvil y escritorio.</small></span></label>
       </div>
 
       <div class="nav-bar">
-        <button type="button" class="btn-outline" data-next="2">Atrás</button>
-        <button type="button" class="btn-accent" id="buildBtn">Generar paquete v4.0</button>
+        <button type="button" class="btn-outline" onclick="goStep(2)">Atrás</button>
+        <button type="button" class="btn-primary" onclick="goStep(4)">Continuar a stack y optimización</button>
       </div>
     </section>
 
     <!-- PASO 4 -->
-    <section class="panel" id="step-4" aria-labelledby="step-4-heading" hidden>
-      <h2 id="step-4-heading" tabindex="-1">4. Todo listo para entregar a Antigravity</h2>
-      <p class="subtitle">Adjunta <code>00_brief.md</code> y <code>design_tokens.json</code> en el chat de Antigravity junto con el prompt maestro.</p>
+    <section class="panel" id="step-4">
+      <h2>4. Desarrollo, hosting destino, optimización y plataforma</h2>
+      <p class="subtitle">Ajusta el stack técnico, dónde se publicará el sitio y qué controles de calidad serán bloqueantes.</p>
 
-      <div class="tabs" role="tablist" aria-label="Artefactos generados">
-        <button type="button" class="tab active" role="tab" aria-selected="true" aria-controls="output" data-out="prompt">Prompt maestro v4.0</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="output" data-out="brief">context/00_brief.md</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="output" data-out="tokens">deliverables/design_tokens.json</button>
+      <div class="row-3">
+        <div class="field">
+          <label for="stack">Stack técnico</label>
+          <select id="stack">
+            <option value="Astro 5 + Tailwind CSS 4 + GSAP + Lenis">Astro 5 + Tailwind CSS 4 + GSAP + Lenis</option>
+            <option value="Next.js + Tailwind CSS + Framer Motion + Lenis">Next.js + Tailwind CSS + Framer Motion + Lenis</option>
+            <option value="HTML + CSS moderno + JS vanilla">HTML + CSS moderno + JS vanilla</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="hosting">Hosting / despliegue objetivo</label>
+          <select id="hosting">
+            <option value="SiteGround actual (entregar .zip listo + .htaccess + contact.php + workflow opcional)">SiteGround actual (.zip listo + .htaccess + contact.php)</option>
+            <option value="Cloudflare Pages conectado a GitHub">Cloudflare Pages + GitHub (automático)</option>
+            <option value="GitHub Pages (repositorio estático)">GitHub Pages</option>
+            <option value="Vercel conectado a GitHub">Vercel + GitHub</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="platform">Plataforma donde pegarás el prompt</label>
+          <select id="platform">
+            <option value="Antigravity">Antigravity (IDE / agente completo)</option>
+            <option value="Claude / Claude Duet">Claude / Claude Duet (con conector GitHub)</option>
+            <option value="ChatGPT / ChatGPT dots">ChatGPT / ChatGPT dots</option>
+          </select>
+        </div>
       </div>
 
-      <pre id="output" role="tabpanel" tabindex="0"></pre>
+      <div class="field">
+        <label for="autonomia">Control por Gates (pruebas antes de programar y antes de publicar)</label>
+        <select id="autonomia">
+          <option value="gates_1_2">Detenerse en Gate 1 (concepto/arte) y Gate 2 (prototipo interactivo) antes de programar /src/</option>
+          <option value="gate1_only">Detenerse solo en Gate 1 y luego construir completo hasta Gate 4</option>
+          <option value="full">Ejecución completa secuencial (Etapas 1 a 4 hasta qa_report.md y paquete listo)</option>
+        </select>
+      </div>
+
+      <h3>Optimización, SEO y auditoría obligatoria</h3>
+      <div class="check-grid">
+        <label class="check-item"><input type="checkbox" class="opt-chk" value="QA visual en navegador real (Desktop 1440px y Mobile 390px) + Anti-Slop >= 85/100" checked /><span><strong>QA real Desktop + Mobile (Anti-Slop >= 85/100)</strong><small>Verificación de imágenes, cero desbordes horizontales y cero errores de consola.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="opt-chk" value="SEO técnico completo (Canonical, Open Graph con foto real, Schema JSON-LD y Sitemap)" checked /><span><strong>SEO técnico y datos estructurados JSON-LD</strong><small>ProfessionalService/Organization, FAQPage y BlogPosting.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="opt-chk" value="Cumplimiento LOPDP Ecuador + Google Consent Mode v2 (denied por defecto)" checked /><span><strong>LOPDP Ecuador + Consent Mode v2</strong><small>Página de privacidad, consentimiento en formularios y banner accesible.</small></span></label>
+        <label class="check-item"><input type="checkbox" class="opt-chk" value="Core Web Vitals optimizados (fetchpriority LCP, lazy loading, dimensiones explícitas y caché)" checked /><span><strong>Velocidad y Core Web Vitals</strong><small>Imágenes optimizadas, cero CLS y reglas de caché en .htaccess o headers.</small></span></label>
+      </div>
+
+      <div class="field">
+        <label for="prohibiciones">Prohibiciones editoriales y visuales estrictas</label>
+        <input type="text" id="prohibiciones" value="Sin estética genérica de IA, sin tarjetas blancas planas repetitivas, sin stock cliché, sin gradientes morados, sin Lorem ipsum y sin guiones largos (M dashes)." />
+      </div>
 
       <div class="nav-bar">
-        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-          <button type="button" class="btn-outline" data-next="3">Editar pedido</button>
+        <button type="button" class="btn-outline" onclick="goStep(3)">Atrás</button>
+        <button type="button" class="btn-accent" onclick="buildAndShow()">Generar paquete v5.0 listo</button>
+      </div>
+    </section>
+
+    <!-- PASO 5 -->
+    <section class="panel" id="step-5">
+      <h2>5. Paquete v5.0 listo para ejecutar</h2>
+      <p class="subtitle">Copia el prompt maestro en tu plataforma elegida y descarga los archivos conectados para tu carpeta del proyecto.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-out="prompt">Prompt maestro</button>
+        <button class="tab" data-out="brief">context/00_brief.md</button>
+        <button class="tab" data-out="tokens">deliverables/design_tokens.json</button>
+        <button class="tab" data-out="cms" id="tabCms">.pages.yml (CMS)</button>
+      </div>
+
+      <pre id="output"></pre>
+
+      <div class="nav-bar">
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;">
+          <button type="button" class="btn-outline" onclick="goStep(4)">Editar configuración</button>
           <button type="button" class="btn-outline" id="dlBrief">Descargar 00_brief.md</button>
           <button type="button" class="btn-outline" id="dlTokens">Descargar design_tokens.json</button>
+          <button type="button" class="btn-outline" id="dlCms">Descargar .pages.yml</button>
         </div>
         <button type="button" class="btn-accent" id="copyBtn">Copiar salida actual</button>
       </div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div class="status" id="status"></div>
+
+      <div class="links-footer">
+        <span><strong>Repositorio oficial:</strong> <a href="https://github.com/Jpdelal/estudio-web-v3" target="_blank" rel="noopener">github.com/Jpdelal/estudio-web-v3</a></span>
+        <span><strong>Crear proyecto desde plantilla:</strong> <a href="https://github.com/Jpdelal/estudio-web-v3/generate" target="_blank" rel="noopener">Usar plantilla en GitHub</a></span>
+        <span><strong>Demo en vivo:</strong> <a href="https://jpdelal.github.io/estudio-web-v3/sitio/" target="_blank" rel="noopener">Ver Management Gourmet</a></span>
+      </div>
     </section>
   </main>
 
   <script>
     let currentStep = 1;
-    let selectedMode = 'wizard';
+    let selectedEntry = 'wizard';
+    let selectedOrch = 'full_orchestrator';
+    let selectedCms = 'cms_blog_site';
     let currentOut = 'prompt';
-    let artifacts = { prompt: '', brief: '', tokens: '' };
+    let artifacts = { prompt: '', brief: '', tokens: '', cms: '' };
 
-    function goStep(n, moveFocus = true) {
+    function goStep(n) {
       currentStep = n;
-      document.querySelectorAll('.panel').forEach((p, idx) => {
-        const isActive = idx + 1 === n;
-        p.classList.toggle('active', isActive);
-        p.hidden = !isActive;
-      });
+      document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('active', idx + 1 === n));
       document.querySelectorAll('.step-pill').forEach((pill, idx) => {
-        const isActive = idx + 1 === n;
-        pill.classList.toggle('active', isActive);
+        pill.classList.toggle('active', idx + 1 === n);
         pill.classList.toggle('done', idx + 1 < n);
-        if (isActive) pill.setAttribute('aria-current', 'step');
-        else pill.removeAttribute('aria-current');
       });
-      if (n === 4) buildArtifacts();
-      if (moveFocus) {
-        const heading = document.getElementById(`step-${n}-heading`);
-        if (heading) heading.focus();
-      }
+      if (n === 5) buildArtifacts();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     document.querySelectorAll('.step-pill').forEach(pill => {
       pill.addEventListener('click', () => goStep(Number(pill.dataset.go)));
     });
-    document.querySelectorAll('[data-next]').forEach(btn => {
-      btn.addEventListener('click', () => goStep(Number(btn.dataset.next)));
-    });
-    document.getElementById('buildBtn').addEventListener('click', () => {
-      buildArtifacts();
-      goStep(4);
+
+    document.querySelectorAll('#entryGrid .select-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#entryGrid .select-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedEntry = card.dataset.entry;
+        document.getElementById('uploadBox').style.display = selectedEntry === 'upload' ? 'block' : 'none';
+      });
     });
 
-    document.querySelectorAll('.mode-card').forEach(card => {
+    document.querySelectorAll('#orchGrid .select-card').forEach(card => {
       card.addEventListener('click', () => {
-        document.querySelectorAll('.mode-card').forEach(c => {
-          c.classList.remove('selected');
-          c.setAttribute('aria-pressed', 'false');
-        });
+        document.querySelectorAll('#orchGrid .select-card').forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
-        card.setAttribute('aria-pressed', 'true');
-        selectedMode = card.dataset.mode;
-        document.getElementById('uploadBox').hidden = selectedMode !== 'upload';
+        selectedOrch = card.dataset.orch;
+        document.getElementById('agentsPicker').style.display = selectedOrch === 'standalone_agents' ? 'block' : 'none';
+      });
+    });
+
+    document.querySelectorAll('#cmsGrid .select-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('#cmsGrid .select-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        selectedCms = card.dataset.cms;
+        const hasCms = selectedCms !== 'no_cms';
+        document.getElementById('cmsCategoriesWrap').style.display = hasCms ? 'block' : 'none';
       });
     });
 
@@ -535,157 +797,317 @@
       const reader = new FileReader();
       reader.onload = () => {
         document.getElementById('uploadedContent').value = reader.result;
-        document.getElementById('fileStatus').textContent = `Archivo cargado: ${file.name}`;
+        document.getElementById('fileStatus').textContent = `Archivo cargado correctamente: ${file.name}`;
       };
       reader.readAsText(file);
     });
 
-    function buildTokens(styleKey) {
-      if (styleKey === 'mentinno_institucional') {
-        return JSON.stringify({
-          meta: { system_name: 'Mentinno Institucional v4.0', strict_mode: true, anti_slop_verified: true },
-          palette: {
-            bg_primary: '#0E1C2B',
-            bg_surface: '#152A40',
-            bg_light_break: '#F5F9FA',
-            text_primary: '#FFFFFF',
-            text_on_light: '#0D1721',
-            accent_primary: '#00B8E6',
-            accent_secondary: '#1E4A72',
-            border_subtle: 'rgba(255,255,255,0.12)'
-          },
-          typography: {
-            font_display: "'Montserrat', sans-serif",
-            font_body: "'Open Sans', sans-serif",
-            font_mono: "'JetBrains Mono', monospace",
-            scale: {
-              hero: 'clamp(2.25rem, 6vw, 5.25rem)',
-              h2: 'clamp(1.85rem, 3.8vw, 3.5rem)',
-              h3: 'clamp(1.25rem, 2vw, 1.75rem)',
-              body: 'clamp(1rem, 1.05vw, 1.125rem)'
-            }
-          },
-          motion: {
-            smooth_scroll: 'lenis',
-            scroll_driven_css: true,
-            easing_snappy: 'cubic-bezier(0.2, 0.75, 0.25, 1)',
-            duration_micro: '220ms',
-            duration_reveal: '650ms',
-            reduced_motion_fallback: 'opt-in-no-preference'
-          }
-        }, null, 2);
-      }
+    function buildTokens(styleKey, marca) {
+      const palettes = {
+        bespoke_editorial: {
+          bg_primary: '#110D0E',
+          bg_surface: '#1C1415',
+          bg_paper: '#F7F3EC',
+          text_primary: '#FBF7F0',
+          text_secondary: '#C9C3BC',
+          accent_primary: '#E84820',
+          accent_secondary: '#503030',
+          border_subtle: 'rgba(251,247,240,0.14)'
+        },
+        editorial_dark: {
+          bg_primary: '#0A0B0E',
+          bg_surface: '#14171F',
+          bg_paper: '#F4F5F7',
+          text_primary: '#F8FAFC',
+          text_secondary: '#A1A1AA',
+          accent_primary: '#00B8E6',
+          accent_secondary: '#1E4A72',
+          border_subtle: 'rgba(255,255,255,0.12)'
+        },
+        warm_crafted: {
+          bg_primary: '#F7F4EE',
+          bg_surface: '#FFFFFF',
+          bg_paper: '#1B1917',
+          text_primary: '#1C1917',
+          text_secondary: '#57534E',
+          accent_primary: '#B45309',
+          accent_secondary: '#292524',
+          border_subtle: '#E5DDD2'
+        },
+        tech_precision: {
+          bg_primary: '#0B1120',
+          bg_surface: '#111827',
+          bg_paper: '#F8FAFC',
+          text_primary: '#F1F5F9',
+          text_secondary: '#94A3B8',
+          accent_primary: '#38BDF8',
+          accent_secondary: '#0F766E',
+          border_subtle: 'rgba(148,163,184,0.18)'
+        },
+        mentinno: {
+          bg_primary: '#FFFFFF',
+          bg_surface: '#F6F8FA',
+          bg_paper: '#1E4A72',
+          text_primary: '#111827',
+          text_secondary: '#5A6472',
+          accent_primary: '#1E4A72',
+          accent_secondary: '#00B8E6',
+          border_subtle: '#C7D0DA'
+        }
+      };
 
       return JSON.stringify({
         meta: {
-          system_name: styleKey === 'cinema_dark'
-            ? 'Cinematográfico Bespoke v4.0 (a personalizar en Etapa 2)'
-            : 'Editorial Disruptivo v4.0 (a personalizar en Etapa 2)',
+          project: marca,
+          system_name: `Estudio Digital Agéntico v5.0 (${styleKey})`,
           strict_mode: true,
-          anti_slop_verified: true,
-          inherit_admin_panel_theme: false
+          note: 'Base inicial; ajustar en Etapa 2 con los colores exactos del logotipo del cliente si aplica.'
         },
-        palette: {
-          bg_ground_dark: '#10141B',
-          bg_depth_secondary: '#241E2E',
-          bg_light_break: '#F6F4EF',
-          text_on_dark: '#F4F1EA',
-          text_on_light: '#16181A',
-          accent_primary: '#D96B27',
-          accent_highlight: '#F09B3E',
-          border_hairline_dark: 'rgba(255,255,255,0.10)',
-          border_hairline_light: 'rgba(22,24,26,0.12)',
-          scrim_photo: 'rgba(16,20,27,0.72)'
-        },
+        palette: palettes[styleKey] || palettes.bespoke_editorial,
         typography: {
-          font_display: "'Syne', 'Unbounded', sans-serif",
-          font_body: "'Plus Jakarta Sans', 'Roboto', sans-serif",
+          font_display: styleKey === 'mentinno' ? "'Montserrat', sans-serif" : "'Syne', sans-serif",
+          font_body: styleKey === 'mentinno' ? "'Open Sans', sans-serif" : "'Plus Jakarta Sans', sans-serif",
           font_mono: "'JetBrains Mono', monospace",
-          tabular_nums: true,
           scale: {
-            hero: 'clamp(2.25rem, 6.2vw, 5.5rem)',
-            h2: 'clamp(1.85rem, 4vw, 3.6rem)',
-            h3: 'clamp(1.25rem, 2vw, 1.75rem)',
-            body: 'clamp(1rem, 1.1vw, 1.125rem)',
-            monumental: 'clamp(2.5rem, 11vw, 11rem)'
+            hero: 'clamp(2.4rem, 5.4vw, 4.6rem)',
+            h2: 'clamp(1.85rem, 3.5vw, 3rem)',
+            h3: 'clamp(1.25rem, 2vw, 1.65rem)',
+            body: 'clamp(1rem, 1.05vw, 1.125rem)'
           }
         },
         motion: {
           smooth_scroll: 'lenis',
-          scroll_driven_css: true,
-          hero_scrollytelling: true,
-          easing_snappy: 'cubic-bezier(0.2, 0.75, 0.25, 1)',
-          duration_micro: '220ms',
-          duration_reveal: '650ms',
-          reduced_motion_fallback: 'opt-in-no-preference'
+          scroll_engine: 'gsap-scrolltrigger + css-view-timeline',
+          easing_snappy: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          duration_micro: '180ms',
+          duration_reveal: '620ms',
+          reduced_motion_fallback: 'instant-opacity-only'
         }
       }, null, 2);
     }
 
+    function buildPagesYml(categoriesRaw) {
+      if (selectedCms === 'no_cms') {
+        return '# CMS desactivado en esta configuración (sitio 100% estático sin panel editorial).';
+      }
+      const cats = (categoriesRaw || 'Novedades, Guías, Casos')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+      const catLines = cats.map(c => `            - ${c}`).join('\n');
+      return `media:
+  input: src/public/images/blog
+  output: /images/blog
+
+content:
+  - name: blog
+    label: Artículos del blog
+    type: collection
+    path: src/src/content/blog
+    view:
+      fields: [title, category, pubDate, featured]
+      primary: title
+      sort: [pubDate]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Título del artículo
+        type: string
+        required: true
+      - name: description
+        label: Resumen corto (SEO y tarjeta)
+        type: text
+        required: true
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values:
+${catLines}
+      - name: pubDate
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: readTime
+        label: Tiempo de lectura
+        type: string
+        default: "5 min de lectura"
+      - name: author
+        label: Autor
+        type: string
+      - name: coverImage
+        label: Imagen de portada
+        type: image
+        required: true
+      - name: coverAlt
+        label: Texto alternativo (Alt)
+        type: string
+        required: true
+      - name: featured
+        label: Destacar en portada
+        type: boolean
+        default: false
+      - name: body
+        label: Contenido
+        type: rich-text
+
+  - name: site_config
+    label: Configuración rápida del sitio
+    type: file
+    path: src/src/data/site_cms.json
+    fields:
+      - name: name
+        label: Nombre de la marca
+        type: string
+      - name: tagline
+        label: Titular principal
+        type: string
+      - name: email
+        label: Correo de contacto
+        type: string
+      - name: whatsappNumber
+        label: WhatsApp (solo dígitos)
+        type: string`;
+    }
+
     function buildArtifacts() {
-      const marca = document.getElementById('marca').value.trim() || '[Marca]';
+      const marca = document.getElementById('marca').value.trim() || '[Nombre de la marca]';
       const kpi = document.getElementById('kpi').value.trim() || '[KPI #1]';
-      const audiencia = document.getElementById('audiencia').value.trim() || '[Audiencia y fricción]';
-      const oferta = document.getElementById('oferta').value.trim() || '[Oferta y prueba social]';
+      const sitioActual = document.getElementById('sitioActual').value.trim() || 'Ninguno (proyecto nuevo)';
+      const ubicacion = document.getElementById('ubicacion').value.trim() || 'Ecuador y Latinoamérica';
+      const audiencia = document.getElementById('audiencia').value.trim() || '[Audiencia y dolor principal]';
+      const oferta = document.getElementById('oferta').value.trim() || '[Servicios, oferta y prueba social]';
+      const competidores = document.getElementById('competidores').value.trim() || 'Identificar 3 competidores locales y 2 internacionales en Etapa 1';
       const referencias = document.getElementById('referencias').value.trim() || 'https://innovacion.ec/';
+      const formChannel = document.getElementById('formChannel').value;
+      const contactEmail = document.getElementById('contactEmail').value.trim() || '[correo@cliente.com]';
+      const whatsappNum = document.getElementById('whatsappNum').value.trim() || '[5939XXXXXXXX]';
       const uploaded = document.getElementById('uploadedContent').value.trim();
+
       const brandStyle = document.getElementById('brandStyle').value;
+      const brandKitMode = document.getElementById('brandKitMode').value;
+      const copyTone = document.getElementById('copyTone').value;
+      const cmsCategories = document.getElementById('cmsCategories').value.trim();
+
       const stack = document.getElementById('stack').value;
-      const mundoMaterial = document.getElementById('mundoMaterial').value.trim() || 'Definir en Etapa 1 según el sector del cliente (sin copiar el panel Mentinno)';
-      const artefactos = document.getElementById('artefactos').value.trim();
+      const hosting = document.getElementById('hosting').value;
+      const platform = document.getElementById('platform').value;
       const autonomia = document.getElementById('autonomia').value;
       const prohibiciones = document.getElementById('prohibiciones').value.trim();
 
-      artifacts.tokens = buildTokens(brandStyle);
+      const features = Array.from(document.querySelectorAll('.feat-chk:checked')).map(el => el.value);
+      const opts = Array.from(document.querySelectorAll('.opt-chk:checked')).map(el => el.value);
+      const selectedAgents = Array.from(document.querySelectorAll('.agent-chk:checked')).map(el => el.value);
 
-      artifacts.brief = `# Brief del proyecto (v4.0)
+      const cmsLabel = selectedCms === 'no_cms'
+        ? 'Sin CMS (sitio 100% estático)'
+        : selectedCms === 'cms_full_migration'
+          ? 'Con CMS visual (/admin/ Sveltia CMS + .pages.yml) + migración completa de blog previo y redirecciones 301'
+          : 'Con CMS visual (/admin/ Sveltia CMS + .pages.yml para blog y textos clave)';
 
+      const formLabel = formChannel === 'php_email'
+        ? `Formulario directo a correo (${contactEmail}) vía /api/contact.php + botón WhatsApp (${whatsappNum})`
+        : formChannel === 'make_zoho'
+          ? `Formulario a Webhook de Make/Zoho CRM + botón WhatsApp (${whatsappNum})`
+          : `Mensajes directos prellenados a WhatsApp (${whatsappNum})`;
+
+      artifacts.tokens = buildTokens(brandStyle, marca);
+      artifacts.cms = buildPagesYml(cmsCategories);
+
+      const cmsEnabled = selectedCms !== 'no_cms';
+      document.getElementById('tabCms').style.display = cmsEnabled ? 'inline-block' : 'none';
+      document.getElementById('dlCms').style.display = cmsEnabled ? 'inline-block' : 'none';
+      if (!cmsEnabled && currentOut === 'cms') {
+        currentOut = 'prompt';
+        document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.out === 'prompt'));
+      }
+
+      artifacts.brief = `# Brief Maestro del Proyecto (Estudio Digital Agéntico v5.0)
+
+## 1. Identidad y objetivo
 - Marca / Proyecto: ${marca}
-- Vía de entrada: ${selectedMode}
-- KPI principal: ${kpi}
-- Audiencia y fricción: ${audiencia}
-- Oferta y prueba social: ${oferta}
-- Dirección visual solicitada: ${brandStyle}
-- Mundo material, fotografía y firma visual: ${mundoMaterial}
-- Artefactos interactivos obligatorios: ${artefactos}
-- Stack obligatorio: ${stack}
-- Prohibiciones y cumplimiento: ${prohibiciones}
+- Vía de entrada: ${selectedEntry}
+- Sitio actual: ${sitioActual}
+- Mercado / ubicación: ${ubicacion}
+- KPI principal (#1): ${kpi}
 
-## Referencias de interacción, scroll y sitio actual
+## 2. Audiencia, oferta y diferenciación
+- Audiencia y fricción principal: ${audiencia}
+- Oferta concreta y prueba social: ${oferta}
+- Competidores a superar: ${competidores}
+- Referencias visuales y de interacción:
 ${referencias}
-${uploaded ? `\n## Contexto adicional / Brief cargado\n${uploaded}\n` : ''}`;
 
-      const execInstruction = autonomia === 'full_qa'
-        ? 'Ejecuta Etapas 1, 2, 3 y 4 definidas en `ORCHESTRATOR.md` v4.0: benchmark real en navegador, dirección de arte con imágenes reales generadas en `deliverables/proofs/`, prototipo visual, código completo en `/src/` con scrollytelling y artefactos interactivos, `bash scripts/verify.sh --audit-site` y QA visual real en navegador (`1440×900` y `390×844`) documentado en `deliverables/qa_report.md`.'
-        : autonomia === 'gate1_only'
-          ? 'Ejecuta únicamente la Etapa 1 invocando `agents/01_creative_copy.md` y `agents/02_ux_architecture.md`: audita las URLs de referencia en navegador real (`deliverables/benchmark_analysis.md`), define la dirección creativa de 5 líneas y el copy (`deliverables/creative_direction.md`) y genera 2 a 3 pruebas reales de dirección de arte en `deliverables/proofs/`. Detente en el GATE 1 para mi aprobación.'
-          : 'Sigue el flujo estricto por etapas con pruebas antes de programar (`ORCHESTRATOR.md` v4.0): arranca con la Etapa 1 (`agents/01_creative_copy.md` y `agents/02_ux_architecture.md`), entrega benchmark real navegado, manifiesto de 5 líneas, copy por capítulos y 2-3 pruebas visuales de dirección de arte en `deliverables/proofs/`, y detente en GATE 1. Solo tras mi aprobación avanzarás a GATE 2 (prototipo interactivo navegable antes de `/src/`), luego Etapa 3 (`/src/`) y finalmente GATE 4 (QA visual real en navegador en escritorio y móvil).';
+## 3. Conversión y canales
+- Canal principal de formularios y mensajería: ${formLabel}
+- Correo destino: ${contactEmail}
+- WhatsApp destino: ${whatsappNum}
 
-      artifacts.prompt = `Lee \`ORCHESTRATOR.md\`, \`context/00_brief.md\`, \`context/01_brand_dna.md\`, \`context/references/innovacion_ec_benchmark.md\` y los archivos en \`context/references/\`.
+## 4. Diseño, CMS y módulos interactivos
+- Sistema visual base: ${brandStyle}
+- Kit de marca: ${brandKitMode}
+- Tono de redacción: ${copyTone}
+- Configuración de CMS: ${cmsLabel}
+${cmsEnabled ? `- Categorías iniciales del CMS: ${cmsCategories}` : ''}
+- Módulos interactivos obligatorios:
+${features.map(f => `  - ${f}`).join('\n') || '  - Definidos en Etapa 1'}
+
+## 5. Stack, despliegue y cumplimiento
+- Stack técnico obligatorio: ${stack}
+- Hosting destino: ${hosting}
+- Optimización y QA obligatorio:
+${opts.map(o => `  - ${o}`).join('\n') || '  - Estándar ORCHESTRATOR v5.0'}
+- Prohibiciones estrictas: ${prohibiciones}
+${uploaded ? `\n## 6. Contexto adicional cargado\n${uploaded}\n` : ''}`;
+
+      let modeInstruction = '';
+      if (selectedOrch === 'standalone_agents') {
+        const list = selectedAgents.length ? selectedAgents.map(a => `\`${a}\``).join(', ') : '`agents/01_creative_copy.md`';
+        modeInstruction = `MODO DE AGENTES INDEPENDIENTES: ejecuta únicamente los siguientes agentes sobre este proyecto: ${list}. Entrega sus artefactos exactos en \`/deliverables/\` (o \`/src/\` si corresponde) y respeta las reglas de \`ORCHESTRATOR.md\`.`;
+      } else if (autonomia === 'full') {
+        modeInstruction = 'MODO ORQUESTADOR COMPLETO (AUTÓNOMO): ejecuta secuencialmente las Etapas 1, 2, 3 y 4 de `ORCHESTRATOR.md` invocando los 7 agentes, integra fotografía real, scroll interactivo, CMS si aplica, corre `bash scripts/verify.sh --audit-site`, audita en navegador real (1440px y 390px) y cierra con `deliverables/qa_report.md` (Anti-Slop >= 85/100).';
+      } else if (autonomia === 'gate1_only') {
+        modeInstruction = 'MODO ORQUESTADOR (PAUSA EN GATE 1): ejecuta la Etapa 1 (`agents/01_creative_copy.md` y `agents/02_ux_architecture.md`), genera benchmark de competidores, copy humano en 3 actos y 2-3 pruebas visuales en `deliverables/proofs/`. Detente en GATE 1 para aprobación y luego continúa hasta GATE 4.';
+      } else {
+        modeInstruction = 'MODO ORQUESTADOR CON GATES VISUALES 1 Y 2: ejecuta primero Etapa 1 (`agents/01_creative_copy.md` y `agents/02_ux_architecture.md`) y detente en GATE 1 con benchmark, copy humano y pruebas visuales. Tras mi aprobación, ejecuta Etapa 2 (`agents/03_design_system.md` y `agents/05_motion_interaction.md`) entregando el prototipo navegable `deliverables/proofs/prototype_gate2.html` y detente en GATE 2 antes de programar `/src/`.';
+      }
+
+      artifacts.prompt = `Plataforma destino: ${platform}
+Lee \`ORCHESTRATOR.md\` (v5.0), \`context/00_brief.md\`, \`context/01_brand_dna.md\`, \`deliverables/design_tokens.json\` y la carpeta \`context/references/\`.
 
 Proyecto activo: ${marca}
-Stack obligatorio: ${stack}
-Regla visual clave: NO heredes el estilo Mentinno del panel administrativo al sitio cliente. Diseña un sistema visual bespoke, editorial, fotográfico, con scrollytelling e interacción real.
+Stack técnico: ${stack}
+CMS: ${cmsLabel}
+Canales de contacto: ${formLabel}
+Hosting destino: ${hosting}
 
-${execInstruction}
+${modeInstruction}
 
-Reglas estrictas: nada que parezca plantilla IA, imágenes y dirección de arte reales obligatorias, mínimo 2 artefactos interactivos útiles, copy real (sin Lorem ipsum), cero guiones largos (M dashes), LOPDP Ecuador y Consent Mode v2.`;
+Reglas estrictas no negociables:
+1. Paleta Mentinno (#1E4A72/#00B8E6) solo en el panel admin, nunca en sitios cliente (salvo que el cliente sea Mentinno).
+2. Copy cercano, humano y claro (sin tono robótico de IA, sin jerga técnica innecesaria, sin Lorem ipsum y sin guiones largos / M dashes).
+3. Fotografía o arte visual real en el Hero y en las secciones clave posteriores (cero plantillas planas de tarjetas blancas).
+4. Validación obligatoria con \`bash scripts/verify.sh --audit-site\` y auditoría visual en escritorio (1440px) y móvil (390px).`;
 
       renderOutput();
     }
 
+    function buildAndShow() {
+      buildArtifacts();
+      goStep(5);
+    }
+
     function renderOutput() {
-      document.getElementById('output').textContent = artifacts[currentOut];
+      document.getElementById('output').textContent = artifacts[currentOut] || '';
     }
 
     document.querySelectorAll('.tab').forEach(tab => {
       tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => {
-          t.classList.remove('active');
-          t.setAttribute('aria-selected', 'false');
-        });
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
-        tab.setAttribute('aria-selected', 'true');
         currentOut = tab.dataset.out;
         renderOutput();
       });
@@ -713,43 +1135,48 @@ Reglas estrictas: nada que parezca plantilla IA, imágenes y dirección de arte 
       document.getElementById('status').textContent = 'Descargado design_tokens.json';
     });
 
-    document.getElementById('copyBtn').addEventListener('click', async () => {
-      const outputEl = document.getElementById('output');
-      const text = outputEl.textContent;
-      const statusEl = document.getElementById('status');
+    document.getElementById('dlCms').addEventListener('click', () => {
+      buildArtifacts();
+      downloadFile('.pages.yml', artifacts.cms, 'text/yaml;charset=utf-8');
+      document.getElementById('status').textContent = 'Descargado .pages.yml';
+    });
 
+    async function copyReliable(text) {
       if (navigator.clipboard && window.isSecureContext) {
         try {
           await navigator.clipboard.writeText(text);
-          statusEl.textContent = 'Copiado al portapapeles.';
-          return;
+          return true;
         } catch {}
       }
-
       try {
-        const helper = document.createElement('textarea');
-        helper.value = text;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'fixed';
-        helper.style.left = '-9999px';
-        document.body.appendChild(helper);
-        helper.focus();
-        helper.select();
-        helper.setSelectionRange(0, helper.value.length);
-        const copied = document.execCommand('copy');
-        document.body.removeChild(helper);
-        if (copied) {
-          statusEl.textContent = 'Copiado al portapapeles.';
-          return;
-        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) return true;
       } catch {}
+      try {
+        const pre = document.getElementById('output');
+        const range = document.createRange();
+        range.selectNodeContents(pre);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      } catch {}
+      return false;
+    }
 
-      const range = document.createRange();
-      range.selectNodeContents(outputEl);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      statusEl.textContent = 'Texto seleccionado automáticamente: presiona Ctrl+C (o Cmd+C) para copiar.';
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = document.getElementById('output').textContent;
+      const ok = await copyReliable(text);
+      document.getElementById('status').textContent = ok
+        ? 'Copiado al portapapeles correctamente.'
+        : 'Texto seleccionado automáticamente: presiona Ctrl+C / Cmd+C para copiar.';
     });
   </script>
 </body>

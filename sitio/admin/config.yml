@@ -1,0 +1,60 @@
+backend:
+  name: github
+  repo: Jpdelal/estudio-web-v3
+  branch: main
+
+site_url: https://www.managementgourmet.com
+display_url: https://www.managementgourmet.com
+logo_url: https://www.managementgourmet.com/brand/logo_mg_light_bg.png
+locale: es
+
+media_folder: src/public/images/blog
+public_folder: /images/blog
+
+collections:
+  - name: blog
+    label: Artículos del blog
+    label_singular: Artículo
+    folder: src/src/content/blog
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{pubDate}})"
+    sortable_fields: ["pubDate", "title", "category"]
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Resumen corto", name: "description", widget: "text" }
+      - label: "Categoría"
+        name: "category"
+        widget: "select"
+        options:
+          - "Operación y rentabilidad"
+          - "Clientes y reservas"
+          - "Marketing gastronómico"
+          - "Tecnología e IA"
+          - "Experiencia y Mystery Shopping"
+          - "Tendencias y marcas"
+      - { label: "Fecha de publicación", name: "pubDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - { label: "Tiempo de lectura", name: "readTime", widget: "string", default: "5 min de lectura" }
+      - { label: "Autor", name: "author", widget: "string", default: "Juan Pablo Del Alcázar Ponce" }
+      - { label: "Imagen de portada", name: "coverImage", widget: "image" }
+      - { label: "Descripción de la imagen (Alt)", name: "coverAlt", widget: "string" }
+      - { label: "Destacar en portada", name: "featured", widget: "boolean", default: false }
+      - { label: "Contenido", name: "body", widget: "markdown" }
+
+  - name: settings
+    label: Configuración del sitio
+    files:
+      - name: site_cms
+        label: Contacto, WhatsApp y textos clave
+        file: src/src/data/site_cms.json
+        fields:
+          - { label: "Nombre de la marca", name: "name", widget: "string" }
+          - { label: "Titular principal", name: "tagline", widget: "string" }
+          - { label: "Descripción SEO", name: "description", widget: "text" }
+          - { label: "Correo principal", name: "email", widget: "string" }
+          - { label: "Teléfono visible", name: "phoneDisplay", widget: "string" }
+          - { label: "Teléfono E.164", name: "phoneE164", widget: "string" }
+          - { label: "Número WhatsApp (solo dígitos)", name: "whatsappNumber", widget: "string" }
+          - { label: "Dirección física", name: "address", widget: "string" }
+          - { label: "Director / Vocero", name: "director", widget: "string" }
+          - { label: "Año de fundación", name: "foundedYear", widget: "string" }

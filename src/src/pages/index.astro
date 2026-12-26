@@ -6,9 +6,13 @@ import DiagnosticForm from '../components/DiagnosticForm.astro';
 import { SITE, CLIENT_BRANDS, FAQS } from '../data/managementGourmet';
 import { withBase } from '../utils/url';
 
-const featuredPosts = (await getCollection('blog'))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 3);
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const featuredPosts = [
+  ...allPosts.filter((p) => p.data.featured),
+  ...allPosts.filter((p) => !p.data.featured),
+].slice(0, 3);
 
 const baseUrl = import.meta.env.BASE_URL || '/';
 ---
@@ -406,7 +410,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
           </h2>
         </div>
         <a href={withBase('/blog')} class="btn-ghost-dark text-sm">
-          Ver todos los artículos →
+          Explorar los {allPosts.length} artículos →
         </a>
       </div>
 

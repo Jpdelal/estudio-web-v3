@@ -11,13 +11,118 @@ DirectoryIndex index.html
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} ^managementgourmet\.com$ [NC]
   RewriteRule ^ https://www.managementgourmet.com%{REQUEST_URI} [L,R=301]
-
-  # 2. REDIRECCIONES 301 DESDE WORDPRESS / DIVI
-  # Completar tras exportar el sitemap/XML del sitio actual en SiteGround.
-  # Ejemplo:
-  # Redirect 301 /servicios-consultoria-restaurantes/ https://www.managementgourmet.com/#servicios
-  # Redirect 301 /contacto-quito/ https://www.managementgourmet.com/#diagnostico
 </IfModule>
+
+# 2. Redirecciones 301 de páginas corporativas anteriores (WordPress/Divi)
+Redirect 301 /servicios-management-gastronomico/ https://www.managementgourmet.com/#servicios
+Redirect 301 /servicios-management-gastronomico https://www.managementgourmet.com/#servicios
+Redirect 301 /marketing-para-restaurantes-ecuador/ https://www.managementgourmet.com/#servicios
+Redirect 301 /marketing-para-restaurantes-ecuador https://www.managementgourmet.com/#servicios
+Redirect 301 /consultoria-hoteles-catering/ https://www.managementgourmet.com/#segmentos
+Redirect 301 /consultoria-hoteles-catering https://www.managementgourmet.com/#segmentos
+Redirect 301 /franquicias-restaurantes-ecuador/ https://www.managementgourmet.com/#servicios
+Redirect 301 /franquicias-restaurantes-ecuador https://www.managementgourmet.com/#servicios
+Redirect 301 /inteligencia-clientes-restaurantes/ https://www.managementgourmet.com/#servicios
+Redirect 301 /inteligencia-clientes-restaurantes https://www.managementgourmet.com/#servicios
+Redirect 301 /inteligencia-artificial-restaurantes/ https://www.managementgourmet.com/#servicios
+Redirect 301 /inteligencia-artificial-restaurantes https://www.managementgourmet.com/#servicios
+Redirect 301 /consultoria-restaurantes-ecuador/ https://www.managementgourmet.com/#servicios
+Redirect 301 /consultoria-restaurantes-ecuador https://www.managementgourmet.com/#servicios
+Redirect 301 /mysteryshopping/ https://www.managementgourmet.com/#servicios
+Redirect 301 /mysteryshopping https://www.managementgourmet.com/#servicios
+Redirect 301 /contacto/ https://www.managementgourmet.com/#diagnostico
+Redirect 301 /contacto https://www.managementgourmet.com/#diagnostico
+Redirect 301 /presentacion/ https://www.managementgourmet.com/#control
+Redirect 301 /presentacion https://www.managementgourmet.com/#control
+
+# 3. Redirecciones 301 de los 87 artículos migrados del blog
+Redirect 301 /2025/05/30/mejores-alternativas-a-quandoo-para-restaurantes-2025/ https://www.managementgourmet.com/blog/mejores-alternativas-a-quandoo-para-restaurantes-2025/
+Redirect 301 /2025/05/29/mejores-plataformas-para-gestionar-reservas-en-restaurantes/ https://www.managementgourmet.com/blog/mejores-plataformas-para-gestionar-reservas-en-restaurantes/
+Redirect 301 /2025/05/28/alternativas-a-tock-para-optimizar-reservas-y-fidelizacion/ https://www.managementgourmet.com/blog/alternativas-a-tock-para-optimizar-reservas-y-fidelizacion/
+Redirect 301 /2025/05/28/alternativas-a-resy-para-optimizar-reservas-restaurante/ https://www.managementgourmet.com/blog/alternativas-a-resy-para-optimizar-reservas-restaurante/
+Redirect 301 /2025/05/27/mejores-plataformas-de-reservas-para-restaurantes-2024/ https://www.managementgourmet.com/blog/mejores-plataformas-de-reservas-para-restaurantes-2024/
+Redirect 301 /2025/05/26/mejores-sistemas-de-reservas-para-restaurantes-2024/ https://www.managementgourmet.com/blog/mejores-sistemas-de-reservas-para-restaurantes-2024/
+Redirect 301 /2025/05/22/alternativas-a-resy-para-gestion-eficiente-en-restaurantes/ https://www.managementgourmet.com/blog/alternativas-a-resy-para-gestion-eficiente-en-restaurantes/
+Redirect 301 /2025/05/15/automatizacion-e-ia-futuro-del-marketing-gastronomico/ https://www.managementgourmet.com/blog/automatizacion-e-ia-futuro-del-marketing-gastronomico/
+Redirect 301 /2025/05/13/programa-de-lealtad-y-fidelizacion-para-restaurantes-exitosos/ https://www.managementgourmet.com/blog/programa-de-lealtad-y-fidelizacion-para-restaurantes-exitosos/
+Redirect 301 /2025/04/24/estrategias-clave-para-el-marketing-exitoso-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-clave-para-el-marketing-exitoso-en-restaurantes/
+Redirect 301 /2025/04/21/innovacion-y-ia-para-transformar-la-hoteleria-2025/ https://www.managementgourmet.com/blog/innovacion-y-ia-para-transformar-la-hoteleria-2025/
+Redirect 301 /2025/04/15/whatsapp-business-para-optimizar-restaurantes-y-fidelizar-clientes/ https://www.managementgourmet.com/blog/whatsapp-business-para-optimizar-restaurantes-y-fidelizar-clientes/
+Redirect 301 /2025/04/14/transforma-la-experiencia-del-cliente-con-tecnologia-en-restaurantes/ https://www.managementgourmet.com/blog/transforma-la-experiencia-del-cliente-con-tecnologia-en-restaurantes/
+Redirect 301 /2025/04/12/como-disenar-el-sitio-web-perfecto-para-restaurantes/ https://www.managementgourmet.com/blog/como-disenar-el-sitio-web-perfecto-para-restaurantes/
+Redirect 301 /2025/04/09/estrategias-de-ofertas-y-promociones-para-restaurantes/ https://www.managementgourmet.com/blog/estrategias-de-ofertas-y-promociones-para-restaurantes/
+Redirect 301 /2025/04/02/el-impacto-de-las-propinas-en-la-hosteleria/ https://www.managementgourmet.com/blog/el-impacto-de-las-propinas-en-la-hosteleria/
+Redirect 301 /2025/03/25/margen-de-beneficio-clave-para-la-rentabilidad-restaurantera/ https://www.managementgourmet.com/blog/margen-de-beneficio-clave-para-la-rentabilidad-restaurantera/
+Redirect 301 /2025/03/24/estrategias-esenciales-para-optimizar-google-my-business-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-esenciales-para-optimizar-google-my-business-en-restaurantes/
+Redirect 301 /2025/03/21/claves-para-definir-los-valores-de-tu-restaurante/ https://www.managementgourmet.com/blog/claves-para-definir-los-valores-de-tu-restaurante/
+Redirect 301 /2025/03/13/programa-de-referidos-atrae-clientes-a-tu-restaurante/ https://www.managementgourmet.com/blog/programa-de-referidos-atrae-clientes-a-tu-restaurante/
+Redirect 301 /2025/03/10/estrategias-efectivas-para-evitar-no-shows-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-efectivas-para-evitar-no-shows-en-restaurantes/
+Redirect 301 /2025/03/06/claves-para-redactar-un-resumen-ejecutivo-efectivo/ https://www.managementgourmet.com/blog/claves-para-redactar-un-resumen-ejecutivo-efectivo/
+Redirect 301 /2025/03/04/optimiza-tu-restaurante-en-tripadvisor-para-triunfar/ https://www.managementgourmet.com/blog/optimiza-tu-restaurante-en-tripadvisor-para-triunfar/
+Redirect 301 /2025/03/03/beneficios-de-implementar-sistemas-de-reservas-en-restaurantes/ https://www.managementgourmet.com/blog/beneficios-de-implementar-sistemas-de-reservas-en-restaurantes/
+Redirect 301 /2025/02/27/estrategias-efectivas-de-fidelizacion-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-efectivas-de-fidelizacion-en-restaurantes/
+Redirect 301 /2025/02/25/frases-clave-para-reservar-en-restaurantes/ https://www.managementgourmet.com/blog/frases-clave-para-reservar-en-restaurantes/
+Redirect 301 /2025/02/21/conociendo-a-tus-clientes-clave-para-el-exito-restaurantero/ https://www.managementgourmet.com/blog/conociendo-a-tus-clientes-clave-para-el-exito-restaurantero/
+Redirect 301 /2025/02/19/estrategias-efectivas-para-incrementar-reservas-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-efectivas-para-incrementar-reservas-en-restaurantes/
+Redirect 301 /2025/02/12/estrategias-de-marketing-para-restaurantes-exitosos/ https://www.managementgourmet.com/blog/estrategias-de-marketing-para-restaurantes-exitosos/
+Redirect 301 /2025/02/07/claves-para-elegir-software-de-gestion-para-restaurantes/ https://www.managementgourmet.com/blog/claves-para-elegir-software-de-gestion-para-restaurantes/
+Redirect 301 /2025/02/07/whatsapp-business-mejora-la-comunicacion-en-restaurantes/ https://www.managementgourmet.com/blog/whatsapp-business-mejora-la-comunicacion-en-restaurantes/
+Redirect 301 /2025/02/05/transforma-tu-restaurante-con-reservas-digitales-eficientes/ https://www.managementgourmet.com/blog/transforma-tu-restaurante-con-reservas-digitales-eficientes/
+Redirect 301 /2025/02/03/estrategias-efectivas-para-gestionar-listas-de-espera-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-efectivas-para-gestionar-listas-de-espera-en-restaurantes/
+Redirect 301 /2025/01/30/ideas-creativas-para-celebrar-san-valentin-en-restaurantes/ https://www.managementgourmet.com/blog/ideas-creativas-para-celebrar-san-valentin-en-restaurantes/
+Redirect 301 /2025/01/29/estrategias-efectivas-de-descuentos-para-restaurantes/ https://www.managementgourmet.com/blog/estrategias-efectivas-de-descuentos-para-restaurantes/
+Redirect 301 /2025/01/29/estrategias-de-marketing-en-redes-sociales-para-restaurantes/ https://www.managementgourmet.com/blog/estrategias-de-marketing-en-redes-sociales-para-restaurantes/
+Redirect 301 /2025/01/23/estrategias-creativas-para-san-valentin-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-creativas-para-san-valentin-en-restaurantes/
+Redirect 301 /2025/01/20/como-la-inteligencia-artificial-transforma-restaurantes-hoy/ https://www.managementgourmet.com/blog/como-la-inteligencia-artificial-transforma-restaurantes-hoy/
+Redirect 301 /2025/01/18/como-el-analisis-swot-impulsa-restaurantes-exitosos/ https://www.managementgourmet.com/blog/como-el-analisis-swot-impulsa-restaurantes-exitosos/
+Redirect 301 /2025/01/18/gestion-de-esperas-eficiente-con-nextme/ https://www.managementgourmet.com/blog/gestion-de-esperas-eficiente-con-nextme/
+Redirect 301 /2025/01/17/comparativa-de-sistemas-de-reservas-para-restaurantes/ https://www.managementgourmet.com/blog/comparativa-de-sistemas-de-reservas-para-restaurantes/
+Redirect 301 /2025/01/17/calculo-de-costos-de-alimentos-en-restaurantes/ https://www.managementgourmet.com/blog/calculo-de-costos-de-alimentos-en-restaurantes/
+Redirect 301 /2025/01/16/como-abrir-un-cat-cafe-guia-completa-para-emprendedores/ https://www.managementgourmet.com/blog/como-abrir-un-cat-cafe-guia-completa-para-emprendedores/
+Redirect 301 /2025/01/16/mejora-tus-reservas-con-sistemas-online-efectivos/ https://www.managementgourmet.com/blog/mejora-tus-reservas-con-sistemas-online-efectivos/
+Redirect 301 /2025/01/15/descubre-la-diversidad-gastronomica-de-bahrein/ https://www.managementgourmet.com/blog/descubre-la-diversidad-gastronomica-de-bahrein/
+Redirect 301 /2025/01/14/gestiona-resenas-online-para-restaurants-exitosamente/ https://www.managementgourmet.com/blog/gestiona-resenas-online-para-restaurants-exitosamente/
+Redirect 301 /2025/01/09/plan-de-negocios-para-restaurantes-claves-y-estrategias/ https://www.managementgourmet.com/blog/plan-de-negocios-para-restaurantes-claves-y-estrategias/
+Redirect 301 /2025/01/03/estrategias-digitales-para-aumentar-reservas-en-restaurantes/ https://www.managementgourmet.com/blog/estrategias-digitales-para-aumentar-reservas-en-restaurantes/
+Redirect 301 /2024/12/28/whatsapp-clave-para-la-comunicacion-en-restaurantes/ https://www.managementgourmet.com/blog/whatsapp-clave-para-la-comunicacion-en-restaurantes/
+Redirect 301 /2024/12/28/optimiza-tu-restaurante-con-eat-app-exito-garantizado/ https://www.managementgourmet.com/blog/optimiza-tu-restaurante-con-eat-app-exito-garantizado/
+Redirect 301 /2024/12/27/promociones-navidenas-aumenta-ventas-en-restaurantes/ https://www.managementgourmet.com/blog/promociones-navidenas-aumenta-ventas-en-restaurantes/
+Redirect 301 /2024/12/27/gestion-eficiente-de-pedidos-on-the-fly-en-restaurantes/ https://www.managementgourmet.com/blog/gestion-eficiente-de-pedidos-on-the-fly-en-restaurantes/
+Redirect 301 /2024/12/23/importancia-del-front-of-house-en-restaurantes/ https://www.managementgourmet.com/blog/importancia-del-front-of-house-en-restaurantes/
+Redirect 301 /2024/11/28/esta-tu-restaurante-listo-para-la-revolucion-de-la-inteligencia-artificial/ https://www.managementgourmet.com/blog/esta-tu-restaurante-listo-para-la-revolucion-de-la-inteligencia-artificial/
+Redirect 301 /2024/10/20/mejores-practicas-para-utilizar-whatsapp-business-en-restaurantes-y-hoteles/ https://www.managementgourmet.com/blog/mejores-practicas-para-utilizar-whatsapp-business-en-restaurantes-y-hoteles/
+Redirect 301 /2024/05/09/impacto-del-mystery-shopping-en-hoteles-de-lujo/ https://www.managementgourmet.com/blog/impacto-del-mystery-shopping-en-hoteles-de-lujo/
+Redirect 301 /2023/04/15/tendencias-2024-para-restaurantes-sostenibles/ https://www.managementgourmet.com/blog/tendencias-2024-para-restaurantes-sostenibles/
+Redirect 301 /2023/04/15/50-ideas-de-promociones-y-activaciones-para-tu-restaurante/ https://www.managementgourmet.com/blog/50-ideas-de-promociones-y-activaciones-para-tu-restaurante/
+Redirect 301 /2023/01/17/estrategia-de-marketing-gastronomico-en-un-articulo/ https://www.managementgourmet.com/blog/estrategia-de-marketing-gastronomico-en-un-articulo/
+Redirect 301 /2022/08/31/las-marcas-mas-populares-de-comida-rapida-por-ventas-de-2021-en-usa/ https://www.managementgourmet.com/blog/las-marcas-mas-populares-de-comida-rapida-por-ventas-de-2021-en-usa/
+Redirect 301 /2022/01/12/suscripciones-en-restaurantes-como-estrategia-inteligente/ https://www.managementgourmet.com/blog/suscripciones-en-restaurantes-como-estrategia-inteligente/
+Redirect 301 /2021/06/23/los-10-mandamientos-de-la-nueva-gestion-gastronomica/ https://www.managementgourmet.com/blog/los-10-mandamientos-de-la-nueva-gestion-gastronomica/
+Redirect 301 /2020/12/10/10-tendencias-que-marcan-a-los-restaurantes-y-negocios-gastronomicos/ https://www.managementgourmet.com/blog/10-tendencias-que-marcan-a-los-restaurantes-y-negocios-gastronomicos/
+Redirect 301 /2019/11/20/captacion-y-retencion-de-clientes-en-restaurantes/ https://www.managementgourmet.com/blog/captacion-y-retencion-de-clientes-en-restaurantes/
+Redirect 301 /2019/05/02/5-factores-claves-para-que-un-restaurante-tenga-exito-en-el-servicio-de-reparto-de-comida-a-domicilio/ https://www.managementgourmet.com/blog/5-factores-claves-para-que-un-restaurante-tenga-exito-en-el-servicio-de-reparto-de-comida-a-domicilio/
+Redirect 301 /2019/02/28/7-tendencias-que-marcan-el-exito-de-restaurantes-en-2019/ https://www.managementgourmet.com/blog/7-tendencias-que-marcan-el-exito-de-restaurantes-en-2019/
+Redirect 301 /2019/02/20/estudio-sobre-el-comportamiento-del-cliente-frente-a-las-resenas-online-de-restaurantes/ https://www.managementgourmet.com/blog/estudio-sobre-el-comportamiento-del-cliente-frente-a-las-resenas-online-de-restaurantes/
+Redirect 301 /2019/01/23/phygital-el-concepto-que-une-al-restaurante-fisico-y-digital/ https://www.managementgourmet.com/blog/phygital-el-concepto-que-une-al-restaurante-fisico-y-digital/
+Redirect 301 /2018/10/31/la-digitalizacion-de-los-restaurantes-2-0/ https://www.managementgourmet.com/blog/la-digitalizacion-de-los-restaurantes-2-0/
+Redirect 301 /2018/10/24/la-revolucion-del-reparto-a-domicilio-pone-a-prueba-la-adaptabilidad-de-los-restaurantes/ https://www.managementgourmet.com/blog/la-revolucion-del-reparto-a-domicilio-pone-a-prueba-la-adaptabilidad-de-los-restaurantes/
+Redirect 301 /2018/10/24/por-que-cierran-los-restaurantes-y-como-evitarlo/ https://www.managementgourmet.com/blog/por-que-cierran-los-restaurantes-y-como-evitarlo/
+Redirect 301 /2018/09/12/como-disenar-una-nueva-carta-para-tu-restaurante/ https://www.managementgourmet.com/blog/como-disenar-una-nueva-carta-para-tu-restaurante/
+Redirect 301 /2018/09/05/3-apps-que-usan-los-restaurantes-de-nueva-york-para-conseguir-ingresos-extras/ https://www.managementgourmet.com/blog/3-apps-que-usan-los-restaurantes-de-nueva-york-para-conseguir-ingresos-extras/
+Redirect 301 /2018/08/11/ajuste-del-precio-del-restaurante-en-funcion-de-la-calidad-percibida/ https://www.managementgourmet.com/blog/ajuste-del-precio-del-restaurante-en-funcion-de-la-calidad-percibida/
+Redirect 301 /2018/07/29/yield-management-la-tecnica-que-asegura-las-ventas-del-restaurante/ https://www.managementgourmet.com/blog/yield-management-la-tecnica-que-asegura-las-ventas-del-restaurante/
+Redirect 301 /2018/07/11/12-estrategias-para-afrontar-la-desaceleracion-de-las-ventas-del-restaurante/ https://www.managementgourmet.com/blog/12-estrategias-para-afrontar-la-desaceleracion-de-las-ventas-del-restaurante/
+Redirect 301 /2018/06/25/spyce-el-restaurante-robotizado-que-prepara-platos-con-estrella-michelin-a-7e/ https://www.managementgourmet.com/blog/spyce-el-restaurante-robotizado-que-prepara-platos-con-estrella-michelin-a-7e/
+Redirect 301 /2018/06/25/five-guys-y-las-claves-de-su-exito/ https://www.managementgourmet.com/blog/five-guys-y-las-claves-de-su-exito/
+Redirect 301 /2018/06/19/la-transformacion-digital-los-restaurantes-y-los-clientes/ https://www.managementgourmet.com/blog/la-transformacion-digital-los-restaurantes-y-los-clientes/
+Redirect 301 /2018/06/15/la-tendencia-healthy-continua-su-ascenso-imparable-para-restaurantes/ https://www.managementgourmet.com/blog/la-tendencia-healthy-continua-su-ascenso-imparable-para-restaurantes/
+Redirect 301 /2018/06/11/claves-para-evitar-la-perdida-desconocida-en-un-restaurante/ https://www.managementgourmet.com/blog/claves-para-evitar-la-perdida-desconocida-en-un-restaurante/
+Redirect 301 /2018/06/11/como-la-musica-incrementa-las-propinas-en-los-restaurantes/ https://www.managementgourmet.com/blog/como-la-musica-incrementa-las-propinas-en-los-restaurantes/
+Redirect 301 /2018/06/11/claves-del-exito-para-restaurantes-y-hoteles/ https://www.managementgourmet.com/blog/claves-del-exito-para-restaurantes-y-hoteles/
+Redirect 301 /2015/02/16/creacion-de-emociones-en-restaurantes/ https://www.managementgourmet.com/blog/creacion-de-emociones-en-restaurantes/
+Redirect 301 /2015/02/16/historia-relaciones-publicas-y-gastronomia/ https://www.managementgourmet.com/blog/historia-relaciones-publicas-y-gastronomia/
+Redirect 301 /2015/02/16/experiencia-de-clientes/ https://www.managementgourmet.com/blog/experiencia-de-clientes/
+Redirect 301 /2015/02/16/7pasosrestaurantes/ https://www.managementgourmet.com/blog/7pasosrestaurantes/
 
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

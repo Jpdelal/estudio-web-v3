@@ -1,0 +1,94 @@
+media:
+  input: src/public/images/blog
+  output: /images/blog
+
+content:
+  - name: blog
+    label: Artículos del blog
+    type: collection
+    path: src/src/content/blog
+    view:
+      fields: [title, category, pubDate, featured]
+      primary: title
+      sort: [pubDate]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Título del artículo
+        type: string
+        required: true
+      - name: description
+        label: Resumen corto (SEO y tarjeta)
+        type: text
+        required: true
+      - name: category
+        label: Categoría
+        type: select
+        required: true
+        options:
+          values:
+            - Operación y rentabilidad
+            - Clientes y reservas
+            - Marketing gastronómico
+            - Tecnología e IA
+            - Experiencia y Mystery Shopping
+            - Tendencias y marcas
+      - name: pubDate
+        label: Fecha de publicación
+        type: date
+        required: true
+      - name: readTime
+        label: Tiempo de lectura
+        type: string
+        default: "5 min de lectura"
+      - name: author
+        label: Autor
+        type: string
+        default: "Juan Pablo Del Alcázar Ponce"
+      - name: coverImage
+        label: Imagen de portada
+        type: image
+        required: true
+      - name: coverAlt
+        label: Descripción de la imagen (Alt)
+        type: string
+        required: true
+      - name: featured
+        label: Destacar en portada
+        type: boolean
+        default: false
+      - name: body
+        label: Contenido del artículo
+        type: rich-text
+
+  - name: site_config
+    label: Datos del sitio (Contacto, WhatsApp y Titular)
+    type: file
+    path: src/src/data/site_cms.json
+    fields:
+      - name: name
+        label: Nombre de la marca
+        type: string
+      - name: tagline
+        label: Titular principal
+        type: string
+      - name: description
+        label: Descripción SEO global
+        type: text
+      - name: email
+        label: Correo de recepción de formularios
+        type: string
+      - name: phoneDisplay
+        label: Teléfono visible
+        type: string
+      - name: whatsappNumber
+        label: Número de WhatsApp (solo dígitos con código país)
+        type: string
+      - name: address
+        label: Dirección física
+        type: string
+      - name: director
+        label: Director / Vocero
+        type: string

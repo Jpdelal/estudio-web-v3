@@ -8,33 +8,58 @@ const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-const categories = ['Todos', ...Array.from(new Set(posts.map((p) => p.data.category)))];
+const categoryCounts = new Map<string, number>();
+posts.forEach((p) => {
+  categoryCounts.set(p.data.category, (categoryCounts.get(p.data.category) || 0) + 1);
+});
+
+const categories = [
+  { name: 'Todos', count: posts.length },
+  ...Array.from(categoryCounts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .map(([name, count]) => ({ name, count })),
+];
 ---
 
 <BaseLayout
-  title={`Blog y análisis práctico | ${SITE.name}`}
-  description="Artículos prácticos sobre rentabilidad en restaurantes, IA aplicada a cocinas, mystery shopping, marketing gastronómico y expansión de cadenas."
+  title={`Blog y biblioteca práctica (${posts.length} artículos) | ${SITE.name}`}
+  description="Biblioteca práctica sobre rentabilidad en restaurantes, reservas, marketing gastronómico, IA aplicada a cocinas, mystery shopping y expansión de cadenas."
   canonicalPath="/blog"
 >
   <section class="bg-ground py-14 sm:py-20 border-b border-on-dark/15">
     <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
-      <span class="eyebrow-line text-vermilion-bright">Conocimiento real desde 2005</span>
-      <h1 class="text-3xl sm:text-5xl font-bold text-on-dark mt-3 mb-4 max-w-2xl">
-        Ideas claras para cuidar tu margen y hacer crecer tu negocio
+      <span class="eyebrow-line text-vermilion-bright">Biblioteca editorial desde 2015</span>
+      <h1 class="text-3xl sm:text-5xl font-bold text-on-dark mt-3 mb-4 max-w-3xl">
+        {posts.length} guías prácticas para cuidar tu margen y hacer crecer tu negocio
       </h1>
       <p class="text-base text-on-dark/75 max-w-2xl">
-        Guías cortas y directas basadas en lo que vemos cada semana en restaurantes, hoteles,
-        cadenas y franquicias. Sin relleno ni tecnicismos.
+        Todo el archivo histórico de Management Gourmet junto a nuestras guías más recientes sobre
+        operación, reservas, marketing, mystery shopping e inteligencia artificial aplicada.
       </p>
 
-      <div class="flex flex-wrap gap-2 mt-8" role="tablist" aria-label="Categorías del blog" data-blog-filters>
+      <div class="mt-7 max-w-xl">
+        <label for="blog-search" class="sr-only">Buscar artículos</label>
+        <input
+          type="search"
+          id="blog-search"
+          placeholder={`Buscar entre ${posts.length} artículos (ej. reservas, costos, mystery shopping, IA)...`}
+          class="w-full min-h-[48px] px-4 py-3 text-base rounded-lg border border-on-dark/25 bg-ink text-on-dark placeholder:text-on-dark/45"
+        />
+      </div>
+
+      <div
+        class="flex flex-wrap gap-2 mt-6"
+        role="tablist"
+        aria-label="Categorías del blog"
+        data-blog-filters
+      >
         {
           categories.map((cat, idx) => (
             <button
               type="button"
               role="tab"
               aria-selected={idx === 0 ? 'true' : 'false'}
-              data-blog-cat={cat}
+              data-blog-cat={cat.name}
               class:list={[
                 'min-h-[42px] px-4 py-2 rounded-full font-display font-semibold text-xs sm:text-sm border transition-colors cursor-pointer',
                 idx === 0
@@ -42,7 +67,7 @@ const categories = ['Todos', ...Array.from(new Set(posts.map((p) => p.data.categ
                   : 'bg-ink text-on-dark/80 border-on-dark/20 hover:border-vermilion-bright',
               ]}
             >
-              {cat}
+              {cat.name} <span class="opacity-75 font-mono text-[11px] ml-1">({cat.count})</span>
             </button>
           ))
         }
@@ -52,66 +77,152 @@ const categories = ['Todos', ...Array.from(new Set(posts.map((p) => p.data.categ
 
   <section class="bg-paper text-on-light py-14 sm:py-20">
     <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-7 pb-4 border-b border-on-light/15">
+        <p id="blog-results-count" class="font-mono text-xs text-on-light-muted">
+          Mostrando 12 de {posts.length} artículos
+        </p>
+        <a
+          href={withBase('/admin/')}
+          class="font-mono text-xs font-semibold text-vermilion hover:underline"
+        >
+          Editor CMS →
+        </a>
+      </div>
+
+      <div id="blog-empty" hidden class="p-8 rounded-xl border border-on-light/15 bg-paper-card text-center">
+        <p class="font-display font-bold text-lg text-on-light mb-2">
+          No encontramos artículos con esa búsqueda
+        </p>
+        <p class="text-sm text-on-light-muted">
+          Prueba con otra palabra clave o selecciona la categoría "Todos".
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="blog-grid">
         {
-          posts.map((post) => (
-            <article
-              data-blog-card
-              data-category={post.data.category}
-              class="min-w-0 bg-paper-card border border-on-light/15 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between"
-            >
-              <div>
-                <a href={withBase(`/blog/${post.slug}`)} class="block aspect-[4/3] overflow-hidden bg-ink">
-                  <img
-                    src={withBase(post.data.coverImage)}
-                    alt={post.data.coverAlt}
-                    width="640"
-                    height="480"
-                    loading="lazy"
-                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                  />
-                </a>
-                <div class="p-6">
-                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] mb-2.5">
-                    <span class="font-bold uppercase text-vermilion">{post.data.category}</span>
-                    <span class="text-on-light-muted">{post.data.readTime}</span>
+          posts.map((post, idx) => {
+            const formattedDate = post.data.pubDate.toLocaleDateString('es-EC', {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            });
+            const searchBlob = `${post.data.title} ${post.data.description} ${post.data.category} ${post.data.author}`.toLowerCase();
+            return (
+              <article
+                data-blog-card
+                data-category={post.data.category}
+                data-search={searchBlob}
+                hidden={idx >= 12}
+                class="min-w-0 bg-paper-card border border-on-light/15 rounded-xl overflow-hidden shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <a href={withBase(`/blog/${post.slug}`)} class="block aspect-[4/3] overflow-hidden bg-ink">
+                    <img
+                      src={withBase(post.data.coverImage)}
+                      alt={post.data.coverAlt}
+                      width="640"
+                      height="480"
+                      loading="lazy"
+                      decoding="async"
+                      class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                    />
+                  </a>
+                  <div class="p-6">
+                    <div class="flex items-center justify-between gap-2 font-mono text-[11px] mb-2.5">
+                      <span class="font-bold uppercase text-vermilion">{post.data.category}</span>
+                      <span class="text-on-light-muted">{post.data.readTime}</span>
+                    </div>
+                    <h2 class="font-display font-bold text-xl text-on-light leading-snug mb-2.5">
+                      <a
+                        href={withBase(`/blog/${post.slug}`)}
+                        class="hover:text-vermilion transition-colors"
+                      >
+                        {post.data.title}
+                      </a>
+                    </h2>
+                    <p class="text-sm text-on-light-muted leading-relaxed">{post.data.description}</p>
                   </div>
-                  <h2 class="font-display font-bold text-xl text-on-light leading-snug mb-2.5">
-                    <a
-                      href={withBase(`/blog/${post.slug}`)}
-                      class="hover:text-vermilion transition-colors"
-                    >
-                      {post.data.title}
-                    </a>
-                  </h2>
-                  <p class="text-sm text-on-light-muted leading-relaxed">{post.data.description}</p>
                 </div>
-              </div>
-              <div class="px-6 pb-6 pt-2 flex items-center justify-between text-xs text-on-light-muted">
-                <span>{post.data.author}</span>
-                <a
-                  href={withBase(`/blog/${post.slug}`)}
-                  class="font-display font-bold text-vermilion hover:underline"
-                >
-                  Leer artículo →
-                </a>
-              </div>
-            </article>
-          ))
+                <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-2 text-xs text-on-light-muted">
+                  <span>{formattedDate}</span>
+                  <a
+                    href={withBase(`/blog/${post.slug}`)}
+                    class="font-display font-bold text-vermilion hover:underline shrink-0"
+                  >
+                    Leer artículo →
+                  </a>
+                </div>
+              </article>
+            );
+          })
         }
+      </div>
+
+      <div class="mt-10 text-center" id="blog-load-more-wrap">
+        <button
+          type="button"
+          id="blog-load-more"
+          class="btn-vermilion text-sm px-7 cursor-pointer"
+        >
+          Cargar más artículos
+        </button>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <script>
+  const PAGE_SIZE = 12;
+  let activeCategory = 'Todos';
+  let searchQuery = '';
+  let visibleLimit = PAGE_SIZE;
+
   const bar = document.querySelector('[data-blog-filters]');
+  const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+  const countLabel = document.getElementById('blog-results-count');
+  const emptyState = document.getElementById('blog-empty');
+  const loadMoreWrap = document.getElementById('blog-load-more-wrap');
+  const loadMoreBtn = document.getElementById('blog-load-more');
+
+  function applyFilters() {
+    const q = searchQuery.trim().toLowerCase();
+    const matched = cards.filter((c) => {
+      const catOk = activeCategory === 'Todos' || c.dataset.category === activeCategory;
+      const textOk = !q || (c.dataset.search || '').includes(q);
+      return catOk && textOk;
+    });
+
+    cards.forEach((c) => {
+      c.hidden = true;
+    });
+
+    const showing = Math.min(visibleLimit, matched.length);
+    matched.slice(0, showing).forEach((c) => {
+      c.hidden = false;
+    });
+
+    if (countLabel) {
+      countLabel.textContent = `Mostrando ${showing} de ${matched.length} artículos`;
+    }
+    if (emptyState) {
+      emptyState.hidden = matched.length > 0;
+    }
+    if (loadMoreWrap) {
+      loadMoreWrap.hidden = showing >= matched.length;
+    }
+    if (loadMoreBtn) {
+      const remaining = matched.length - showing;
+      loadMoreBtn.textContent = `Cargar más artículos (${remaining} restantes)`;
+    }
+  }
+
   if (bar) {
     const btns = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-blog-cat]'));
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const chosen = btn.dataset.blogCat || 'Todos';
+        activeCategory = btn.dataset.blogCat || 'Todos';
+        visibleLimit = PAGE_SIZE;
         btns.forEach((b) => {
           const active = b === btn;
           b.setAttribute('aria-selected', String(active));
@@ -122,10 +233,21 @@ const categories = ['Todos', ...Array.from(new Set(posts.map((p) => p.data.categ
           b.classList.toggle('text-on-dark/80', !active);
           b.classList.toggle('border-on-dark/20', !active);
         });
-        cards.forEach((c) => {
-          c.hidden = chosen !== 'Todos' && c.dataset.category !== chosen;
-        });
+        applyFilters();
       });
     });
   }
+
+  searchInput?.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    visibleLimit = PAGE_SIZE;
+    applyFilters();
+  });
+
+  loadMoreBtn?.addEventListener('click', () => {
+    visibleLimit += PAGE_SIZE;
+    applyFilters();
+  });
+
+  applyFilters();
 </script>

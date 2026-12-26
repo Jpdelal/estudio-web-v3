@@ -13,24 +13,30 @@ import { withBase } from '../utils/url';
       class="h-9 w-auto block"
       loading="lazy"
     />
-    <span class="font-mono text-[11px] text-on-light-muted">Respuesta en menos de 1 día hábil</span>
+    <span class="font-mono text-[11px] text-on-light-muted">Directo a correo y WhatsApp</span>
   </div>
 
   <form
     id="diagnostic-form"
-    action={withBase('/gracias')}
-    method="GET"
+    action={withBase('/api/contact.php')}
+    method="POST"
     novalidate
     aria-labelledby="diagnostico-heading"
     class="space-y-4"
   >
+    <!-- Campo antispam oculto -->
+    <div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+      <label for="dg-website">Sitio web</label>
+      <input type="text" id="dg-website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
     <div
       id="form-error-summary"
       role="alert"
       hidden
       class="p-3.5 rounded-lg border border-red-700 bg-red-50 text-xs sm:text-sm text-red-800 font-semibold"
     >
-      Revisa los campos señalados para coordinar tu conversación.
+      Revisa los campos señalados para enviar tu consulta.
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -73,10 +79,25 @@ import { withBase } from '../utils/url';
       </div>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="min-w-0">
+        <label for="dg-telefono" class="block font-mono text-[11px] font-bold uppercase text-on-light mb-1.5">
+          WhatsApp / teléfono
+        </label>
+        <input
+          type="tel"
+          id="dg-telefono"
+          name="telefono"
+          autocomplete="tel"
+          enterkeyhint="next"
+          placeholder="+593 99 000 0000"
+          class="w-full min-h-[46px] px-3.5 py-2.5 text-base rounded-md border border-on-light/20 bg-paper-card text-on-light"
+        />
+      </div>
+
       <div class="min-w-0">
         <label for="dg-empresa" class="block font-mono text-[11px] font-bold uppercase text-on-light mb-1.5">
-          Tu restaurante, cadena u hotel <span aria-hidden="true">*</span>
+          Restaurante, cadena u hotel <span aria-hidden="true">*</span>
         </label>
         <input
           type="text"
@@ -94,7 +115,7 @@ import { withBase } from '../utils/url';
 
       <div class="min-w-0">
         <label for="dg-locales" class="block font-mono text-[11px] font-bold uppercase text-on-light mb-1.5">
-          Cuántos locales manejas
+          Locales activos
         </label>
         <input
           type="text"
@@ -145,9 +166,18 @@ import { withBase } from '../utils/url';
       <p id="err-lopdp" class="text-xs text-red-700 font-semibold mt-1 min-h-[1rem]"></p>
     </div>
 
-    <button type="submit" id="dg-submit" class="btn-vermilion w-full text-sm">
-      Coordinar primera conversación
-    </button>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <button type="submit" id="dg-submit" class="btn-vermilion flex-1 text-sm">
+        Enviar directo a correo
+      </button>
+      <button
+        type="button"
+        id="dg-wa-direct"
+        class="inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-full font-display font-bold text-xs sm:text-sm border-2 border-espresso text-espresso bg-paper-card hover:bg-espresso hover:text-paper transition-colors cursor-pointer"
+      >
+        Enviar por WhatsApp
+      </button>
+    </div>
   </form>
 
   <div
@@ -157,12 +187,12 @@ import { withBase } from '../utils/url';
     hidden
     class="space-y-4 p-5 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-on-light"
   >
-    <p class="font-display font-bold text-base text-emerald-950">
-      ¡Listo! Preparamos el resumen de tu consulta
+    <p id="dg-success-title" class="font-display font-bold text-base text-emerald-950">
+      ¡Listo! Enviamos tu consulta directamente al correo de Management Gourmet
     </p>
-    <p class="text-sm text-emerald-900 leading-relaxed">
-      Para acelerar la coordinación con nuestro equipo en Quito, abre ahora mismo tu mensaje listo
-      en WhatsApp o envíalo por correo corporativo.
+    <p id="dg-success-desc" class="text-sm text-emerald-900 leading-relaxed">
+      Recibirás respuesta en menos de 1 día hábil desde <strong>{SITE.email}</strong>. Si prefieres
+      adelantar la conversación ahora mismo, abre tu resumen en WhatsApp.
     </p>
     <div class="flex flex-wrap gap-3">
       <a
@@ -172,30 +202,40 @@ import { withBase } from '../utils/url';
         rel="noopener noreferrer"
         class="btn-vermilion text-xs sm:text-sm"
       >
-        Abrir resumen en WhatsApp ({SITE.phoneDisplay})
+        Continuar por WhatsApp ({SITE.phoneDisplay})
       </a>
       <a
         id="dg-mailto-confirm"
         href={`mailto:${SITE.email}`}
         class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-full font-display font-bold text-xs border border-on-light/30 text-on-light bg-paper-card"
       >
-        Enviar por correo
+        Abrir en mi app de correo
       </a>
       <button
         type="button"
         id="dg-reset-btn"
         class="min-h-[44px] px-4 py-2 rounded-full font-display font-semibold text-xs text-on-light-muted bg-transparent border border-on-light/20 cursor-pointer"
       >
-        Editar datos
+        Enviar otra consulta
       </button>
     </div>
   </div>
 </div>
 
-<script define:vars={{ whatsappNumber: SITE.whatsappNumber, contactEmail: SITE.email }}>
+<script
+  define:vars={{
+    whatsappNumber: SITE.whatsappNumber,
+    contactEmail: SITE.email,
+    apiEndpoint: withBase('/api/contact.php'),
+  }}
+>
   const form = document.getElementById('diagnostic-form');
   const errorSummary = document.getElementById('form-error-summary');
   const successPanel = document.getElementById('dg-success-panel');
+  const successTitle = document.getElementById('dg-success-title');
+  const successDesc = document.getElementById('dg-success-desc');
+  const submitBtn = document.getElementById('dg-submit');
+  const waDirectBtn = document.getElementById('dg-wa-direct');
   const waConfirm = document.getElementById('dg-whatsapp-confirm');
   const mailtoConfirm = document.getElementById('dg-mailto-confirm');
   const resetBtn = document.getElementById('dg-reset-btn');
@@ -219,16 +259,33 @@ import { withBase } from '../utils/url';
       return valid;
     };
 
+    const buildSummary = (data) => {
+      return [
+        'Hola equipo de Management Gourmet, quiero coordinar una primera conversación:',
+        `Nombre: ${data.get('nombre') || 'Sin indicar'}`,
+        `Correo: ${data.get('correo') || 'Sin indicar'}`,
+        `WhatsApp/Teléfono: ${data.get('telefono') || 'No indicado'}`,
+        `Negocio: ${data.get('empresa') || 'Sin indicar'}`,
+        `Locales: ${data.get('locales') || 'No especificado'}`,
+        `Qué quiero resolver: ${data.get('reto') || 'Diagnóstico general'}`,
+      ].join('\n');
+    };
+
     fields.forEach((cfg) => {
       const el = document.getElementById(cfg.id);
       if (!el) return;
       let touched = false;
-      el.addEventListener('blur', () => { if (touched) validateField(cfg); });
+      el.addEventListener('blur', () => {
+        if (touched) validateField(cfg);
+      });
       el.addEventListener('input', () => {
         touched = true;
         if (el.getAttribute('aria-invalid') === 'true') validateField(cfg);
       });
-      el.addEventListener('change', () => { touched = true; validateField(cfg); });
+      el.addEventListener('change', () => {
+        touched = true;
+        validateField(cfg);
+      });
     });
 
     window.addEventListener('mg:prefill-diagnostic', (event) => {
@@ -242,7 +299,13 @@ import { withBase } from '../utils/url';
       document.getElementById('dg-nombre')?.focus({ preventScroll: true });
     });
 
-    form.addEventListener('submit', (e) => {
+    waDirectBtn?.addEventListener('click', () => {
+      const data = new FormData(form);
+      const text = buildSummary(data);
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    });
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       let firstInvalid = null;
       fields.forEach((cfg) => {
@@ -256,26 +319,68 @@ import { withBase } from '../utils/url';
       if (errorSummary) errorSummary.hidden = true;
 
       const data = new FormData(form);
-      const summaryLines = [
-        'Hola equipo de Management Gourmet, quiero coordinar una primera conversación:',
-        `Nombre: ${data.get('nombre')}`,
-        `Correo: ${data.get('correo')}`,
-        `Negocio: ${data.get('empresa')}`,
-        `Locales: ${data.get('locales')}`,
-        `Qué quiero resolver: ${data.get('reto')}`,
-      ].join('\n');
+      const payload = {
+        nombre: String(data.get('nombre') || ''),
+        correo: String(data.get('correo') || ''),
+        telefono: String(data.get('telefono') || ''),
+        empresa: String(data.get('empresa') || ''),
+        locales: String(data.get('locales') || ''),
+        reto: String(data.get('reto') || ''),
+        lopdp: Boolean(data.get('lopdp')),
+        website: String(data.get('website') || ''),
+      };
 
+      const summaryLines = buildSummary(data);
       if (waConfirm) waConfirm.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summaryLines)}`;
       if (mailtoConfirm) {
         mailtoConfirm.href = `mailto:${contactEmail}?subject=${encodeURIComponent(
-          `Consulta Management Gourmet: ${data.get('empresa')}`
+          `Consulta Management Gourmet: ${payload.empresa}`
         )}&body=${encodeURIComponent(summaryLines)}`;
+      }
+
+      if (submitBtn) {
+        submitBtn.setAttribute('disabled', 'true');
+        submitBtn.textContent = 'Enviando a correo...';
+      }
+
+      let serverDelivered = false;
+      try {
+        const res = await fetch(apiEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const json = await res.json();
+          serverDelivered = Boolean(json && json.ok);
+        }
+      } catch {
+        serverDelivered = false;
+      } finally {
+        if (submitBtn) {
+          submitBtn.removeAttribute('disabled');
+          submitBtn.textContent = 'Enviar directo a correo';
+        }
+      }
+
+      if (successTitle && successDesc) {
+        if (serverDelivered) {
+          successTitle.textContent = '¡Listo! Tu consulta llegó directo a ecuador@managementgourmet.com';
+          successDesc.innerHTML =
+            'Recibirás respuesta en menos de 1 día hábil. Si prefieres agilizar la conversación ahora mismo, abre tu mensaje prellenado en WhatsApp.';
+        } else {
+          successTitle.textContent = 'Resumen listo para enviar por WhatsApp o correo';
+          successDesc.innerHTML =
+            'En esta vista previa estática el envío automático por servidor PHP está pausado (se activa automáticamente al subir a SiteGround). Usa cualquiera de estos dos botones con tu mensaje ya redactado:';
+        }
       }
 
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'diagnostic_form_submit',
-        locations_input: String(data.get('locales') || ''),
+        delivery_channel: serverDelivered ? 'siteground_php_mail' : 'preview_fallback',
+        locations_input: payload.locales,
       });
 
       form.hidden = true;

@@ -1,7 +1,7 @@
 ---
 title: "Tu plato más vendido puede ser el que menos ganancia te deja"
 description: "Cómo revisar tu carta con números claros para saber qué platos sostienen el restaurante, cuáles ajustar en porción o precio y cómo vender más de lo que sí rinde."
-category: "Rentabilidad y carta"
+category: "Operación y rentabilidad"
 pubDate: 2026-10-29
 readTime: "5 min de lectura"
 author: "Juan Pablo Del Alcázar Ponce"

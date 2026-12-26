@@ -1,7 +1,7 @@
 ---
 title: "Por qué las cadenas pierden plata antes del cierre de mes y cómo la IA avisa a tiempo"
 description: "Cómo pasar de descubrir pérdidas el día 5 del mes siguiente a recibir alertas claras cada mañana sobre compras, porciones y mermas por local."
-category: "IA y datos"
+category: "Tecnología e IA"
 pubDate: 2026-11-18
 readTime: "4 min de lectura"
 author: "Juan Pablo Del Alcázar Ponce"

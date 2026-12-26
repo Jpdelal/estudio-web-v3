@@ -1,0 +1,41 @@
+name: Publicar Management Gourmet en SiteGround
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_SITEGROUND_AUTO_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: src/package-lock.json
+
+      - name: Instalar dependencias y compilar sitio
+        working-directory: src
+        run: |
+          npm ci
+          ASTRO_BASE=/ npm run build
+
+      - name: Subir archivos compilados a SiteGround vía FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.SITEGROUND_FTP_SERVER }}
+          username: ${{ secrets.SITEGROUND_FTP_USERNAME }}
+          password: ${{ secrets.SITEGROUND_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./src/dist/
+          server-dir: /public_html/
+          dangerous-clean-slate: false
