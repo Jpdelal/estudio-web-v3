@@ -42,41 +42,40 @@ const baseUrl = import.meta.env.BASE_URL || '/';
         aria-hidden="true"
       ></div>
 
-      <div class="relative z-10 w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end py-6 lg:py-12">
-        <div class="lg:col-span-7 min-w-0 space-y-4 lg:space-y-5">
+      <div class="relative z-10 w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end pt-4 pb-16 lg:py-12">
+        <div class="lg:col-span-7 min-w-0 space-y-3.5 lg:space-y-5">
           <span class="eyebrow-line text-vermilion-bright">
-            Restaurantes, hoteles y cadenas · Desde 2005 con respaldo de Mentinno
+            Consultoría para restaurantes, hoteles y cadenas · Desde 2005
           </span>
-          <h1 class="text-[clamp(1.9rem,5vw,4.35rem)] font-bold text-on-dark leading-[1.06] max-w-[15ch]">
-            Tu salón se llena cada noche. Tu <span class="text-vermilion-bright">ganancia</span> debería notarlo.
+          <h1 class="text-[clamp(1.85rem,4.9vw,4.15rem)] font-bold text-on-dark leading-[1.07] max-w-[16ch]">
+            Hacemos más <span class="text-vermilion-bright">rentable</span> y ordenado tu restaurante, hotel o cadena.
           </h1>
-          <p class="text-sm sm:text-base lg:text-lg text-on-dark/80 max-w-xl leading-relaxed">
-            Un chef mejora el plato. Una agencia llena las mesas. Nosotros nos sentamos contigo
-            para ordenar cocina, compras, servicio, marketing y datos para que el esfuerzo diario
-            se quede en tu bolsillo.
+          <p class="text-sm sm:text-base lg:text-lg text-on-dark/85 max-w-xl leading-relaxed">
+            Acompañamos a dueños y gerentes en cocina, costos, servicio, marketing e IA para vender
+            mejor, cuidar la utilidad y crecer con control. Respaldo de Mentinno y New Media LATAM.
           </p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href={withBase('/#diagnostico')} class="btn-vermilion text-sm">
-              Pedir una primera conversación
+              Agendar diagnóstico
             </a>
             <a href={withBase('/#calculadora')} class="btn-ghost-dark text-sm">
-              Ver cuánto dinero se escapa hoy
+              Calcular ahorro estimado
             </a>
           </div>
           <p class="font-mono text-xs text-on-dark/70">
-            ↓ Desliza despacio y recorre una noche real en 3 actos
+            ↓ Desliza para ver cómo cambia tu jornada con números claros
           </p>
         </div>
 
         <aside
-          class="lg:col-span-5 min-w-0 bg-ground/85 backdrop-blur-md border border-vermilion/40 border-t-[3px] border-t-vermilion rounded-xl p-4 sm:p-6"
+          class="lg:col-span-5 min-w-0 bg-ground/88 backdrop-blur-md border border-vermilion/40 border-t-[3px] border-t-vermilion rounded-xl p-4 sm:p-6 pr-12 sm:pr-6"
           aria-live="polite"
         >
-          <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
             <span id="story-act" class="font-mono text-[11px] font-bold uppercase tracking-wider text-vermilion-bright">
-              Acto 1 · El esfuerzo
+              Durante el servicio
             </span>
-            <div class="flex gap-1" role="group" aria-label="Los 3 actos de una jornada">
+            <div class="flex gap-1" role="group" aria-label="Momentos de una jornada">
               <button type="button" data-hero-stage="0" class="hero-dot px-2 py-1 rounded font-mono text-[11px] font-bold bg-vermilion text-on-vermilion border border-vermilion cursor-pointer">19:30</button>
               <button type="button" data-hero-stage="1" class="hero-dot px-2 py-1 rounded font-mono text-[11px] text-on-dark/75 border border-on-dark/20 bg-transparent cursor-pointer">23:15</button>
               <button type="button" data-hero-stage="2" class="hero-dot px-2 py-1 rounded font-mono text-[11px] text-on-dark/75 border border-on-dark/20 bg-transparent cursor-pointer">08:00</button>
@@ -86,11 +85,11 @@ const baseUrl = import.meta.env.BASE_URL || '/';
             19:30
           </div>
           <h2 id="story-title" class="font-display font-bold text-base sm:text-lg text-on-dark mb-1.5">
-            Todo lleno, pero sin respiro
+            El salón está lleno y el ritmo no baja
           </h2>
-          <p id="story-desc" class="text-xs sm:text-sm text-on-dark/78 leading-relaxed mb-3.5">
-            Las mesas están copadas, los pedidos no paran y tu equipo corre sin pausa. Desde afuera
-            el negocio es un éxito total.
+          <p id="story-desc" class="text-xs sm:text-sm text-on-dark/80 leading-relaxed mb-3.5">
+            Salen pedidos sin parar y tu equipo hace todo lo posible por cumplir. A simple vista el
+            día marcha muy bien.
           </p>
           <div class="h-1 bg-on-dark/15 rounded-full overflow-hidden">
             <div id="story-fill" class="h-full w-1/3 bg-gradient-to-r from-vermilion to-vermilion-bright transition-all duration-300"></div>
@@ -109,7 +108,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
       <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
         <h2 class="text-2xl sm:text-3xl font-bold text-on-vermilion max-w-xl">
-          Marcas reales que confían su negocio a nuestro equipo desde 2005
+          Restaurantes, hoteles y cadenas que han trabajado con nosotros
         </h2>
         <span class="font-mono text-xs font-bold uppercase tracking-widest text-on-vermilion/80">
           Ecuador · México · Latinoamérica
@@ -131,13 +130,13 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   <section id="segmentos" class="bg-gradient-to-b from-ground to-espresso py-20 sm:py-28">
     <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-6 min-w-0">
-        <span class="eyebrow-line text-vermilion-bright">Según el negocio que diriges</span>
+        <span class="eyebrow-line text-vermilion-bright">Acompañamiento según tu operación</span>
         <h2 class="text-3xl sm:text-5xl font-bold text-on-dark mt-3 mb-3">
-          Cada cocina pierde plata por una razón distinta
+          Cada negocio gastronómico tiene retos distintos
         </h2>
         <p class="text-sm sm:text-base text-on-dark/75 max-w-lg">
-          Elige el tipo de operación que manejas para ver qué ordenamos contigo y qué tranquilidad
-          recuperas en tu día a día.
+          Selecciona tu tipo de operación para ver en qué áreas te apoyamos y qué cambia en tu
+          trabajo diario.
         </p>
 
         <div
@@ -179,7 +178,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
               Varios locales bajo el mismo estándar
             </span>
             <p id="seg-caption" class="text-sm text-on-dark font-medium">
-              Sabes al día cuál local gana, cuál se desvía y por qué, sin esperar el cierre de mes.
+              Sabes al día cuál local cumple metas, cuál se desvía y por qué, sin esperar fin de mes.
             </p>
           </figcaption>
         </figure>
@@ -234,13 +233,13 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 
     <div class="relative z-10 w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
       <div class="lg:col-span-6 min-w-0 space-y-5">
-        <span class="eyebrow-line text-vermilion-bright">Haz la cuenta rápida de tu negocio</span>
+        <span class="eyebrow-line text-vermilion-bright">Calculadora rápida de margen</span>
         <h2 class="text-3xl sm:text-5xl font-bold text-on-dark">
-          Cuánto dinero se escapa en silencio cada año
+          ¿Cuánto podrías ahorrar ordenando compras, mermas y carta?
         </h2>
         <p class="text-sm sm:text-base text-on-dark/78 max-w-lg">
-          Mueve las barras con los números aproximados de tu operación. Verás al instante cuánto
-          podrías recuperar y en qué tres puntos suele irse ese dinero.
+          Ajusta los datos aproximados de tu operación. Verás una referencia clara del ahorro anual
+          y los tres puntos donde suele concentrarse la diferencia.
         </p>
 
         <div class="space-y-5 pt-2">
@@ -262,7 +261,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 
           <div>
             <div class="flex justify-between items-baseline gap-3 mb-1.5">
-              <label for="sl-desvio" class="text-sm font-semibold text-on-dark">Pérdida estimada entre mermas, porciones y compras</label>
+              <label for="sl-desvio" class="text-sm font-semibold text-on-dark">Desvío estimado entre mermas, porciones y compras</label>
               <span id="val-desvio" class="mono-num text-sm sm:text-base font-bold text-vermilion-bright whitespace-nowrap shrink-0">4,5%</span>
             </div>
             <input type="range" id="sl-desvio" min="2" max="10" step="0.5" value="4.5" class="w-full accent-vermilion-bright cursor-pointer" />
@@ -272,16 +271,16 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 
       <div class="lg:col-span-6 min-w-0 bg-ground/88 backdrop-blur-md border border-vermilion/45 rounded-2xl p-5 sm:p-7" aria-live="polite">
         <span class="font-mono text-[11px] uppercase tracking-wider text-on-dark/70">
-          Dinero que podrías recuperar al año
+          Ahorro anual estimado
         </span>
         <div id="roi-annual" class="mono-num text-4xl sm:text-6xl font-bold text-vermilion-bright tracking-tight my-1.5">
           $97.200
         </div>
         <p class="mono-num text-sm text-on-dark">
-          Son cerca de <strong id="roi-monthly" class="text-vermilion-bright">$8.100 cada mes</strong> que hoy no llegan a tu bolsillo.
+          Equivale a unos <strong id="roi-monthly" class="text-vermilion-bright">$8.100 cada mes</strong> en costos que hoy se pueden corregir.
         </p>
 
-        <div class="mt-5 pt-4 border-t border-on-dark/15 space-y-3.5" aria-label="Desglose visual de la fuga mensual">
+        <div class="mt-5 pt-4 border-t border-on-dark/15 space-y-3.5" aria-label="Desglose visual del ahorro mensual">
           <div>
             <div class="flex justify-between items-baseline gap-2 text-xs mb-1">
               <span class="text-on-dark/75">1. Compras y alzas de proveedores sin aviso</span>
@@ -312,7 +311,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
         </div>
 
         <button type="button" id="send-roi-btn" class="btn-vermilion w-full mt-6 text-sm">
-          Revisar estos 4 locales en una llamada
+          Revisar estos 4 locales con un consultor
         </button>
       </div>
     </div>
@@ -323,9 +322,9 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
         <div class="lg:col-span-7 min-w-0">
-          <span class="eyebrow-line text-vermilion-bright">Tecnología que te avisa · Decisiones siempre tuyas</span>
+          <span class="eyebrow-line text-vermilion-bright">Datos claros y acompañamiento directo</span>
           <h2 class="text-3xl sm:text-5xl font-bold text-on-dark mt-3">
-            El sistema te avisa a tiempo. <span class="text-vermilion-bright">Tú decides</span> qué cambiar.
+            Tú decides hasta dónde te apoyas en <span class="text-vermilion-bright">datos y en nuestro equipo</span>
           </h2>
         </div>
         <div class="lg:col-span-5 min-w-0 bg-ground/50 border border-on-dark/15 rounded-xl p-4">
@@ -406,7 +405,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
         <div class="max-w-2xl">
           <span class="eyebrow-line text-vermilion-bright">Blog y guías prácticas</span>
           <h2 class="text-3xl sm:text-5xl font-bold text-on-dark mt-3">
-            Lo que vemos cada semana en cocinas, hoteles y cadenas
+            Artículos prácticos sobre gestión, marketing y servicio
           </h2>
         </div>
         <a href={withBase('/blog')} class="btn-ghost-dark text-sm">
@@ -461,12 +460,12 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   <section id="faq" class="bg-gradient-to-b from-espresso to-ground py-20 sm:py-24 border-b border-on-dark/15">
     <div class="w-[min(1240px,100%-clamp(2rem,6vw,5rem))] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
       <div class="lg:col-span-5 min-w-0 space-y-3 reveal-up">
-        <span class="eyebrow-line text-vermilion-bright">Antes de conversar</span>
+        <span class="eyebrow-line text-vermilion-bright">Dudas habituales</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-on-dark">
-          Lo que conviene preguntar desde el principio
+          Preguntas frecuentes
         </h2>
         <p class="text-sm sm:text-base text-on-dark/75">
-          Respuestas claras y sin letras pequeñas sobre cómo acompañamos a tu equipo.
+          Respuestas directas sobre cómo trabajamos, en qué países operamos y cómo empezar.
         </p>
       </div>
 
@@ -511,22 +510,22 @@ const baseUrl = import.meta.env.BASE_URL || '/';
       <div class="lg:col-span-5 min-w-0 space-y-4">
         <span class="eyebrow-line text-vermilion-bright">Quito y Latinoamérica · Desde 2005</span>
         <h2 id="diagnostico-heading" class="text-3xl sm:text-5xl font-bold text-on-dark">
-          Hablemos sin rodeos sobre los números de tu negocio
+          Conversemos sobre tu restaurante, hotel o cadena
         </h2>
         <p class="text-sm sm:text-base text-on-dark/80 leading-relaxed">
-          Trabajo dirigido por <strong class="text-on-dark">{SITE.director}</strong> (docente de
+          Equipo dirigido por <strong class="text-on-dark">{SITE.director}</strong> (docente de
           posgrados en la USFQ), con el respaldo de <strong class="text-on-dark">Mentinno</strong> y{' '}
           <strong class="text-on-dark">New Media LATAM</strong> (Google Partner).
         </p>
         <ul class="space-y-2 text-sm text-on-dark/78 pt-1">
-          <li class="flex gap-2.5"><span class="text-vermilion-bright font-bold">•</span><span>No entregamos informes eternos que terminan guardados en un cajón.</span></li>
-          <li class="flex gap-2.5"><span class="text-vermilion-bright font-bold">•</span><span>No somos un curso genérico: nos sentamos sobre tus números reales.</span></li>
-          <li class="flex gap-2.5"><span class="text-vermilion-bright font-bold">•</span><span>Medimos todo desde el día uno para que cada paso se pague solo.</span></li>
+          <li class="flex gap-2.5"><span class="text-vermilion-bright font-bold">•</span><span>Trabajamos directamente sobre tus ventas, recetas, compras y servicio actual.</span></li>
+          <li class="flex gap-2.5"><span class="text-vermilion-bright font-bold">•</span><span>Definimos metas medibles desde el inicio y probamos en un local o área piloto.</span></li>
+          <li class="flex gap-2.5"><span class="text-vermilion-bright font-bold">•</span><span>Acompañamos a tu equipo en la implementación para que las mejoras se mantengan.</span></li>
         </ul>
         <div class="pt-2">
           <a
             href={`https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
-              'Hola equipo de Management Gourmet, quisiera coordinar una primera conversación sobre mi negocio.'
+              'Hola equipo de Management Gourmet, quiero agendar un diagnóstico para mi negocio.'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -561,27 +560,27 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   const cleanBase = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;
   const asset = (p) => `${cleanBase}${p.startsWith('/') ? p : '/' + p}`;
 
-  // 1. Historia de 3 actos ligada al scroll
+  // 1. Tres momentos de una jornada real ligados al scroll
   const HERO_STAGES = [
     {
-      act: 'Acto 1 · El esfuerzo',
+      act: 'Durante el servicio',
       clock: '19:30',
-      title: 'Todo lleno, pero sin respiro',
-      desc: 'Las mesas están copadas, los pedidos no paran y tu equipo corre sin pausa. Desde afuera el negocio es un éxito total.',
+      title: 'El salón está lleno y el ritmo no baja',
+      desc: 'Salen pedidos sin parar y tu equipo hace todo lo posible por cumplir. A simple vista el día marcha muy bien.',
       pct: '33%',
     },
     {
-      act: 'Acto 2 · La fuga silenciosa',
+      act: 'Al cerrar el día',
       clock: '23:15',
-      title: 'La plata se escapa sin avisarte',
-      desc: 'En un local se sirvió de más, un proveedor subió precios y tu plato más pedido casi no deja ganancia. Nadie avisa hoy: te enteras cuando el mes ya cerró.',
+      title: 'Los números no reflejan tanto esfuerzo',
+      desc: 'Un proveedor subió precios sin aviso, hubo merma en cocina y varios platos muy pedidos dejan poco margen. Sin control diario, uno se entera al cerrar el mes.',
       pct: '67%',
     },
     {
-      act: 'Acto 3 · Tú al mando',
+      act: 'Al empezar la mañana',
       clock: '08:00',
-      title: 'Claridad antes de abrir puertas',
-      desc: 'En una sola lectura sabes qué ajustar hoy, qué local necesita apoyo y cuánto dinero real queda en tu bolsillo para crecer en paz.',
+      title: 'Decisiones claras antes de abrir',
+      desc: 'Revisas en cinco minutos qué local necesita ajuste, cuánto costó cada plato y qué acciones tomar hoy para cuidar tu utilidad.',
       pct: '100%',
     },
   ];
@@ -769,7 +768,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     document.getElementById('bar-compras').style.width = `${pCompras}%`;
     document.getElementById('bar-mermas').style.width = `${pMermas}%`;
     document.getElementById('bar-carta').style.width = `${pCarta}%`;
-    document.getElementById('send-roi-btn').textContent = `Revisar ${loc === 1 ? 'este local' : `estos ${loc} locales`} en una llamada`;
+    document.getElementById('send-roi-btn').textContent = `Revisar ${loc === 1 ? 'este local' : `estos ${loc} locales`} con un consultor`;
   }
   [slLocales, slVenta, slDesvio].forEach((el) => el?.addEventListener('input', updateRoi));
   updateRoi();
@@ -784,7 +783,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
       new CustomEvent('mg:prefill-diagnostic', {
         detail: {
           locales: loc === 1 ? '1 local' : `${loc} locales`,
-          prompt: `Tengo ${loc === 1 ? '1 local' : `${loc} locales`} (venta promedio ${ventaTxt}/mes) y estimo una fuga cercana a ${annualTxt} al año. Quisiera revisar por dónde empezar.`,
+          prompt: `Manejo ${loc === 1 ? '1 local' : `${loc} locales`} (venta promedio ${ventaTxt}/mes) y la calculadora estima un ahorro potencial de ${annualTxt} al año. Quisiera agendar un diagnóstico.`,
         },
       })
     );

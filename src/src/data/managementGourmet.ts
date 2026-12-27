@@ -7,7 +7,7 @@ export const SITE = {
 export const NAV_LINKS = [
   { label: 'Tu negocio', href: '/#segmentos' },
   { label: 'Servicios', href: '/#servicios' },
-  { label: 'Dónde se va la plata', href: '/#calculadora' },
+  { label: 'Calculadora', href: '/#calculadora' },
   { label: 'Cómo trabajamos', href: '/#control' },
   { label: 'Blog', href: '/blog' },
 ];
@@ -49,91 +49,91 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'operaciones-rentabilidad',
     category: 'operacion',
-    categoryLabel: 'Operación y ganancia',
+    categoryLabel: 'Operación y margen',
     title: 'Operaciones, carta y rentabilidad',
-    tagline: 'Que cada plato que sale de cocina deje la utilidad que debería.',
+    tagline: 'Ordenamos recetas, compras, mermas y precios para que la venta se refleje en utilidad.',
     whenYouNeedIt:
-      'Cuando tus mesas se llenan, el equipo trabaja al límite, pero al cerrar el mes la ganancia no cuadra.',
+      'Cuando vendes bien cada semana, pero al revisar el balance mensual la ganancia queda por debajo de lo esperado.',
     deliverables: [
-      'Costeo real por receta y pesaje en cocina',
-      'Rediseño de carta para vender más de los platos que sí rinden',
-      'Control sencillo de mermas, inventarios y compras a proveedores',
+      'Costeo exacto por receta, gramajes y control en cocina',
+      'Revisión de carta para destacar los platos con mejor margen',
+      'Rutina sencilla de inventarios, mermas y control de compras',
     ],
     photo: '/images/mg_pillar_operations.jpg',
     photoAlt: 'Dueño y chef revisando carta e ingredientes en cocina real',
     partnerBadge: 'Management Gourmet',
     diagnosticPrompt:
-      'Quiero ordenar operaciones, costos de recetas, mermas y rentabilidad de mi carta.',
+      'Quiero revisar operaciones, costos de recetas, mermas y rentabilidad de mi carta.',
   },
   {
     id: 'ia-agentes-automatizacion',
     category: 'ia_datos',
-    categoryLabel: 'IA e investigación',
-    title: 'IA, agentes y automatización práctica',
-    tagline: 'Que la tecnología haga lo repetitivo y tu equipo atienda personas.',
+    categoryLabel: 'IA y datos',
+    title: 'IA, alertas diarias y automatización',
+    tagline: 'Herramientas simples que te avisan a tiempo y le quitan trabajo manual a tu equipo.',
     whenYouNeedIt:
-      'Cuando descubres los desvíos recién el día 5 del mes siguiente o pierdes horas cruzando hojas de Excel.',
+      'Cuando te enteras de un problema de costos al cerrar el mes o pierdes horas cruzando hojas de Excel.',
     deliverables: [
-      'Alertas automáticas cada mañana sobre alzas de insumos y mermas por local',
-      'Agentes de IA para reservas, consultas repetitivas y reportes diarios',
-      'Tableros claros en tu celular sin sistemas complicados',
+      'Alertas cada mañana sobre alzas de insumos y mermas por local',
+      'Asistentes de IA para reservas, preguntas frecuentes y reportes diarios',
+      'Tableros claros en tu celular con ventas, costos y cumplimiento',
     ],
     photo: '/images/mg_pillar_data_ai.jpg',
-    photoAlt: 'Escritorio directivo con tablero en naranja brasa mirando el salón',
+    photoAlt: 'Escritorio directivo con tablero mirando el salón',
     partnerBadge: 'Respaldo Mentinno IA',
     diagnosticPrompt:
-      'Me interesa implementar alertas automáticas, tableros claros o agentes de IA en mi negocio.',
+      'Me interesa activar alertas diarias, tableros claros o asistentes de IA en mi negocio.',
   },
   {
     id: 'investigacion-clientes-mercado',
     category: 'ia_datos',
-    categoryLabel: 'IA e investigación',
+    categoryLabel: 'IA y datos',
     title: 'Investigación de mercado y clientes',
-    tagline: 'Saber quién sostiene tu negocio, qué valora y quién dejó de venir.',
+    tagline: 'Datos reales de tus comensales y de tu zona antes de cambiar precios o invertir.',
     whenYouNeedIt:
-      'Antes de cambiar precios, lanzar un nuevo plato, abrir en otra zona o entender por qué bajó la frecuencia.',
+      'Antes de ajustar tu carta, lanzar un nuevo concepto, abrir en otro sector o averiguar por qué bajaron las visitas.',
     deliverables: [
-      'Estudios de mercado, competencia local y disposición real de pago',
-      'Análisis de clientes frecuentes, ticket promedio y motivos de fuga',
-      'Evaluación de demanda por zonas y horarios antes de invertir',
+      'Estudio de competencia local, precios y comportamiento de consumo',
+      'Análisis de clientes frecuentes, consumo promedio y motivos de pérdida',
+      'Evaluación de demanda por horarios y ubicaciones antes de abrir',
     ],
     photo: '/images/mg_card_kitchen_precision.jpg',
-    photoAlt: 'Cobre, hierro fundido y piedra pizarra reflejando precisión',
+    photoAlt: 'Cobre, hierro fundido y piedra pizarra en cocina',
     partnerBadge: 'Management Gourmet + Mentinno',
     diagnosticPrompt:
-      'Necesito investigación de mercado, precios o análisis profundo de mis clientes.',
+      'Necesito un estudio de mercado, precios o análisis de mis clientes.',
   },
   {
     id: 'mystery-shopping',
     category: 'experiencia',
-    categoryLabel: 'Experiencia y hoteles',
+    categoryLabel: 'Servicio y hoteles',
     title: 'Mystery shopping y auditoría de servicio',
-    tagline: 'Ver lo que vive tu cliente un martes por la noche cuando no estás presente.',
+    tagline: 'Evaluaciones incógnitas para ver cómo atienden a tus clientes cuando no estás en el local.',
     whenYouNeedIt:
-      'Cuando quieres cuidar la consistencia entre locales o elevar la experiencia real en restaurantes y hoteles.',
+      'Cuando manejas varios turnos o sucursales y necesitas cuidar que el servicio y la comida salgan igual siempre.',
     deliverables: [
       'Visitas incógnitas planificadas a sala, barra, delivery y salones de hotel',
-      'Medición objetiva de tiempos, presentación, sabor y venta sugerida',
-      'Plan corto de entrenamiento para jefes de sala y meseros',
+      'Informe objetivo de tiempos, presentación, sabor y venta sugerida',
+      'Capacitación práctica para jefes de sala y meseros sobre los hallazgos',
     ],
     photo: '/images/mg_scene_hotel_table.jpg',
     photoAlt: 'Comedor de hotel boutique preparado antes del servicio nocturno',
     partnerBadge: 'Management Gourmet',
     diagnosticPrompt:
-      'Quiero implementar un programa de mystery shopping y evaluación real de servicio.',
+      'Quiero implementar visitas incógnitas (mystery shopping) y evaluación de servicio.',
   },
   {
     id: 'hoteles-catering',
     category: 'experiencia',
-    categoryLabel: 'Experiencia y hoteles',
+    categoryLabel: 'Servicio y hoteles',
     title: 'Hoteles, alimentos y bebidas y catering',
-    tagline: 'Que cada desayuno, bar y banquete aporte ganancia y prestigio.',
+    tagline: 'Control separado para que desayunos, bares, restaurantes y banquetes aporten utilidad.',
     whenYouNeedIt:
-      'Cuando el área de comidas del hotel se percibe como gasto fijo o cada evento se cotiza a ojo.',
+      'Cuando el área de alimentos del hotel opera como un gasto fijo o los eventos se cotizan sin saber el margen real.',
     deliverables: [
-      'Números separados por punto de venta (desayunos, bar, restaurante, salones)',
-      'Plantillas ágiles de cotización con personal, montaje y logística reales',
-      'Estrategia para convertir clientes de eventos en convenios corporativos fijos',
+      'Estado de resultados claro por área (desayunos, bar, restaurante y eventos)',
+      'Plantillas rápidas de cotización con personal, montaje y logística reales',
+      'Plan comercial para atraer eventos corporativos y convenios fijos',
     ],
     photo: '/images/mg_scene_hotel_table.jpg',
     photoAlt: 'Salón de hotel boutique con iluminación cálida',
@@ -146,35 +146,35 @@ export const SERVICES: ServiceItem[] = [
     category: 'crecimiento',
     categoryLabel: 'Marketing y expansión',
     title: 'Marketing gastronómico, CRM y pauta',
-    tagline: 'Llenar las mesas que te convienen en los horarios que te faltan.',
+    tagline: 'Campañas enfocadas en atraer comensales en los días y horarios donde te faltan mesas.',
     whenYouNeedIt:
-      'Cuando tu operación ya está ordenada y quieres atraer clientes rentables sin quemar presupuesto en anuncios vacíos.',
+      'Cuando tu cocina y tu servicio están listos y buscas aumentar reservas y visitas recurrentes con inversión medible.',
     deliverables: [
-      'Campañas en Google y redes enfocadas en reservas y visitas reales',
-      'Programas de clientes frecuentes y reactivación por WhatsApp y correo',
-      'Contenido y comunicación que destacan tus platos con mayor margen',
+      'Pauta en Google, Instagram y TikTok medida por reservas y pedidos',
+      'Base de clientes y reactivación periódica por WhatsApp y correo',
+      'Comunicación visual y promociones enfocadas en tus platos más rentables',
     ],
     photo: '/images/mg_pillar_expansion.jpg',
-    photoAlt: 'Comedor lleno y próspero durante el servicio nocturno',
+    photoAlt: 'Comedor lleno durante el servicio nocturno',
     partnerBadge: 'New Media · Google Partner',
     diagnosticPrompt:
-      'Quiero trabajar marketing gastronómico, CRM y campañas con foco en mesas rentables.',
+      'Quiero trabajar marketing gastronómico, CRM y campañas para aumentar reservas y ventas.',
   },
   {
     id: 'franquicias-expansion',
     category: 'crecimiento',
     categoryLabel: 'Marketing y expansión',
-    title: 'Franquicias y expansión multilocal',
-    tagline: 'Abrir más locales sin que se caiga la calidad ni la ganancia.',
+    title: 'Franquicias y apertura de sucursales',
+    tagline: 'Procesos, manuales y números claros para abrir nuevos locales sin perder la calidad.',
     whenYouNeedIt:
-      'Cuando tu primer o segundo local funciona bien y quieres crecer sin improvisar ni perder el control.',
+      'Cuando tu negocio ya funciona bien y quieres crecer a nuevas sucursales o vender franquicias con orden.',
     deliverables: [
-      'Manuales claros de cocina, compras, servicio y control diario',
-      'Modelo financiero y caso de inversión por cada nueva apertura',
-      'Estructuración comercial y legal de franquicia lista para replicar',
+      'Manuales operativos claros de cocina, compras, servicio y supervisión',
+      'Proyección financiera y retorno estimado para cada nueva apertura',
+      'Modelo comercial y operativo listo para replicar como franquicia',
     ],
     photo: '/images/mg_card_multiunit_bar.jpg',
-    photoAlt: 'Barra contemporánea de cadena gastronómica con lámparas de cobre',
+    photoAlt: 'Barra contemporánea de cadena gastronómica con lámparas cálidas',
     partnerBadge: 'Management Gourmet',
     diagnosticPrompt:
       'Quiero preparar mi marca para abrir nuevos locales o estructurar franquicias.',
@@ -182,21 +182,21 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'proyectos-acompanamiento',
     category: 'operacion',
-    categoryLabel: 'Operación y ganancia',
-    title: 'Proyectos a medida y dirección 1 a 1',
-    tagline: 'Acompañamiento directo para aperturas, relanzamientos y decisiones clave.',
+    categoryLabel: 'Operación y margen',
+    title: 'Proyectos nuevos y dirección 1 a 1',
+    tagline: 'Acompañamiento directo en aperturas, relanzamientos y decisiones estratégicas.',
     whenYouNeedIt:
-      'Cuando vas a abrir un concepto desde cero, reestructurar un grupo o necesitas un socio de criterio en tu directorio.',
+      'Cuando vas a lanzar un restaurante desde cero, reestructurar un grupo o necesitas criterio externo en tu directorio.',
     deliverables: [
-      'Concepto de negocio, viabilidad financiera y proyección realista antes de invertir',
-      'Acompañamiento presencial y remoto durante el arranque o transformación',
-      'Sesiones directivas periódicas con Juan Pablo Del Alcázar Ponce',
+      'Validación del concepto, inversión inicial y punto de equilibrio antes de abrir',
+      'Seguimiento presencial y remoto durante el arranque o relanzamiento',
+      'Sesiones periódicas de directorio con Juan Pablo Del Alcázar Ponce',
     ],
     photo: '/images/mg_scene_quito_dusk.jpg',
     photoAlt: 'Terraza ejecutiva con vista a Quito al anochecer',
     partnerBadge: 'Dirección ejecutiva',
     diagnosticPrompt:
-      'Tengo un proyecto nuevo, relanzamiento o necesito acompañamiento directivo 1 a 1.',
+      'Tengo un proyecto nuevo, relanzamiento o busco acompañamiento directivo 1 a 1.',
   },
 ];
 
@@ -204,7 +204,7 @@ export const PROJECT_TRACKS = [
   {
     type: 'Cadenas y franquicias internacionales',
     brands: "Krispy Kreme México · Crepes & Waffles · Applebee's · TGI Fridays",
-    scope: 'Estándares de servicio, investigación de experiencia, analítica y marketing de resultados.',
+    scope: 'Estándares de servicio, investigación de experiencia, analítica y marketing medible.',
   },
   {
     type: 'Restaurantes emblemáticos y grupos locales',
@@ -220,23 +220,23 @@ export const PROJECT_TRACKS = [
 
 export const FAQS = [
   {
-    question: '¿En qué se diferencia Management Gourmet de un chef asesor o una agencia normal?',
+    question: '¿En qué se diferencia Management Gourmet de un asesor de cocina o una agencia de publicidad?',
     answer:
-      'Un chef mejora el plato y una agencia atrae tráfico. Nosotros conectamos cocina, atención en mesa, números claros, datos e IA de Mentinno y marketing de New Media bajo un solo equipo para que el resultado se note en tu cuenta bancaria.',
+      'Integramos en un mismo plan la parte financiera y operativa de cocina, la calidad del servicio en mesa, la analítica e IA con Mentinno y las campañas digitales con New Media. Así no tienes proveedores sueltos trabajando cada uno por su lado.',
   },
   {
     question: '¿Trabajan solo en Ecuador o también en otros países?',
     answer:
-      'Nuestra base está en Quito (Cumbayá) y acompañamos proyectos en Ecuador, México y otros países de Latinoamérica combinando visitas presenciales, trabajo sobre tus números y seguimiento continuo.',
+      'Nuestra oficina está en Quito (Cumbayá) y trabajamos con clientes en Ecuador, México y otros países de Latinoamérica, combinando visitas presenciales con seguimiento remoto sobre tus indicadores.',
   },
   {
-    question: '¿Cómo empieza un proyecto y cuánto tiempo toma ver resultados?',
+    question: '¿Cómo empieza un proyecto y cuánto tiempo toma ver avances?',
     answer:
-      'Todo arranca con una conversación de diagnóstico y una foto real de tu situación actual. A partir de ahí definimos prioridades concretas, probamos en un local o área piloto y avanzamos con metas claras desde las primeras semanas.',
+      'Empezamos con un diagnóstico de tu situación actual en ventas, costos y servicio. Con esa línea base definimos prioridades, probamos ajustes en un local o turno piloto y medimos resultados desde las primeras semanas.',
   },
   {
     question: '¿Puedo contratar solo un servicio puntual como mystery shopping, IA o marketing?',
     answer:
-      'Sí. Cada servicio funciona por separado o como un plan completo. En el caso de marketing y pauta, siempre revisamos primero que tu cocina y tu equipo estén listos para atender bien la demanda que vamos a generar.',
+      'Sí. Puedes activar un solo frente según tu prioridad del momento. Cuando trabajamos marketing y pauta, revisamos primero que tu operación y tus horarios estén listos para atender bien a los nuevos clientes.',
   },
 ];

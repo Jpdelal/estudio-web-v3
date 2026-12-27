@@ -101,6 +101,17 @@ else
   pass "Sin texto de relleno (Lorem ipsum) en entregables ni en src/"
 fi
 
+# 3b. Detector automático de muletillas robóticas de IA en el sitio visible (src/)
+AI_CLICHE_PATTERN="en 3 actos|Acto 1|Acto 2|Acto 3|sin rodeos|en un cajón|primera conversación|siguiente nivel|ecosistema integral|transformar radicalmente|se escapa en silencio|No somos un curso|No entregamos informes"
+if [ -d "src/src" ]; then
+  if grep -rnEI --exclude-dir=blog "$AI_CLICHE_PATTERN" src/src >/dev/null 2>&1; then
+    fail "Se detectaron muletillas robóticas o clichés de IA en textos visibles de src/src/:"
+    grep -rnEI --exclude-dir=blog "$AI_CLICHE_PATTERN" src/src || true
+  else
+    pass "Sin muletillas robóticas de IA ni etiquetas narrativas expuestas en src/src/"
+  fi
+fi
+
 # 4. Auditoría de activos visuales reales, pruebas por etapas y build en /src/
 if [[ -f "src/package.json" ]]; then
   echo "--- Detectado src/package.json: auditando medios, scroll y build ---"
