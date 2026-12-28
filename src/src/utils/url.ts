@@ -5,5 +5,7 @@ export function withBase(path: string): string {
     return cleanBase ? `${cleanBase}/` : '/';
   }
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
-  return `${cleanBase}${cleanPath}`;
+  // Astro serves these pages as directories. Leave files, anchors and API paths alone.
+  const page = /^\/(?:blog(?:\/[^/.?#]+)?|privacidad|gracias)$/.test(cleanPath);
+  return `${cleanBase}${cleanPath}${page ? '/' : ''}`;
 }

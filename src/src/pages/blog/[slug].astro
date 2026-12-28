@@ -1,4 +1,6 @@
 ---
+import { createHash } from 'node:crypto';
+import revisions from '../../data/blogSeo.json';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE } from '../../data/managementGourmet';
@@ -15,6 +17,15 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await post.render();
 
+// Keep editorial SEO separate from the visible headline and teaser.
+// Each later CMS edit supersedes the matching field independently.
+const revision = revisions[post.slug as keyof typeof revisions];
+const fingerprint = (value: string) => createHash('sha256').update(value).digest('hex').slice(0, 20);
+const seoTitle = revision && revision.originalTitle === fingerprint(post.data.title)
+  ? revision.title : post.data.title;
+const seoDescription = revision && revision.originalDescription === fingerprint(post.data.description)
+  ? revision.description : post.data.description;
+
 const formattedDate = post.data.pubDate.toLocaleDateString('es-EC', {
   year: 'numeric',
   month: 'long',
@@ -25,7 +36,7 @@ const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.data.title,
-  description: post.data.description,
+  description: seoDescription,
   datePublished: post.data.pubDate.toISOString(),
   author: {
     '@type': 'Person',
@@ -40,9 +51,9 @@ const articleSchema = {
 ---
 
 <BaseLayout
-  title={`${post.data.title} | ${SITE.name}`}
-  description={post.data.description}
-  canonicalPath={`/blog/${post.slug}`}
+  title={seoTitle}
+  description={seoDescription}
+  canonicalPath={`/blog/${post.slug}/`}
   ogImage={post.data.coverImage}
   articleSchema={articleSchema}
 >

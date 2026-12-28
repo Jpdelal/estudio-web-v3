@@ -18,8 +18,10 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 ---
 
 <BaseLayout
-  title={`${SITE.name} | Consultoría para restaurantes, hoteles y cadenas`}
-  description={SITE.description}
+  title={`Consultoría para restaurantes y hoteles | ${SITE.name}`}
+  description={SITE.description === "Consultoría práctica en rentabilidad, costos, servicio, mystery shopping, marketing digital e inteligencia artificial para restaurantes, hoteles, cadenas y franquicias en Ecuador y Latinoamérica. Respaldo de Mentinno y New Media desde 2005."
+    ? "Consultoría en Ecuador y Latinoamérica para mejorar costos, carta, servicio y marketing en restaurantes, hoteles y cadenas. Solicita un diagnóstico."
+    : SITE.description}
   canonicalPath="/"
   ogImage="/images/mg_hero_service.jpg"
   includeFaqSchema={true}
