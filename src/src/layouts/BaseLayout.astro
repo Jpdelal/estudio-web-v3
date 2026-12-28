@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import analytics from '../scripts/analytics.js?raw';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
@@ -36,7 +37,7 @@ const seoDescription = formatMetaDescription(description, 155);
 const normalizedPath = normalizeCanonicalPath(canonicalPath);
 const canonicalUrl = new URL(normalizedPath, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
-const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
+
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -110,54 +111,7 @@ const faqSchema = includeFaqSchema
       rel="stylesheet"
     />
 
-    <!-- Google Consent Mode v2: estado inicial denegado antes de cualquier etiqueta de medición -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      window.gtag = gtag;
-
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        analytics_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        functionality_storage: 'granted',
-        security_storage: 'granted',
-        wait_for_update: 500,
-      });
-
-      try {
-        var saved = localStorage.getItem('mg_consent_v2');
-        if (saved) {
-          var parsed = JSON.parse(saved);
-          gtag('consent', 'update', {
-            analytics_storage: parsed.analytics ? 'granted' : 'denied',
-            ad_storage: parsed.marketing ? 'granted' : 'denied',
-            ad_user_data: parsed.marketing ? 'granted' : 'denied',
-            ad_personalization: parsed.marketing ? 'granted' : 'denied',
-          });
-        }
-      } catch (e) {}
-    </script>
-
-    {
-      gtmId && (
-        <script is:inline define:vars={{ gtmId }}>
-          (function (w, d, s, l, i) {
-            w[l] = w[l] || [];
-            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-            var f = d.getElementsByTagName(s)[0],
-              j = d.createElement(s),
-              dl = l != 'dataLayer' ? '&l=' + l : '';
-            j.async = true;
-            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-            f.parentNode.insertBefore(j, f);
-          })(window, document, 'script', 'dataLayer', gtmId);
-        </script>
-      )
-    }
+    <script is:inline set:html={analytics}></script>
 
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

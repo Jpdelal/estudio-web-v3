@@ -307,6 +307,7 @@ import { withBase } from '../utils/url';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn?.disabled || form.hidden) return;
       let firstInvalid = null;
       fields.forEach((cfg) => {
         if (!validateField(cfg) && !firstInvalid) firstInvalid = document.getElementById(cfg.id);
@@ -353,7 +354,7 @@ import { withBase } from '../utils/url';
         const contentType = res.headers.get('content-type') || '';
         if (res.ok && contentType.includes('application/json')) {
           const json = await res.json();
-          serverDelivered = Boolean(json && json.ok);
+          serverDelivered = json?.ok === true;
         }
       } catch {
         serverDelivered = false;
@@ -376,12 +377,11 @@ import { withBase } from '../utils/url';
         }
       }
 
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: 'diagnostic_form_submit',
-        delivery_channel: serverDelivered ? 'siteground_php_mail' : 'preview_fallback',
-        locations_input: payload.locales,
-      });
+      if (!payload.website.trim()) {
+        window.dispatchEvent(new CustomEvent('mg:diagnostic-result', {
+          detail: serverDelivered ? 'sent' : 'failed',
+        }));
+      }
 
       form.hidden = true;
       if (successPanel) successPanel.hidden = false;

@@ -147,26 +147,7 @@ import { withBase } from '../utils/url';
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {}
 
-    const w = window as unknown as {
-      gtag?: (...args: unknown[]) => void;
-      dataLayer?: Record<string, unknown>[];
-    };
-
-    if (typeof w.gtag === 'function') {
-      w.gtag('consent', 'update', {
-        analytics_storage: prefs.analytics ? 'granted' : 'denied',
-        ad_storage: prefs.marketing ? 'granted' : 'denied',
-        ad_user_data: prefs.marketing ? 'granted' : 'denied',
-        ad_personalization: prefs.marketing ? 'granted' : 'denied',
-      });
-    }
-
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({
-      event: 'consent_preferences_updated',
-      analytics_consent: prefs.analytics ? 'granted' : 'denied',
-      marketing_consent: prefs.marketing ? 'granted' : 'denied',
-    });
+    window.dispatchEvent(new CustomEvent('mg:consent', { detail: prefs }));
 
     if (banner) banner.hidden = true;
     if (modal && modal.open) modal.close();
