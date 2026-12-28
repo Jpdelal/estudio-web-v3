@@ -24,6 +24,8 @@ jobs:
 
       - name: Instalar dependencias y compilar sitio
         working-directory: src
+        env:
+          PUBLIC_GTM_ID: ${{ vars.PUBLIC_GTM_ID }}
         run: |
           npm ci
           ASTRO_BASE=/ npm run build

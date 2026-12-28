@@ -1,53 +1,65 @@
-# Orquestador maestro: Estudio Digital Agéntico v5.0 (Versión final)
+# Orquestador maestro: Mentinno Vértice v6.0 (Arquitectura Lean)
 
-Este documento gobierna la operación del equipo de 7 agentes para diseñar, prototipar, construir, administrar con o sin CMS y auditar sitios web de alto impacto visual, interacción moderna y diferenciación real. Funciona de forma portable en **Antigravity**, **Claude / Claude Duet** y **ChatGPT / ChatGPT dots**.
+Sistema operativo multi-agente optimizado para construir, migrar y publicar sitios web de alto impacto con **60% menos reprocesos y consumo de tokens**, sin estética genérica de IA y con triangulación limpia entre **GitHub, CMS, hosting y analítica**.
 
-## 1. Principio rector: el estilo del panel NO es el estilo del sitio cliente
+---
 
-- La paleta corporativa de **Mentinno** (`#1E4A72`, `#00B8E6`, Montserrat/Open Sans) pertenece **exclusivamente al panel de administración** (`index.html`), salvo que el brief indique explícitamente que el sitio web a construir es el sitio corporativo de Mentinno.
-- Todo proyecto web cliente debe construir un **universo visual, tipográfico, fotográfico e interactivo propio**, derivado del logotipo real del cliente (cuando existe) y de una auditoría de competidores locales e internacionales, **nunca** una página estática de tarjetas blancas genéricas.
+## 1. Tres tallas de ejecución (evitar sobreingeniería)
 
-## 2. Modos de operación (Orquestador completo o Agentes independientes)
+Elige siempre el perfil más pequeño que resuelva el objetivo del cliente (definido en `index.html` v6.0 y `context/00_brief.md`):
 
-El sistema permite dos formas de trabajo definidas desde `index.html` o en el prompt inicial:
-1. **Orquestador completo (7 agentes + 4 Gates visuales):** flujo integral desde benchmark hasta publicación y paquete final listo para hosting.
-2. **Agentes independientes (modular):** el usuario puede invocar solo uno o varios archivos dentro de `agents/` (por ejemplo, solo `01_creative_copy.md` para reescribir textos, solo `03_design_system.md` para armar un kit de marca desde un logotipo, o solo `07_qa_audit.md` para auditar un sitio existente).
+| Talla | Cuándo usarla | Gates activos | Agentes mínimos |
+| :--- | :--- | :--- | :--- |
+| **Talla S · Express (Landing sin CMS)** | Campañas, lanzamientos o validación rápida sin blog. | **Gate 0** (Pre-Flight) -> **Gate 2** (Sitio real + QA único) | 01, 03, 04, 06, 07 |
+| **Talla M · Corporativo + CMS** | Empresas con varios servicios, blog administrable y posicionamiento orgánico. | **Gate 0** -> **Gate 1** (Copy + Esqueleto Astro vivo) -> **Gate 2** (Producción + SEO/AEO + QA) | Los 7 agentes |
+| **Talla L · Renovación y migración 301** | Reemplazo de WordPress/Divi existente conservando artículos y SEO. | **Gate 0** -> **Gate 1** -> **Gate 2** + escaneo WP API + 301 + FTPS/Cloudflare | Los 7 agentes + protocolo multi-agente |
 
-## 3. Configuración de CMS y canales de conversión
+---
 
-El brief (`context/00_brief.md`) define de forma explícita:
-- **Modo CMS:**
-  - `Sin CMS`: sitio 100% estático sin panel editorial.
-  - `Con CMS visual`: integra **Astro Content Collections**, editor en el propio sitio en `/admin/` (`Sveltia CMS` con `config.yml`) y configuración `.pages.yml` en la raíz para edición visual en 1 clic desde **Pages CMS** (`app.pagescms.org`).
-  - `Con CMS + migración de blog previo`: escanea la web actual (ej. WordPress REST API / XML), limpia shortcodes (Divi/Elementor), migra **todos** los artículos a Markdown, descarga/optimiza portadas locales y genera mapa automático de redirecciones `301`.
-- **Canales de contacto:**
-  - **Correo directo en SiteGround / hosting PHP:** incluye `/api/contact.php` (con honeypot antispam, validación UTF-8 y `Reply-To` directo al prospecto) más degradación limpia en vistas previas estáticas.
-  - **WhatsApp directo:** botones y acceso flotante no intrusivo con mensaje prellenado (`https://wa.me/<numero>?text=...`).
-  - **Opcional CRM / automatización:** Webhook a Make o Zoho CRM cuando el proyecto lo solicite.
+## 2. Reglas de oro y triangulación obligatoria
 
-## 4. Reglas no negociables (Anti-"Parece IA" + Calidad + Cumplimiento)
+1. **Estilo Mentinno solo en el panel admin:** `#1E4A72`, `#00B8E6`, Montserrat y Open Sans pertenecen únicamente a `index.html` y materiales propios de Mentinno. Todo cliente recibe identidad propia derivada de su logotipo real.
+2. **Cero prototipos desechables:** en Gate 1 NO se programa un HTML vanilla paralelo para tirarlo después. Se construye directamente el **esqueleto real en Astro (`/src/`)** (Hero + 1 bloque + 1 herramienta) y sobre ese mismo código se completa producción.
+3. **GitHub es la única fuente de verdad:** nunca editar archivos directo en el hosting sin sincronizar a GitHub. Cada cliente nace en su **propio repositorio limpio** creado desde esta plantilla (sin commitear `.zip` pesados ni carpetas de vista previa duplicadas una vez activo el despliegue automático).
+4. **Protocolo de colaboración multi-agente (cero conflictos en `main`):**
+   - **Agente de ingeniería (Antigravity / Claude Code):** dueño exclusivo del repositorio GitHub (`src/`, SEO/AEO, `verify.sh`, merges a `main`).
+   - **Agente de navegador autenticado (Claude Computer Use):** dueño exclusivo de paneles externos con sesión humana (backups en SiteGround, cuenta FTP, Google Search Console, GTM/GA4, Google Drive). Si propone código, abre rama `cu/*` y Pull Request; nunca empuja directo a `main` en paralelo.
+5. **Escritura humana y cero muletillas de IA:** obligatoria la **Prueba de los 3 segundos** (qué haces, para quién y qué resultado logra), español natural en formato oración, **cero guiones largos (M dashes)**, **cero "Lorem ipsum"** y **cero clichés de IA** (verificados automáticamente por `scripts/verify.sh`).
+6. **Compatibilidad real de hosting y CMS desde el día 1:**
+   - CMS siempre con `src/public/admin/config.json` (nunca `.yml`, que da `403` en SiteGround/Apache) + `.pages.yml` (Pages CMS como editor principal sin caducidad de token cada 30 días).
+   - `src/public/api/contact.php` compatible con PHP 7.4+ (nunca exigir subir PHP si existen subdominios heredados) y normalización automática de teléfonos de Ecuador (`09...` -> `5939...`).
+   - En SiteGround FTPS: `server-dir: './'` por defecto y exclusiones obligatorias (`.well-known/**`, `cgi-bin/**`, `.ftpquota`).
 
-- **Cero estética genérica de plantilla IA:** Prohibidas las filas uniformes de tarjetas blancas con borde fino gris como única composición, gradientes morado-azul genéricos, brillos neón, emojis como iconos, o páginas estáticas sin dirección fotográfica ni arte visual real.
-- **Imágenes y gráficos reales en todas las secciones clave:** El Hero y las secciones posteriores deben contar con fotografía editorial coherente, gráficos dinámicos o piezas visuales propias.
-- **Redacción humana y cercana (3 actos implícitos):** Español claro para personas no técnicas, sin jerga de consultoría ni menciones literales a marcos teóricos (no escribir "jobs to be done"), títulos en formato oración, **cero guiones largos (M dashes)** y **cero "Lorem ipsum"**.
-- **Scroll interactivo y artefactos vivos obligatorios:** Narrativa guiada por scroll (sticky/pinned, Lenis + GSAP ScrollTrigger / CSS `animation-timeline: view()`) y al menos **2 artefactos interactivos útiles del dominio** (calculadoras con gráfico, exploradores con filtros, comparadores).
-- **Cumplimiento y accesibilidad:** WCAG 2.1 AA, teclado completo, `prefers-reduced-motion: reduce`, LOPDP Ecuador y Google Consent Mode v2 (`denied` por defecto).
+---
 
-## 5. Equipo de 7 agentes
+## 3. Pipeline Lean de 3 Gates (en lugar de 4 + reprocesos)
 
-| # | Archivo de rol | Especialidad | Uso independiente o en cadena |
-|---|---|---|---|
-| 01 | `agents/01_creative_copy.md` | Benchmark de competidores locales/internacionales, concepto 5 líneas, historia 3 actos y copy humano | Etapa 1 o auditoría de copy |
-| 02 | `agents/02_ux_architecture.md` | Hilo de navegación por capítulos, arquitectura CMS, flujos de conversión y responsive | Etapas 1 y 2 o arquitectura |
-| 03 | `agents/03_design_system.md` | Kit de marca desde logotipo real, sistema bespoke, `design_tokens.json` y prototipo Gate 2 | Etapa 2 o identidad visual |
-| 04 | `agents/04_frontend_engineering.md` | Ingeniería en `/src/`, CMS (`/admin/` + `.pages.yml`), `contact.php` + WhatsApp y paquete de hosting | Etapa 3 o desarrollo |
-| 05 | `agents/05_motion_interaction.md` | Scrollytelling (Lenis + GSAP / CSS Scroll-Driven), calculadoras y microinteracciones | Etapas 2 y 3 o interacción |
-| 06 | `agents/06_seo_analytics_compliance.md` | SEO técnico, JSON-LD, migración `301`, eventos `dataLayer`, LOPDP Ecuador y Consent Mode v2 | Etapa 3 o auditoría SEO/legal |
-| 07 | `agents/07_qa_audit.md` | QA visual real en navegador (`1440×900` y `390×844`), rúbrica Anti-Slop (`>= 85/100`) y cierre | Etapa 4 o QA independiente |
+### Gate 0 · Pre-Flight y checklist de requerimientos (Antes de gastar tokens)
+- Validar en `context/00_brief.md` los insumos disponibles: logotipo real, lista exacta de servicios, URL actual (si hay migración), correo receptor y WhatsApp, hosting destino, modo Con/Sin CMS e IDs de analítica (`PUBLIC_GTM_ID` / GA4 / Search Console).
+- Si falta un insumo crítico (ej. logotipo o lista de servicios), pedirlo **antes** de diseñar.
 
-## 6. Pipeline con pruebas verificables por etapas (4 Gates)
+### Gate 1 · Estrategia, copy humano, kit de marca y esqueleto Astro vivo
+- **Agentes:** `01_creative_copy.md`, `02_ux_architecture.md`, `03_design_system.md`, `05_motion_interaction.md`.
+- **Entregables verificables:**
+  - `deliverables/creative_direction.md` (benchmark de competidores, manifiesto de 5 líneas y copy validado con Prueba de los 3 segundos).
+  - `deliverables/brand_kit/` + `deliverables/design_tokens.json` + serie fotográfica coherente en `src/public/images/`.
+  - **Esqueleto real navegable en `/src/`** (Hero + 1 capítulo de contraste + 1 artefacto interactivo) para aprobación visual directa del cliente sin código desechable.
 
-1. **Etapa 1 -> GATE 1:** benchmark de competidores y referentes, dirección creativa, kit de marca / pruebas fotográficas en `deliverables/proofs/` y copy real. Pausa para aprobación.
-2. **Etapa 2 -> GATE 2:** `design_tokens.json`, `ux_sitemap.md`, `storyboard_scroll.md` y prototipo navegable real `deliverables/proofs/prototype_gate2.html` antes de escribir `/src/`. Pausa para aprobación.
-3. **Etapa 3 -> GATE 3:** desarrollo completo en `/src/`, CMS (si fue activado), migración de artículos y redirecciones `301` (si aplica), formularios a correo/WhatsApp y verificación estricta con `bash scripts/verify.sh --audit-site`.
-4. **Etapa 4 -> GATE 4:** QA visual real en navegador (`1440×900` y `390×844`), puntaje Anti-Slop `>= 85/100`, `deliverables/qa_report.md`, vista previa publicada y paquete `.zip` listo para SiteGround (o despliegue automático en GitHub/Cloudflare).
+### Gate 2 · Producción completa, SEO/AEO de fábrica, QA único y despliegue
+- **Agentes:** `04_frontend_engineering.md`, `05_motion_interaction.md`, `06_seo_analytics_compliance.md`, `07_qa_audit.md`.
+- **Entregables verificables:**
+  - Sitio completo en `/src/` incluyendo **páginas individuales SEO/AEO de servicios (`/servicios/[slug]/`)**, CMS (`config.json` + `.pages.yml` si aplica), migración de artículos + redirecciones `301` (si es Talla L), `sitemap.xml.ts`, `robots.txt`, `llms.txt`, `seo.ts` (`title <= 60`, `description <= 155`, canonical con `/`), `PUBLIC_GTM_ID` + Consent Mode v2 + LOPDP Ecuador.
+  - Ejecución limpia de `bash scripts/verify.sh --audit-all` (`0 errores`).
+  - **1 sola pasada de QA en navegador real** (`1440×900` y `390×844`) verificando 0 imágenes rotas, 0 desbordes, 0 solapamientos de WhatsApp/banners, Anti-Slop `>= 85/100` y emisión de `deliverables/qa_report.md`.
+  - Despliegue vía GitHub Actions (FTPS SiteGround / Cloudflare Pages) o `.zip` limpio para entrega manual.
+
+---
+
+## 4. Invocación de agentes independientes (modo modular)
+
+Cualquiera de los 7 archivos en `agents/` puede ejecutarse de forma aislada sin correr el orquestador completo:
+- **Solo mejorar textos:** invocar `agents/01_creative_copy.md`.
+- **Solo diseñar kit de marca desde un logotipo:** invocar `agents/03_design_system.md`.
+- **Solo implementar CMS, correo PHP o migración:** invocar `agents/04_frontend_engineering.md`.
+- **Solo auditoría y corrección SEO/AEO/Analytics/LOPDP:** invocar `agents/06_seo_analytics_compliance.md`.
+- **Solo QA visual y Anti-Slop sobre una URL o build:** invocar `agents/07_qa_audit.md`.

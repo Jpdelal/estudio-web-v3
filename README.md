@@ -1,32 +1,23 @@
-# Estudio Digital Agéntico v5.0 | Mentinno
+# Mentinno Vértice v6.0 (Arquitectura Web Agéntica Lean)
 
-Sistema multi-agente de diseño, desarrollo, CMS y auditoría visual para construir sitios web modernos de alto impacto (sin estética genérica de plantilla IA), listo para operar desde **GitHub**, **Antigravity**, **Claude / Claude Duet** o **ChatGPT / ChatGPT dots**.
+Sistema multi-agente optimizado para diseñar, migrar, medir y publicar sitios web de alto impacto con **60% menos reprocesos y consumo de tokens**, listo para operar desde **GitHub**, **Antigravity**, **Claude / Claude Duet** o **ChatGPT / ChatGPT dots**.
 
-## Enlaces rápidos (listos para tu landing page o directorio de herramientas)
+## Enlaces principales (para tu landing page o repositorio de herramientas)
 
-- **Centro de comando visual v5.0 (en vivo):** https://jpdelal.github.io/estudio-web-v3/
+- **Centro de comando visual v6.0 Lean (en vivo):** https://jpdelal.github.io/estudio-web-v3/
+- **Crear nuevo proyecto cliente en 1 clic (GitHub Template):** https://github.com/Jpdelal/estudio-web-v3/generate
 - **Repositorio oficial en GitHub:** https://github.com/Jpdelal/estudio-web-v3
-- **Crear nuevo proyecto cliente en 1 clic (Plantilla GitHub):** https://github.com/Jpdelal/estudio-web-v3/generate
-- **Orquestador maestro (Markdown directo):** https://github.com/Jpdelal/estudio-web-v3/blob/main/ORCHESTRATOR.md
-- **Catálogo de los 7 agentes independientes:** https://github.com/Jpdelal/estudio-web-v3/tree/main/agents
-- **Caso de producción en vivo (Management Gourmet + Blog + CMS):** https://jpdelal.github.io/estudio-web-v3/sitio/
-- **Editor visual CMS en 1 clic (Pages CMS):** https://app.pagescms.org (conectar a este repositorio)
+- **Orquestador maestro v6.0 Lean:** https://github.com/Jpdelal/estudio-web-v3/blob/main/ORCHESTRATOR.md
+- **Los 7 agentes independientes:** https://github.com/Jpdelal/estudio-web-v3/tree/main/agents
+- **Post-mortem, triangulaciones y premortem v6.0:** https://github.com/Jpdelal/estudio-web-v3/blob/main/deliverables/postmortem_premortem_v6.md
+- **Infografía HD de arquitectura:** https://jpdelal.github.io/estudio-web-v3/deliverables/infografia_mentinno_vertice.png
+- **Presentación ejecutiva PPTX (10 diapositivas):** https://jpdelal.github.io/estudio-web-v3/deliverables/Mentinno_Vertice_Producto.pptx
+- **Caso real en producción:** https://www.managementgourmet.com/
 
-## Qué incluye esta versión final (v5.0)
+## Qué cambia en v6.0 Lean
 
-1. **Panel generador visual (`index.html`):** permite iniciar con preguntas guiadas, subiendo un brief o auditando un sitio actual; elegir **Con CMS o Sin CMS**; activar el **Orquestador completo (7 agentes + 4 Gates)** o **agentes independientes**; configurar correo directo (`contact.php`), WhatsApp, hosting destino (SiteGround, Cloudflare Pages, GitHub Pages, Vercel) y descargar `00_brief.md`, `design_tokens.json`, `.pages.yml` y el Prompt Maestro.
-2. **7 agentes especialistas portables (`agents/`):**
-   - `01_creative_copy.md`: benchmark de competidores, narrativa en 3 actos y copy humano sin tecnicismos.
-   - `02_ux_architecture.md`: arquitectura de capítulos, CMS y flujos de conversión.
-   - `03_design_system.md`: kit de marca desde logotipo real, tokens bespoke y prototipo Gate 2.
-   - `04_frontend_engineering.md`: desarrollo en `/src/`, CMS (`/admin/` + `.pages.yml`), `contact.php` + WhatsApp y empaquetado `.zip` para SiteGround.
-   - `05_motion_interaction.md`: scrollytelling (Lenis + GSAP + CSS Scroll-Driven) y artefactos interactivos.
-   - `06_seo_analytics_compliance.md`: SEO técnico, JSON-LD, redirecciones `301`, LOPDP Ecuador y Consent Mode v2.
-   - `07_qa_audit.md`: QA visual real en navegador (`1440×900` y `390×844`) y rúbrica Anti-Slop (`>= 85/100`).
-3. **Verificador automático (`scripts/verify.sh`):** valida estructura, tokens JSON, ausencia de guiones largos (M dashes), ausencia de Lorem ipsum, presencia de activos visuales reales, scroll interactivo y build limpio.
-
-## Cómo reutilizarlo en 3 pasos para cualquier nuevo cliente
-
-1. Haz clic en **Usar esta plantilla** (`https://github.com/Jpdelal/estudio-web-v3/generate`) para crear un repositorio nuevo limpio para tu cliente.
-2. Abre el generador visual (`https://jpdelal.github.io/estudio-web-v3/`), responde los 4 pasos y descarga `00_brief.md`, `design_tokens.json` (y `.pages.yml` si activaste CMS).
-3. Copia el **Prompt Maestro** y pégalo en **Antigravity**, **Claude / Claude Duet** (con conector GitHub) o **ChatGPT**.
+1. **3 Tallas de ejecución (S / M / L):** Landing express sin CMS (2 Gates), Corporativo + CMS + páginas de servicio (3 Gates), o Renovación/Migración WordPress + `301` + FTPS automático.
+2. **Gate 0 (Pre-Flight obligatorio en `index.html`):** checklist interactivo de logotipo, servicios definitivos, correo/WhatsApp, hosting/PHP, **GTM / GA4 / Pixel / Search Console** y LOPDP antes de gastar tokens.
+3. **Cero prototipos HTML desechables:** en Gate 1 se construye directamente sobre el esqueleto Astro real (`/src/`) reutilizando el 100% del código.
+4. **SEO/AEO y CMS probados en producción desde el día 1:** `sitemap.xml.ts`, `robots.txt`, `llms.txt`, `seo.ts` (`100%` canónicas con `/`, títulos `<= 60`, descripciones `<= 155`), páginas `/servicios/[slug]/`, CMS en `config.json` (evita bloqueo `403` de `.yml` en SiteGround) + `.pages.yml`, `contact.php` compatible PHP 7.4+ y `verify.sh --audit-all`.
+5. **Protocolo multi-agente sin choques:** Antigravity es dueño del código y `main` en GitHub; Claude Computer Use opera paneles externos (SiteGround, Search Console, Drive) o abre rama `cu/*`.
