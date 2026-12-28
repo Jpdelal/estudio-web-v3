@@ -5,6 +5,11 @@ import Footer from '../components/Footer.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { SITE, FAQS } from '../data/managementGourmet';
 import { withBase } from '../utils/url';
+import {
+  normalizeCanonicalPath,
+  formatSeoTitle,
+  formatMetaDescription,
+} from '../utils/seo';
 
 interface Props {
   title?: string;
@@ -13,18 +18,23 @@ interface Props {
   ogImage?: string;
   includeFaqSchema?: boolean;
   articleSchema?: Record<string, unknown> | null;
+  extraSchemas?: Record<string, unknown>[];
 }
 
 const {
-  title = `${SITE.name} | Consultoría para restaurantes, hoteles y cadenas`,
+  title = `${SITE.name} | Consultoría gastronómica y hotelera`,
   description = SITE.description,
   canonicalPath = '/',
   ogImage = '/images/mg_hero_service.jpg',
   includeFaqSchema = false,
   articleSchema = null,
+  extraSchemas = [],
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const seoTitle = formatSeoTitle(title, SITE.name, 60);
+const seoDescription = formatMetaDescription(description, 155);
+const normalizedPath = normalizeCanonicalPath(canonicalPath);
+const canonicalUrl = new URL(normalizedPath, SITE.url).toString();
 const ogImageUrl = new URL(ogImage, SITE.url).toString();
 const gtmId = import.meta.env.PUBLIC_GTM_ID || '';
 
@@ -32,13 +42,13 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   name: SITE.name,
-  url: SITE.url,
+  url: `${SITE.url}/`,
   logo: new URL('/brand/logo_mg_light_bg.png', SITE.url).toString(),
   image: ogImageUrl,
   email: SITE.email,
   telephone: SITE.phoneE164,
   foundingDate: SITE.foundedYear,
-  description: SITE.description,
+  description: seoDescription,
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'La Rioja 8, Cumbayá',
@@ -73,22 +83,22 @@ const faqSchema = includeFaqSchema
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    {canonicalPath === '/gracias/' && <meta name="robots" content="noindex, follow" />}
-    <meta name="description" content={description} />
+    <title>{seoTitle}</title>
+    {normalizedPath === '/gracias/' && <meta name="robots" content="noindex, follow" />}
+    <meta name="description" content={seoDescription} />
     <link rel="canonical" href={canonicalUrl} />
 
     <meta property="og:type" content={articleSchema ? 'article' : 'website'} />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={seoTitle} />
+    <meta property="og:description" content={seoDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={seoTitle} />
+    <meta name="twitter:description" content={seoDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="icon" type="image/png" href={withBase('/brand/isotipo_mg_dark.png')} />
@@ -152,6 +162,11 @@ const faqSchema = includeFaqSchema
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
     {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
+    {
+      extraSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
   </head>
 
   <body class="bg-ground text-on-dark min-h-screen flex flex-col">

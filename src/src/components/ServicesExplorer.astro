@@ -103,13 +103,19 @@ const CATEGORIES = [
               </div>
             </div>
 
-            <div class="px-5 pb-5">
+            <div class="px-5 pb-5 space-y-2">
+              <a
+                href={withBase(`/servicios/${srv.id}/`)}
+                class="w-full min-h-[40px] px-4 py-2 rounded-full font-display font-bold text-xs bg-ground text-on-dark hover:bg-vermilion hover:text-on-vermilion transition-colors flex items-center justify-center"
+              >
+                Ver detalle del servicio →
+              </a>
               <button
                 type="button"
                 data-prefill-prompt={srv.diagnosticPrompt}
-                class="w-full min-h-[42px] px-4 py-2 rounded-full font-display font-bold text-xs border border-on-light/25 text-on-light hover:bg-ground hover:text-on-dark hover:border-ground transition-colors cursor-pointer"
+                class="w-full min-h-[40px] px-4 py-2 rounded-full font-display font-bold text-xs border border-on-light/25 text-on-light hover:bg-ground hover:text-on-dark hover:border-ground transition-colors cursor-pointer"
               >
-                Consultar por este servicio
+                Consultar ahora
               </button>
             </div>
           </article>

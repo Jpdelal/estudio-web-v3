@@ -13,23 +13,25 @@ DirectoryIndex index.html
   RewriteRule ^ https://www.managementgourmet.com%{REQUEST_URI} [L,R=301]
 </IfModule>
 
-# 2. Redirecciones 301 de páginas corporativas anteriores (WordPress/Divi)
+# 2. Redirecciones 301 de sitemaps antiguos y páginas corporativas anteriores (WordPress/Divi)
+Redirect 301 /sitemap_index.xml https://www.managementgourmet.com/sitemap.xml
+Redirect 301 /wp-sitemap.xml https://www.managementgourmet.com/sitemap.xml
 Redirect 301 /servicios-management-gastronomico/ https://www.managementgourmet.com/#servicios
 Redirect 301 /servicios-management-gastronomico https://www.managementgourmet.com/#servicios
-Redirect 301 /marketing-para-restaurantes-ecuador/ https://www.managementgourmet.com/#servicios
-Redirect 301 /marketing-para-restaurantes-ecuador https://www.managementgourmet.com/#servicios
-Redirect 301 /consultoria-hoteles-catering/ https://www.managementgourmet.com/#segmentos
-Redirect 301 /consultoria-hoteles-catering https://www.managementgourmet.com/#segmentos
-Redirect 301 /franquicias-restaurantes-ecuador/ https://www.managementgourmet.com/#servicios
-Redirect 301 /franquicias-restaurantes-ecuador https://www.managementgourmet.com/#servicios
-Redirect 301 /inteligencia-clientes-restaurantes/ https://www.managementgourmet.com/#servicios
-Redirect 301 /inteligencia-clientes-restaurantes https://www.managementgourmet.com/#servicios
-Redirect 301 /inteligencia-artificial-restaurantes/ https://www.managementgourmet.com/#servicios
-Redirect 301 /inteligencia-artificial-restaurantes https://www.managementgourmet.com/#servicios
-Redirect 301 /consultoria-restaurantes-ecuador/ https://www.managementgourmet.com/#servicios
-Redirect 301 /consultoria-restaurantes-ecuador https://www.managementgourmet.com/#servicios
-Redirect 301 /mysteryshopping/ https://www.managementgourmet.com/#servicios
-Redirect 301 /mysteryshopping https://www.managementgourmet.com/#servicios
+Redirect 301 /marketing-para-restaurantes-ecuador/ https://www.managementgourmet.com/servicios/marketing-crm-comunicacion/
+Redirect 301 /marketing-para-restaurantes-ecuador https://www.managementgourmet.com/servicios/marketing-crm-comunicacion/
+Redirect 301 /consultoria-hoteles-catering/ https://www.managementgourmet.com/servicios/hoteles-catering/
+Redirect 301 /consultoria-hoteles-catering https://www.managementgourmet.com/servicios/hoteles-catering/
+Redirect 301 /franquicias-restaurantes-ecuador/ https://www.managementgourmet.com/servicios/franquicias-expansion/
+Redirect 301 /franquicias-restaurantes-ecuador https://www.managementgourmet.com/servicios/franquicias-expansion/
+Redirect 301 /inteligencia-clientes-restaurantes/ https://www.managementgourmet.com/servicios/investigacion-clientes-mercado/
+Redirect 301 /inteligencia-clientes-restaurantes https://www.managementgourmet.com/servicios/investigacion-clientes-mercado/
+Redirect 301 /inteligencia-artificial-restaurantes/ https://www.managementgourmet.com/servicios/ia-agentes-automatizacion/
+Redirect 301 /inteligencia-artificial-restaurantes https://www.managementgourmet.com/servicios/ia-agentes-automatizacion/
+Redirect 301 /consultoria-restaurantes-ecuador/ https://www.managementgourmet.com/servicios/operaciones-rentabilidad/
+Redirect 301 /consultoria-restaurantes-ecuador https://www.managementgourmet.com/servicios/operaciones-rentabilidad/
+Redirect 301 /mysteryshopping/ https://www.managementgourmet.com/servicios/mystery-shopping/
+Redirect 301 /mysteryshopping https://www.managementgourmet.com/servicios/mystery-shopping/
 Redirect 301 /contacto/ https://www.managementgourmet.com/#diagnostico
 Redirect 301 /contacto https://www.managementgourmet.com/#diagnostico
 Redirect 301 /presentacion/ https://www.managementgourmet.com/#control
