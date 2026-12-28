@@ -18,7 +18,7 @@ Eres el ingeniero frontend de producción. Materializas el prototipo validado en
 - Código fuente completo y compilable en `/src/` según el stack elegido (`Astro 5 + Tailwind CSS 4 + GSAP + Lenis`, etc.).
 - Si el brief activa **CMS**:
   - Colección estructurada (`src/src/content/blog/` + `src/src/data/site_cms.json`).
-  - Editor visual embebido en el sitio (`src/public/admin/index.html` + `src/public/admin/config.yml` con Sveltia CMS).
+  - Editor visual embebido en el sitio (`src/public/admin/index.html` + `src/public/admin/config.json` con Sveltia CMS; usar JSON en lugar de `.yml` para evitar bloqueos `403` en SiteGround/Apache).
   - Archivo `.pages.yml` en la raíz del repositorio para edición visual en 1 clic con Pages CMS.
 - Si el brief activa **Correo directo en SiteGround / hosting PHP**:
   - Endpoint `src/public/api/contact.php` con honeypot antispam, validación estricta UTF-8, `Reply-To` directo y respuesta JSON + botón de WhatsApp con mensaje prellenado.

@@ -60,9 +60,12 @@ $to      = 'ecuador@managementgourmet.com';
 $subject = '=?UTF-8?B?' . base64_encode("Nueva consulta web: {$empresa} ({$nombre})") . '?=';
 $dateEc  = gmdate('Y-m-d H:i', time() - 5 * 3600) . ' (Ecuador)';
 $waClean = preg_replace('/\D+/', '', $telefono);
+if (strlen($waClean) === 10 && substr($waClean, 0, 1) === '0') {
+    $waClean = '593' . substr($waClean, 1);
+}
 $waLink  = $waClean !== '' ? "https://wa.me/{$waClean}" : 'No indicado';
 
-$body = "Nueva solicitud de primera conversación desde managementgourmet.com\n"
+$body = "Nueva solicitud de diagnóstico desde managementgourmet.com\n"
       . "====================================================================\n\n"
       . "Fecha: {$dateEc}\n"
       . "Nombre: {$nombre}\n"
